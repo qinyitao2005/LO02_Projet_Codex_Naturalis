@@ -4,6 +4,7 @@
 #include <array>
 #include <string_view>
 #include <utility>
+#include <variant>
 #include <vector>
 
 // 槽位的属性
@@ -116,5 +117,45 @@ private:
     int frontPoints;
     std::array<int, 4> frontConditions;
 };
+
+struct ThreeSameResources {
+    Kingdom kingdom;
+};
+
+struct TwoSameItems {
+    CornerContent item; // Quill, Inkwell, or Manuscript.
+};
+
+struct OneOfEachItem {};
+
+struct ObjectivePatternPosition {
+    // Card-center offset from the pattern anchor. x goes right and y goes down.
+    int dx;
+    int dy;
+    // The required main kingdom is read from the card's back center.
+    Kingdom kingdom;
+};
+
+struct ThreeCardPattern {
+    std::array<ObjectivePatternPosition, 3> positions;
+};
+
+using ObjectiveCondition = std::variant<ThreeSameResources, TwoSameItems,
+                                        OneOfEachItem, ThreeCardPattern>;
+
+class ObjectiveCard {
+public:
+    ObjectiveCard(int pointsPerGroup, ObjectiveCondition condition)
+        : pointsPerGroup(pointsPerGroup), condition(std::move(condition)) {}
+
+    [[nodiscard]] int getPointsPerGroup() const noexcept { return pointsPerGroup; }
+    [[nodiscard]] const ObjectiveCondition& getCondition() const noexcept { return condition; }
+
+private:
+    int pointsPerGroup;
+    ObjectiveCondition condition;
+};
+
+[[nodiscard]] std::vector<ObjectiveCard> generateObjectiveCards();
 
 #endif

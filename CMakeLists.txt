@@ -13,6 +13,12 @@ add_library(group_project_new STATIC
     resource_card_generator.cpp
     gold_card_generator.cpp
     objective_card_generator.cpp
+    turn/player_turn.cpp
+    turn/display_draw_candidates.cpp
+    turn/display_hand.cpp
+    turn/scan_legal_positions.cpp
+    turn/check_placement.cpp
+    turn/record_placement_score.cpp
 )
 target_include_directories(group_project_new PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 

@@ -1,0 +1,53 @@
+#ifndef CODEX_TURN_STATE_H
+#define CODEX_TURN_STATE_H
+
+#include "card_generator.h"
+
+#include <array>
+#include <cstddef>
+#include <optional>
+#include <variant>
+#include <vector>
+
+namespace codex {
+
+using PlayableCard = std::variant<ResourceCard, GoldCardRecord>;
+using BoardCard = std::variant<StartingCard, ResourceCard, GoldCardRecord>;
+using Hand = std::vector<PlayableCard>;
+
+// Slots 1 and 2 are for resource cards. Slots 3 and 4 are for gold cards.
+using DrawCandidates = std::array<std::optional<PlayableCard>, 4>;
+
+enum class CardSide { Front, Back };
+enum class CardCorner : std::size_t { TopLeft, TopRight, BottomRight, BottomLeft };
+
+struct BoardPosition {
+    int x;
+    int y; // Increases down the board.
+};
+
+struct PlacedCard {
+    BoardCard card;
+    BoardPosition position;
+    CardSide side;
+    std::array<bool, 4> covered{};
+
+    [[nodiscard]] std::array<CornerContent, 4> corners() const;
+};
+
+using Board = std::vector<PlacedCard>;
+
+struct CoveredCorner {
+    std::size_t cardIndex;
+    CardCorner corner;
+};
+
+struct PlayerTurnState {
+    Hand hand;
+    Board board;
+    int score = 0;
+};
+
+} // namespace codex
+
+#endif

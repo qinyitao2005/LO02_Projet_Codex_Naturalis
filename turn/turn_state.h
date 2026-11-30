@@ -1,7 +1,7 @@
 #ifndef CODEX_TURN_STATE_H
 #define CODEX_TURN_STATE_H
 
-#include "card_generator.h"
+#include "cards/card_generator.h"
 
 #include <array>
 #include <cstddef>

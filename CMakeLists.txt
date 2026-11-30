@@ -6,13 +6,18 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(group_project_new STATIC
-    card.cpp
-    card.h
-    card_generator.h
-    starting_card_generator.cpp
-    resource_card_generator.cpp
-    gold_card_generator.cpp
-    objective_card_generator.cpp
+    cards/card.cpp
+    cards/card.h
+    cards/card_generator.h
+    cards/starting_card_generator.cpp
+    cards/resource_card_generator.cpp
+    cards/gold_card_generator.cpp
+    cards/objective_card_generator.cpp
+    game_start.cpp
+    initialization/game_initialization.cpp
+    display/card_panel.cpp
+    display/display_objective_cards.cpp
+    display/display_starting_card.cpp
     turn/player_turn.cpp
     turn/display_draw_candidates.cpp
     turn/display_hand.cpp
@@ -22,5 +27,13 @@ add_library(group_project_new STATIC
 )
 target_include_directories(group_project_new PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 
-add_executable(card_demo main.cpp)
+add_executable(card_demo card_demo.cpp)
 target_link_libraries(card_demo PRIVATE group_project_new)
+
+add_executable(codex_game main.cpp)
+target_link_libraries(codex_game PRIVATE group_project_new)
+
+if(MSVC)
+    target_compile_options(group_project_new PRIVATE /utf-8)
+    target_compile_options(codex_game PRIVATE /utf-8)
+endif()

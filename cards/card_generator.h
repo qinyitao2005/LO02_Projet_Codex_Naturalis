@@ -20,6 +20,13 @@ struct GoldCardRecord {
     std::optional<CornerContent> scoringItem = std::nullopt;
 };
 
+struct CardDecks {
+    std::vector<StartingCard> starting;
+    std::vector<ResourceCard> resource;
+    std::vector<GoldCardRecord> gold;
+    std::vector<ObjectiveCard> objective;
+};
+
 [[nodiscard]] std::vector<StartingCard> generateStartingCards(std::mt19937& rng);
 [[nodiscard]] std::vector<ResourceCard> generateResourceCards(std::mt19937& rng);
 [[nodiscard]] std::vector<GoldCardRecord> generateGoldCards(std::mt19937& rng);

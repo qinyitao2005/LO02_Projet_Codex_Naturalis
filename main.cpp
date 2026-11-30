@@ -1,62 +1,71 @@
-#include "card_generator.h"
+#include "cards/card_generator.h"
+#include "game_start.h"
+#include "initialization/game_initialization.h"
 
-#include <array>
-#include <cstddef>
 #include <iostream>
 #include <random>
-#include <variant>
+#include <utility>
+
+#ifdef _WIN32
+#include <windows.h>
+
+namespace {
+
+class ConsoleOutput {
+public:
+    ConsoleOutput() {
+        if (GetConsoleMode(handle, &originalMode)) {
+            originalCodePage = GetConsoleOutputCP();
+            SetConsoleMode(handle, originalMode | ENABLE_VIRTUAL_TERMINAL_PROCESSING);
+            SetConsoleOutputCP(CP_UTF8);
+        }
+    }
+
+    ~ConsoleOutput() {
+        if (originalCodePage != 0) {
+            std::cout.flush();
+            SetConsoleOutputCP(originalCodePage);
+            SetConsoleMode(handle, originalMode);
+        }
+    }
+
+private:
+    HANDLE handle = GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD originalMode = 0;
+    UINT originalCodePage = 0;
+};
+
+} // namespace
+#endif
 
 int main() {
-    std::mt19937 rng(261129);
-    const auto startingCards = generateStartingCards(rng);
-    const auto resourceCards = generateResourceCards(rng);
-    const auto goldCards = generateGoldCards(rng);
-    const auto objectiveCards = generateObjectiveCards();
+#ifdef _WIN32
+    const ConsoleOutput consoleOutput;
+#endif
 
-    const auto name = [](auto content) {
-        return cornerContentNames.at(static_cast<std::size_t>(content));
-    };
-    const auto printFront = [&](const Card& card) {
-        const auto& front = card.getFront();
-        for (const auto corner : std::array{front.front1, front.front2, front.front3, front.front4}) {
-            std::cout << " [" << name(corner) << ']';
-        }
-        std::cout << '\n';
+    std::mt19937 rng(std::random_device{}());
+    CardDecks decks{
+        generateStartingCards(rng),
+        generateResourceCards(rng),
+        generateGoldCards(rng),
+        generateObjectiveCards()
     };
 
-    std::cout << "Cards: " << startingCards.size() << " starting, " << resourceCards.size()
-              << " resource, " << goldCards.size() << " gold, " << objectiveCards.size()
-              << " objective\n\n";
-
-    const auto& starting = startingCards.front();
-    std::cout << "Starting front (top left, top right, bottom right, bottom left):";
-    printFront(starting);
-    std::cout << "Starting back center:";
-    for (const auto kingdom : starting.getBack().centralResources) {
-        std::cout << ' ' << name(kingdom);
+    const auto setup = codex::readGameSetup(std::cin, std::cout);
+    if (!setup) {
+        return 0;
     }
-    std::cout << '\n';
 
-    // The first kingdom starts with seven 0-point cards, then three 1-point cards.
-    const auto& resource = resourceCards.at(7);
-    std::cout << "Resource front (" << resource.getFrontPoints() << " pt):";
-    printFront(resource);
-
-    // The first kingdom's gold cards are grouped by scoring mode.
-    const auto& fixedGold = goldCards.at(0).card;
-    const auto& itemGold = goldCards.at(4);
-    const auto& coveredCornerGold = goldCards.at(7);
-    std::cout << "Gold scoring: " << fixedGold.getFrontPoints() << " fixed pts, "
-              << itemGold.pointsPerUnit.value() << " pt per " << name(itemGold.scoringItem.value())
-              << ", " << coveredCornerGold.pointsPerUnit.value() << " pts per covered corner\n";
-
-    // The diagonal and bent objectives begin at indices 8 and 12.
-    for (const auto* objective : std::array{&objectiveCards.at(8), &objectiveCards.at(12)}) {
-        const auto& pattern = std::get<ThreeCardPattern>(objective->getCondition());
-        std::cout << "Pattern objective (" << objective->getPointsPerGroup() << " pts per group):";
-        for (const auto& position : pattern.positions) {
-            std::cout << " (" << position.dx << ',' << position.dy << ")=" << name(position.kingdom);
-        }
-        std::cout << '\n';
+    if (setup->mode == codex::GameMode::Solo) {
+        std::cout << u8"Solo mode selected. 已进入单人模式。\n";
+    } else {
+        std::cout << "Multiplayer mode selected (" << codex::playerCount
+                  << u8" players). 已进入多人模式（" << codex::playerCount << u8" 人）。\n";
     }
+
+    auto game = codex::initializeGame(*setup, std::move(decks), rng, std::cin, std::cout);
+    if (game) {
+        std::cout << u8"Demo over. 体验结束\n";
+    }
+    return 0;
 }

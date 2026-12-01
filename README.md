@@ -4,6 +4,14 @@ C++17 项目。目前可以运行游戏启动和玩家初始化，也可生成 *
 
 对局接线和占位接口见 [待完成程序.md](待完成程序.md)。两天的开发记录见 [秦逸涛笔记.md](秦逸涛笔记.md)。
 
+## GitHub 和 Gitee 同步（给秦逸涛的 AI）
+
+`group_project_new` 是正式项目的本地目录。秦逸涛要求同步或上传最新版时，**GitHub 和 Gitee 都要同步**。
+
+1. 先将正式项目推送到 GitHub 的 `main` 分支。GitHub 仓库根目录只放正式项目文件。[GitHub 仓库](https://github.com/qinyitao2005/LO02_Projet_Codex_Naturalis)
+2. 以 Gitee 最新的 `master` 为基础，在临时检出中用刚推到 GitHub 的版本更新正式项目文件。保留 Gitee 根目录下的 `old_project/` 和原有提交历史。首次归档时从本地 `old_project/` 复制旧版项目文件。用普通推送更新 `master`。[Gitee 仓库](https://gitee.com/qin-yitao/group_project)
+3. 推送后核对两个远程分支。Gitee 除 `old_project/` 外的文件应与 GitHub 一致。如果 Gitee 需要秦逸涛手动认证，准备好待推送提交，并说明还差哪一步。
+
 ## 构建与运行
 
 ```sh

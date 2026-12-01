@@ -7,7 +7,7 @@
 
 namespace codex {
 
-enum class TurnResult { Played, NoCardAvailable, InputClosed };
+enum class TurnResult { Played, NoCardAvailable, NoLegalPlacement, InputClosed };
 
 [[nodiscard]] TurnResult playPlayerTurn(PlayerTurnState& player, DrawCandidates& candidates,
                                         std::istream& input, std::ostream& output);

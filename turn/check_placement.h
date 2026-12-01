@@ -5,13 +5,14 @@
 
 namespace codex {
 
+enum class PlacementStatus { InvalidPosition, BlockedCorner, Legal };
+
 struct PlacementCheck {
-    bool legal = false;
+    PlacementStatus status = PlacementStatus::InvalidPosition;
     std::vector<CoveredCorner> coveredCorners;
 };
 
-[[nodiscard]] PlacementCheck checkPlacement(const Board& board, const PlayableCard& card,
-                                             CardSide side, BoardPosition position);
+[[nodiscard]] PlacementCheck checkPlacement(const Board& board, BoardPosition position);
 
 } // namespace codex
 

@@ -1,4 +1,6 @@
 #include "cards/card_generator.h"
+#include "final_score.h"
+#include "game_controller.h"
 #include "game_start.h"
 #include "initialization/game_initialization.h"
 
@@ -64,8 +66,25 @@ int main() {
     }
 
     auto game = codex::initializeGame(*setup, std::move(decks), rng, std::cin, std::cout);
-    if (game) {
+    if (!game) {
+        return 0;
+    }
+
+    const auto endReason = game->mode == codex::GameMode::Solo
+        ? codex::playHumanVsAI(*game, std::cin, std::cout)
+        : codex::playHumanVsHuman(*game, std::cin, std::cout);
+
+    if (endReason == codex::GameEndReason::NotImplemented) {
         std::cout << u8"Demo over. 体验结束\n";
+    }
+    if (endReason != codex::GameEndReason::ReadyForFinalScore) {
+        return 0;
+    }
+
+    if (const auto result = codex::calculateFinalScore(*game)) {
+        codex::announceWinner(*result, std::cout);
+    } else {
+        std::cout << u8"Final scoring reached. 终局计分入口已触发，清算规则待实现。\n";
     }
     return 0;
 }

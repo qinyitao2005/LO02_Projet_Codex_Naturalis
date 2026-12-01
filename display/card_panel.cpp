@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <ostream>
+#include <utility>
 
 namespace codex::display {
 namespace {
@@ -23,6 +24,13 @@ std::string padRight(std::string_view text, std::size_t width) {
     return std::string{text} + std::string(width - textColumns(text), ' ');
 }
 
+std::string makeCornerRow(CornerContent left, CornerContent right) {
+    std::string row(cardWidth, ' ');
+    row[1] = cornerSymbol(left);
+    row[cardWidth - 2] = cornerSymbol(right);
+    return row;
+}
+
 } // namespace
 
 char cornerSymbol(CornerContent content) {
@@ -33,6 +41,13 @@ char cornerSymbol(CornerContent content) {
 std::string centerOnCard(std::string_view text) {
     const auto indentation = (cardWidth - std::min(cardWidth, textColumns(text))) / 2;
     return std::string(indentation, ' ') + std::string{text};
+}
+
+CardPanel makeCornerPanel(std::string title, const std::array<CornerContent, 4>& corners) {
+    CardPanel panel{std::move(title), {}};
+    panel.body.front() = makeCornerRow(corners[0], corners[1]);
+    panel.body.back() = makeCornerRow(corners[3], corners[2]);
+    return panel;
 }
 
 void printCardPair(const CardPanel& left, const CardPanel& right, std::ostream& output) {

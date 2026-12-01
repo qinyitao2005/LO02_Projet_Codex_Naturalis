@@ -13,9 +13,12 @@ extern int playerCount;
 
 enum class GameMode { Solo, Multiplayer };
 
+inline constexpr int defaultFinalRoundScore = 10;
+
 struct GameSetup {
     GameMode mode;
     std::vector<std::string> playerNames;
+    int finalRoundScore = defaultFinalRoundScore;
 };
 
 [[nodiscard]] std::optional<GameSetup> readGameSetup(std::istream& input, std::ostream& output);

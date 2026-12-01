@@ -5,6 +5,7 @@
 
 namespace codex {
 
+// The board already contains placedCard and has its covered corners marked.
 void recordPlacementScore(int& totalScore, const Board& board, const PlacedCard& placedCard,
                           const std::vector<CoveredCorner>& coveredCorners);
 

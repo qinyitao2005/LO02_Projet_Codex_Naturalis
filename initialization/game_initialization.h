@@ -25,11 +25,15 @@ struct GameState {
     std::vector<InitializedPlayer> players;
     std::array<ObjectiveCard, 2> commonObjectives;
     CardDecks decks;
+    DrawCandidates drawCandidates{};
+    int finalRoundScore = defaultFinalRoundScore;
 };
 
 [[nodiscard]] std::optional<GameState> initializeGame(const GameSetup& setup, CardDecks decks,
                                                      std::mt19937& rng, std::istream& input,
                                                      std::ostream& output);
+
+void refillDrawCandidates(GameState& game);
 
 } // namespace codex
 

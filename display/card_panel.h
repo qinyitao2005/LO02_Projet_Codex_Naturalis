@@ -24,6 +24,7 @@ struct CardPanel {
 
 [[nodiscard]] char cornerSymbol(CornerContent content);
 [[nodiscard]] std::string centerOnCard(std::string_view text);
+[[nodiscard]] CardPanel makeCornerPanel(std::string title, const std::array<CornerContent, 4>& corners);
 void printCardPair(const CardPanel& left, const CardPanel& right, std::ostream& output);
 
 } // namespace codex::display

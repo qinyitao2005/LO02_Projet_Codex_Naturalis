@@ -1,8 +1,12 @@
 # Codex Naturalis · LO02 小组项目
 
-C++17 项目。目前可以运行游戏启动和玩家初始化，也可生成 **6 张起始牌、40 张资源牌、40 张黄金牌和 16 张目标牌**并运行牌组演示。单回合的输入、返回、确认和落牌流程已经接入库，依赖的展示、放置判定与计分接口还待实现。
+C++17 项目。人人对打已接通发牌、抽牌、棋盘摆放和即时计分。牌组演示可生成 **6 张起始牌、40 张资源牌、40 张黄金牌和 16 张目标牌**。人机对局和终局目标清算仍保留入口。
 
-对局接线和占位接口见 [待完成程序.md](待完成程序.md)。两天的开发记录见 [秦逸涛笔记.md](秦逸涛笔记.md)。
+- [人人对打试玩](规则指南/人人对打试玩.md) 记录两人从开局到触发终局的按键步骤。
+- [对局主控](对局主控.md) 说明 `main()`、模式入口、轮转和结算的调用关系。
+- [待完成程序](待完成程序.md) 记录正式单回合的流程和还要补的接口。
+- [积分规则](规则指南/积分规则.md) 记录官方原版和项目规则。
+- [秦逸涛笔记](秦逸涛笔记.md) 保存开发记录，最新一节记录人人对打、摆放和计分。
 
 ## GitHub 和 Gitee 同步（给秦逸涛的 AI）
 
@@ -21,15 +25,19 @@ cmake --build cmake-build-debug --config Debug
 
 构建生成两个可执行程序。单配置构建通常输出到 `cmake-build-debug/`，Visual Studio 多配置构建通常输出到 `cmake-build-debug/Debug/`。
 
-- `codex_game` 是试玩程序。先生成四类牌，再在欢迎页按 Enter，输入 `1–4` 人和真人姓名。选 `1` 自动进入单人模式。完成个人目标、起始牌和公共目标的初始化后，打印 `Demo over. 体验结束` 并退出。游戏提示在同一行先显示英文，再显示中文。
+- `codex_game` 是试玩程序。选择 `2–4` 人即可抽牌、摆放和计分。开局可设置触发结算的分数，直接回车默认 10 分。达标后走完本轮再进入终局计分入口。操作步骤见 [人人对打试玩](规则指南/人人对打试玩.md)。选 `1` 人进入人机占位入口。
 - `card_demo` 打印四类牌的数量，以及部分牌面和计分参数。
 
 ## 游戏启动函数
 
 | 函数 | 功能 | 实现情况 |
 |---|---|---|
-| [`main()`](main.cpp) | 生成四类牌，读取人数、模式和姓名，调用游戏初始化。初始化成功后打印「体验结束」。 | 已实现，`codex_game` 的入口 |
-| [`codex::readGameSetup()`](game_start.h) | 显示欢迎页并等待 Enter，读取人数和姓名，设置模式与全局人数，并返回 `GameSetup`。输入结束时返回空值。 | 已实现 |
+| [`main()`](main.cpp) | 读取开局设置并初始化，进入选定模式，按对局返回的状态清算分数并公布结果。 | 已接好入口流程 |
+| [`codex::playHumanVsHuman()`](game_controller.h) | 按座位调用真实回合并补公共候选。有人达到本局结算门槛后，走完本轮再返回清算状态。 | 已实现 |
+| [`codex::playHumanVsAI()`](game_controller.h) | 人机对局入口。 | 占位 |
+| [`codex::calculateFinalScore()`](final_score.h) | 接收整局状态，清算后返回玩家总分和胜利者。 | 占位 |
+| [`codex::announceWinner()`](final_score.cpp) | 根据清算结果输出每位玩家的总分和胜利者。 | 已实现 |
+| [`codex::readGameSetup()`](game_start.h) | 显示欢迎页，读取人数、姓名和结算门槛，返回 `GameSetup`。输入结束时返回空值。 | 已实现 |
 | [`readPlayerCount()`](game_start.cpp) | 读取 `1–4` 之间的整数，遇到无效输入时提示重试。 | 已实现，启动模块内部使用 |
 | [`trimWhitespace()`](game_start.cpp) | 去掉输入首尾的空白，保留姓名中间的空格。 | 已实现，启动模块内部使用 |
 | `ConsoleOutput::ConsoleOutput()` | 在 Windows 控制台启用终端清屏序列和 UTF-8 输出。 | 已实现，游戏入口内部使用 |
@@ -45,11 +53,12 @@ cmake --build cmake-build-debug --config Debug
 
 按输入姓名的顺序交接终端。每位玩家按 Enter 后，从两张个人目标牌中保留一张，另一张弃置。程序清屏后，玩家选择起始牌朝向，起始牌落在个人桌面的 `(0,0)`。之后从剩余牌中抽两张公共目标，打印「请大家记录」，等待 Enter。
 
-`GameState::players` 保存按座位排列的姓名、个人目标和玩家桌面。`commonObjectives` 保存两张公共目标，`decks` 保存剩余的牌，包括后续发初始手牌和补公共候选区所需的资源牌与黄金牌。
+`GameState::players` 保存姓名、个人目标、手牌、棋盘和即时分。`commonObjectives` 保存两张公共目标，`decks` 保存剩余牌组，`drawCandidates` 保存全员共用的四格候选牌，`finalRoundScore` 保存本局结算门槛。
 
 | 函数 | 功能 | 实现情况 |
 |---|---|---|
-| [`codex::initializeGame()`](initialization/game_initialization.h) | 接收主程序已生成的牌组，分别洗好目标牌和起始牌，处理个人目标、起始牌朝向和公共目标。返回的 `GameState` 包含玩家桌面和剩余牌组。 | 已实现 |
+| [`codex::initializeGame()`](initialization/game_initialization.h) | 洗牌，为每人设置起始牌和目标牌、发两张资源牌和一张黄金牌，并填好公共候选区。 | 已实现 |
+| [`codex::refillDrawCandidates()`](initialization/game_initialization.h) | 从同类牌堆补空槽，牌堆为空时保留空槽。 | 已实现 |
 | `takeTopCard()` | 取走牌堆顶部的一张牌。 | 已实现，初始化模块内部使用 |
 | `waitForEnter()` | 提示终端交接或记录公共目标，并等待读入一行。 | 已实现，初始化模块内部使用 |
 | `readSelection()` | 读取 `1` 或 `2`，无效时提示重输。 | 已实现，初始化模块内部使用 |
@@ -65,8 +74,8 @@ cmake --build cmake-build-debug --config Debug
 | `makeObjectivePanel()` | 把目标分值、所需的资源或物品、以及牌面图案排进卡片。内部的两个 lambda 分别读取符号名称和处理条件类型。 | 已实现，目标展示内部使用 |
 | `drawPattern()` | 按向右 `x`、向下 `y` 的坐标画出三张牌的位置和群系。点号代表该格没有条件。 | 已实现，目标展示内部使用 |
 | [`codex::displayStartingCard()`](display/display_starting_card.cpp) | 并排展示起始牌的正反面，标出四角和背面中央资源。 | 已实现 |
-| `makeSidePanel()` | 把同一面的四角排到上排和下排。 | 已实现，起始牌展示内部使用 |
-| `makeCornerRow()` | 生成一行，左、右两端分别放角位符号。 | 已实现，起始牌展示内部使用 |
+| `makeCornerPanel()` | 把一面的四角排进卡框。 | 已实现，起始牌和手牌共用 |
+| `makeCornerRow()` | 生成卡框的上排或下排，左右两端放角位符号。 | 已实现，卡框模块内部使用 |
 | [`codex::display::printCardPair()`](display/card_panel.cpp) | 用相同宽度画边框，逐行输出两张并排的卡片。 | 已实现 |
 | `codex::display::cornerSymbol()` | 把角位属性转换为单字符符号。 | 已实现 |
 | `codex::display::centerOnCard()` | 将图案行或中央资源文字居中。 | 已实现 |
@@ -77,7 +86,7 @@ cmake --build cmake-build-debug --config Debug
 
 牌的定义和四类牌的生成代码集中在 [`cards/`](cards/)。其他模块可以包含 `cards/card.h` 读取牌的类型，包含 `cards/card_generator.h` 使用牌组生成入口。
 
-前三个生成函数接收调用方传入的 `std::mt19937`。目标牌按固定顺序生成。黄金牌的按物品和按覆盖角计分只生成参数，实际得分由对局模块计算。
+前三个生成函数接收调用方传入的 `std::mt19937`。目标牌按固定顺序生成。黄金牌生成器保存按物品和按覆盖角的计分参数，单回合的即时计分函数按这些参数计算。
 
 | 函数 | 功能 | 实现情况 |
 |---|---|---|
@@ -114,29 +123,29 @@ cmake --build cmake-build-debug --config Debug
 
 ## 单回合函数
 
-对局控制器调用 `codex::playPlayerTurn()`，传入该玩家的手牌、桌面、分数和共享候选区。手牌为空时强制抽牌。有手牌时可以跳过抽牌。选位置后先预览将被覆盖的角，按 `n` 返回选位置，按 `y` 才提交放牌。完整调用顺序及接线示例见 [待完成程序.md](待完成程序.md)。
+对局控制器调用 `codex::playPlayerTurn()`，传入该玩家的状态和共享候选区。回合开头显示当前资源和物品。手牌为零时必须抽牌，有一到两张时可选抽牌，三张时直接选手牌。输入落点后，程序报告覆盖和损失。按 `y` 放牌计分，按 `n` 重选落点。换人时，下一位按 Enter 才开始回合。完整调用顺序见 [待完成程序.md](待完成程序.md)。
 
 | 函数 | 功能 | 实现情况 |
 |---|---|---|
-| [`codex::playPlayerTurn()`](turn/player_turn.h) | 调度抽牌、展示手牌、选择手牌及放置流程，返回已放牌、无牌可用或输入结束。 | 主流程已实现，依赖下表的五个占位接口 |
+| [`codex::playPlayerTurn()`](turn/player_turn.h) | 显示资源、调度抽牌、选牌、落牌和计分，返回已出牌、无牌、无落点或输入结束。 | 已实现 |
 | [`codex::PlacedCard::corners()`](turn/turn_state.h) | 读取已放牌当前朝向的原始四角内容。角位是否被盖住由 `PlacedCard::covered` 记录。 | 已实现 |
 | [`readChoice()`](turn/player_turn.cpp) | 反复读取数字选项，检查格式与范围，输入结束时返回空值。 | 已实现，回合模块内部使用 |
 | [`readYesNo()`](turn/player_turn.cpp) | 读取 `y/n`，接受大写或小写，输入结束时返回空值。 | 已实现，回合模块内部使用 |
-| [`drawCard()`](turn/player_turn.cpp) | 调用候选牌展示，询问要拿哪一张，将选中的牌移入手牌并清空候选槽。 | 抽牌交互与状态更新已实现，候选展示和补牌待接入 |
-| [`showCoveredCorners()`](turn/player_turn.cpp) | 根据单点检测结果显示将被盖住的牌、坐标、角位及原来的角内容。 | 已实现，依赖检测结果 |
-| [`playSelectedCard()`](turn/player_turn.cpp) | 处理选正反面、选位置、覆盖预览和确认。确认后更新桌面与覆盖标记、移出手牌并调用计分。 | 交互与状态更新已实现，依赖扫描、检测和计分接口 |
+| [`drawCard()`](turn/player_turn.cpp) | 询问要拿哪一张，将选中的牌移入手牌并清空候选槽。 | 已实现 |
+| [`showCoveredCorners()`](turn/player_turn.cpp) | 显示受影响的旧牌角，汇总损失的资源和物品。 | 已实现 |
+| [`playSelectedCard()`](turn/player_turn.cpp) | 选择朝向，检查黄金牌正面门槛，预览覆盖并确认落牌，再更新桌面、手牌和即时分。 | 已实现 |
+| [`codex::recordPlacementScore()`](turn/record_placement_score.cpp) | 按牌面、落牌后的棋盘和本次覆盖记录计算并累加即时分。 | 已实现 |
 
-`player_turn.cpp` 内还有三个直接使用的匿名 lambda，分别用于检查候选区是否还有牌、从牌型变体中读取牌面对象、把选中的手牌转换为桌面牌。三处均已实现。
-
-### 五个待实现的接口
+### 牌面和棋盘接口
 
 | 函数 | 功能 | 实现情况 |
 |---|---|---|
-| [`codex::displayDrawCandidates()`](turn/display_draw_candidates.cpp) | 展示公共候选区，前两格是资源牌，后两格是黄金牌，编号 `1–4`。 | 占位，目前没有展示内容 |
-| [`codex::displayHand()`](turn/display_hand.cpp) | 抽牌阶段结束后，按顺序展示玩家现有手牌和编号。 | 占位，目前没有展示内容 |
-| [`codex::scanLegalPositions()`](turn/scan_legal_positions.cpp) | 扫描桌面，对候选坐标调用单点检测，返回去重后的合法坐标。 | 占位，目前返回空列表 |
-| [`codex::checkPlacement()`](turn/check_placement.cpp) | 检查指定牌和朝向能否放到指定坐标，返回合法性和将被盖住的旧牌角位。 | 占位，目前返回不合法和空覆盖记录 |
-| [`codex::recordPlacementScore()`](turn/record_placement_score.cpp) | 放牌成功后根据牌面、桌面和覆盖记录计算本次得分，并累加到玩家分数。 | 占位，计分逻辑待实现 |
+| [`codex::displayDrawCandidates()`](turn/display_draw_candidates.cpp) | 两排卡框展示编号 `1–4` 的公共候选正面，上排资源牌，下排黄金牌。 | 已实现 |
+| [`codex::displayHand()`](turn/display_hand.cpp) | 每张手牌一组卡框，正面在左、背面在右。 | 已实现 |
+| [`codex::displayBoardPreview()`](turn/display_board_preview.h) | 用 `A`、`O`、`X` 和数字显示棋盘。 | 已实现 |
+| [`codex::scanLegalPositions()`](turn/scan_legal_positions.cpp) | 扫描对角候选点，返回合法和角槽被挡的位置。 | 已实现 |
+| [`codex::checkPlacement()`](turn/check_placement.cpp) | 判断坐标能否接牌，列出一次落牌会盖住的全部旧牌角。 | 已实现 |
+| [`codex::countVisibleSymbols()`](turn/board_symbols.cpp) | 统计朝上牌面露出的资源和物品，供门槛与物品分共用。 | 已实现 |
 
 ## 演示入口
 
@@ -146,4 +155,4 @@ cmake --build cmake-build-debug --config Debug
 | `main()` 内的 `name` | 把角位内容或群系枚举转换成显示名称。 | 已实现 |
 | `main()` 内的 `printFront` | 按左上、右上、右下、左下依次输出一张牌的正面四角。 | 已实现 |
 
-完整对局还需要初始手牌与玩家轮转、公共候选补牌、目标匹配、终局结算及单人模式的对手流程。牌组生成的详细配额见 [秦逸涛笔记.md](秦逸涛笔记.md)。
+终局仍需实现目标匹配和清算，人机模式仍需补 AI 对手流程。牌组生成的详细配额见 [秦逸涛笔记.md](秦逸涛笔记.md)。

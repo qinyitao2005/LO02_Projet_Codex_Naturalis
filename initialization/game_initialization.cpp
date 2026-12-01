@@ -62,9 +62,14 @@ std::optional<GameState> initializeGame(const GameSetup& setup, CardDecks decks,
     if (decks.starting.size() < humanCount || decks.objective.size() < humanCount * 2 + 2) {
         throw std::invalid_argument(u8"Not enough starting or objective cards. 起始牌或目标牌数量不足。");
     }
+    if (decks.resource.size() < 2 * humanCount + 2 || decks.gold.size() < humanCount + 2) {
+        throw std::invalid_argument(u8"Not enough resource or gold cards. 资源牌或黄金牌数量不足。");
+    }
 
     std::shuffle(decks.objective.begin(), decks.objective.end(), rng);
     std::shuffle(decks.starting.begin(), decks.starting.end(), rng);
+    std::shuffle(decks.resource.begin(), decks.resource.end(), rng);
+    std::shuffle(decks.gold.begin(), decks.gold.end(), rng);
 
     std::vector<InitializedPlayer> players;
     players.reserve(humanCount);
@@ -97,6 +102,9 @@ std::optional<GameState> initializeGame(const GameSetup& setup, CardDecks decks,
 
         PlayerTurnState turn;
         turn.board.push_back({std::move(startingCard), {0, 0}, side});
+        turn.hand.push_back(takeTopCard(decks.resource));
+        turn.hand.push_back(takeTopCard(decks.resource));
+        turn.hand.push_back(takeTopCard(decks.gold));
         players.push_back({name, std::move(secretObjective), std::move(turn)});
     }
 
@@ -108,7 +116,26 @@ std::optional<GameState> initializeGame(const GameSetup& setup, CardDecks decks,
         return std::nullopt;
     }
 
-    return GameState{setup.mode, std::move(players), std::move(commonObjectives), std::move(decks)};
+    GameState game{setup.mode, std::move(players), std::move(commonObjectives), std::move(decks)};
+    game.finalRoundScore = setup.finalRoundScore;
+    refillDrawCandidates(game);
+    return game;
+}
+
+void refillDrawCandidates(GameState& game) {
+    for (std::size_t index = 0; index < game.drawCandidates.size(); ++index) {
+        auto& slot = game.drawCandidates[index];
+        if (slot) {
+            continue;
+        }
+        if (index < 2) {
+            if (!game.decks.resource.empty()) {
+                slot.emplace(takeTopCard(game.decks.resource));
+            }
+        } else if (!game.decks.gold.empty()) {
+            slot.emplace(takeTopCard(game.decks.gold));
+        }
+    }
 }
 
 } // namespace codex

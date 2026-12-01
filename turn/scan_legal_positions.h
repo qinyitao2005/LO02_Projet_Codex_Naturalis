@@ -5,9 +5,12 @@
 
 namespace codex {
 
-[[nodiscard]] std::vector<BoardPosition> scanLegalPositions(const Board& board,
-                                                            const PlayableCard& card,
-                                                            CardSide side);
+struct PlacementOptions {
+    std::vector<BoardPosition> legal;
+    std::vector<BoardPosition> blocked;
+};
+
+[[nodiscard]] PlacementOptions scanLegalPositions(const Board& board);
 
 } // namespace codex
 

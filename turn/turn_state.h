@@ -26,12 +26,15 @@ struct BoardPosition {
     int y; // Increases down the board.
 };
 
+inline constexpr std::array<BoardPosition, 4> cornerOffsets{{{-1, -1}, {1, -1}, {1, 1}, {-1, 1}}};
+
 struct PlacedCard {
     BoardCard card;
     BoardPosition position;
     CardSide side;
     std::array<bool, 4> covered{};
 
+    [[nodiscard]] const Card& baseCard() const;
     [[nodiscard]] std::array<CornerContent, 4> corners() const;
 };
 

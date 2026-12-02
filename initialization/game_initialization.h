@@ -14,10 +14,13 @@
 
 namespace codex {
 
+enum class PlayerControl { Human, Computer };
+
 struct InitializedPlayer {
     std::string name;
     ObjectiveCard secretObjective;
     PlayerTurnState turn;
+    PlayerControl control = PlayerControl::Human;
 };
 
 struct GameState {

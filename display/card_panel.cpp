@@ -50,6 +50,19 @@ CardPanel makeCornerPanel(std::string title, const std::array<CornerContent, 4>&
     return panel;
 }
 
+void printCard(const CardPanel& panel, std::ostream& output) {
+    auto width = std::max(cardWidth, textColumns(panel.title));
+    for (const auto& row : panel.body) {
+        width = std::max(width, textColumns(row));
+    }
+    const auto border = '+' + std::string(width, '-') + '+';
+    output << panel.title << '\n' << border << '\n';
+    for (const auto& row : panel.body) {
+        output << '|' << padRight(row, width) << "|\n";
+    }
+    output << border << '\n';
+}
+
 void printCardPair(const CardPanel& left, const CardPanel& right, std::ostream& output) {
     auto width = std::max({cardWidth, textColumns(left.title), textColumns(right.title)});
     for (std::size_t row = 0; row < left.body.size(); ++row) {

@@ -74,17 +74,16 @@ int main() {
         ? codex::playHumanVsAI(*game, std::cin, std::cout)
         : codex::playHumanVsHuman(*game, std::cin, std::cout);
 
-    if (endReason == codex::GameEndReason::NotImplemented) {
-        std::cout << u8"Demo over. 体验结束\n";
-    }
     if (endReason != codex::GameEndReason::ReadyForFinalScore) {
         return 0;
     }
 
-    if (const auto result = codex::calculateFinalScore(*game)) {
+    std::cout << u8"\n======== Game over 游戏结束 ===========\n"
+              << u8"Calculating scores 分数统计中........\n" << std::flush;
+    const auto result = codex::calculateFinalScore(*game);
+    std::cout << u8"======== Scoring complete 分数统计结束 =======\n";
+    if (result) {
         codex::announceWinner(*result, std::cout);
-    } else {
-        std::cout << u8"Final scoring reached. 终局计分入口已触发，清算规则待实现。\n";
     }
     return 0;
 }

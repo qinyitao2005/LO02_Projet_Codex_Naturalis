@@ -14,6 +14,7 @@ namespace codex {
 using PlayableCard = std::variant<ResourceCard, GoldCardRecord>;
 using BoardCard = std::variant<StartingCard, ResourceCard, GoldCardRecord>;
 using Hand = std::vector<PlayableCard>;
+inline constexpr std::size_t maxHandSize = 3;
 
 // Slots 1 and 2 are for resource cards. Slots 3 and 4 are for gold cards.
 using DrawCandidates = std::array<std::optional<PlayableCard>, 4>;

@@ -55,6 +55,14 @@ std::string centerResources(const CardBack& back) {
     return text;
 }
 
+CardPanel makePlayableBackPanel(const PlayableCard& card) {
+    const auto* gold = std::get_if<GoldCardRecord>(&card);
+    const auto& back = gold ? gold->card.getBack() : std::get<ResourceCard>(card).getBack();
+    auto panel = makeCornerPanel(u8"Back 背面", {back.back1, back.back2, back.back3, back.back4});
+    panel.body[2] = centerOnCard(centerResources(back));
+    return panel;
+}
+
 } // namespace
 
 std::string_view playableTypeName(const PlayableCard& card) {
@@ -72,13 +80,14 @@ CardPanel makePlayableFrontPanel(const PlayableCard& card, std::string title) {
     return panel;
 }
 
+void printPlayedCard(const PlayableCard& card, CardSide side, std::ostream& output) {
+    const auto panel = side == CardSide::Front ? makePlayableFrontPanel(card, u8"Front 正面")
+                                               : makePlayableBackPanel(card);
+    printCard(panel, output);
+}
+
 void printPlayableCardPair(const PlayableCard& card, std::ostream& output) {
-    const auto* gold = std::get_if<GoldCardRecord>(&card);
-    const auto& back = gold ? gold->card.getBack() : std::get<ResourceCard>(card).getBack();
-    const auto frontPanel = makePlayableFrontPanel(card, u8"Front 正面");
-    auto backPanel = makeCornerPanel(u8"Back 背面", {back.back1, back.back2, back.back3, back.back4});
-    backPanel.body[2] = centerOnCard(centerResources(back));
-    printCardPair(frontPanel, backPanel, output);
+    printCardPair(makePlayableFrontPanel(card, u8"Front 正面"), makePlayableBackPanel(card), output);
 }
 
 void printPlayableLegend(std::ostream& output) {

@@ -13,7 +13,9 @@ struct GameState;
 struct PlayerFinalScore {
     std::string name;
     int total;
-    bool isWinner;
+    bool isWinner = false;
+    int placementPoints = 0;
+    int objectivePoints = 0;
 };
 
 using FinalScoreResult = std::vector<PlayerFinalScore>;

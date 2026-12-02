@@ -1,5 +1,6 @@
 #include "game_initialization.h"
 
+#include "Tybor_Kwelein/tybor_turn.h"
 #include "display/display_objective_cards.h"
 #include "display/display_starting_card.h"
 
@@ -19,6 +20,15 @@ CardType takeTopCard(std::vector<CardType>& deck) {
     auto card = std::move(deck.back());
     deck.pop_back();
     return card;
+}
+
+PlayerTurnState dealStartingTurn(CardDecks& decks, StartingCard startingCard, CardSide side) {
+    PlayerTurnState turn;
+    turn.board.push_back({std::move(startingCard), {0, 0}, side});
+    turn.hand.push_back(takeTopCard(decks.resource));
+    turn.hand.push_back(takeTopCard(decks.resource));
+    turn.hand.push_back(takeTopCard(decks.gold));
+    return turn;
 }
 
 bool waitForEnter(std::istream& input, std::ostream& output, std::string_view prompt) {
@@ -56,13 +66,18 @@ void clearPrivateView(std::ostream& output) {
 std::optional<GameState> initializeGame(const GameSetup& setup, CardDecks decks, std::mt19937& rng,
                                         std::istream& input, std::ostream& output) {
     const auto humanCount = setup.playerNames.size();
-    if (humanCount == 0 || humanCount > 4) {
+    const bool solo = setup.mode == GameMode::Solo;
+    const auto seatCount = humanCount + solo;
+    if (humanCount == 0 || seatCount > 4) {
         throw std::invalid_argument(u8"Game initialization requires 1 to 4 players. 游戏初始化需要 1 到 4 位玩家。");
     }
-    if (decks.starting.size() < humanCount || decks.objective.size() < humanCount * 2 + 2) {
+    if (solo && humanCount != 1) {
+        throw std::invalid_argument(u8"Solo mode needs one human player. 单人模式需要一位真人玩家。");
+    }
+    if (decks.starting.size() < seatCount || decks.objective.size() < seatCount * 2 + 2) {
         throw std::invalid_argument(u8"Not enough starting or objective cards. 起始牌或目标牌数量不足。");
     }
-    if (decks.resource.size() < 2 * humanCount + 2 || decks.gold.size() < humanCount + 2) {
+    if (decks.resource.size() < 2 * seatCount + 2 || decks.gold.size() < seatCount + 2) {
         throw std::invalid_argument(u8"Not enough resource or gold cards. 资源牌或黄金牌数量不足。");
     }
 
@@ -72,7 +87,7 @@ std::optional<GameState> initializeGame(const GameSetup& setup, CardDecks decks,
     std::shuffle(decks.gold.begin(), decks.gold.end(), rng);
 
     std::vector<InitializedPlayer> players;
-    players.reserve(humanCount);
+    players.reserve(seatCount);
     for (const auto& name : setup.playerNames) {
         const auto handoff = "\nPass the terminal to " + name + u8". 请把终端交给 " + name + u8"。\n";
         if (!waitForEnter(input, output, handoff + u8"Press Enter when ready. 准备好后按 Enter。\n")) {
@@ -100,12 +115,16 @@ std::optional<GameState> initializeGame(const GameSetup& setup, CardDecks decks,
         }
         const auto side = *sideChoice == 1 ? CardSide::Front : CardSide::Back;
 
-        PlayerTurnState turn;
-        turn.board.push_back({std::move(startingCard), {0, 0}, side});
-        turn.hand.push_back(takeTopCard(decks.resource));
-        turn.hand.push_back(takeTopCard(decks.resource));
-        turn.hand.push_back(takeTopCard(decks.gold));
-        players.push_back({name, std::move(secretObjective), std::move(turn)});
+        players.push_back({name, std::move(secretObjective),
+                           dealStartingTurn(decks, std::move(startingCard), side)});
+    }
+
+    if (solo) {
+        auto secretObjective = takeTopCard(decks.objective);
+        decks.objective.pop_back(); // Tybor keeps the first of its two choices.
+        players.push_back({tybor::name, std::move(secretObjective),
+                           dealStartingTurn(decks, takeTopCard(decks.starting), tybor::startingSide),
+                           PlayerControl::Computer});
     }
 
     std::array commonObjectives{takeTopCard(decks.objective), takeTopCard(decks.objective)};

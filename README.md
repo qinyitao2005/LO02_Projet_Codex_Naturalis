@@ -1,8 +1,9 @@
 # Codex Naturalis · LO02 小组项目
 
-C++17 项目。人人对打已接通发牌、抽牌、棋盘摆放和即时计分。牌组演示可生成 **6 张起始牌、40 张资源牌、40 张黄金牌和 16 张目标牌**。人机对局和终局目标清算仍保留入口。
+C++17 项目。支持单人对 Tybor Kwelein 和 2–4 人对打。两种模式均可从发牌进行到终局计分及公布胜者。牌组演示可生成 **6 张起始牌、40 张资源牌、40 张黄金牌和 16 张目标牌**。
 
-- [人人对打试玩](规则指南/人人对打试玩.md) 记录两人从开局到触发终局的按键步骤。
+- [人人对打试玩](规则指南/人人对打试玩.md) 记录两人从开局到终局结算的操作。
+- [游戏 AI · Tybor Kwelein](<游戏ai-Tybor Kwelein.md>) 记录单人模式、AI 决策和子程序。
 - [对局主控](对局主控.md) 说明 `main()`、模式入口、轮转和结算的调用关系。
 - [待完成程序](待完成程序.md) 记录正式单回合的流程和还要补的接口。
 - [积分规则](规则指南/积分规则.md) 记录官方原版和项目规则。
@@ -25,7 +26,7 @@ cmake --build cmake-build-debug --config Debug
 
 构建生成两个可执行程序。单配置构建通常输出到 `cmake-build-debug/`，Visual Studio 多配置构建通常输出到 `cmake-build-debug/Debug/`。
 
-- `codex_game` 是试玩程序。选择 `2–4` 人即可抽牌、摆放和计分。开局可设置触发结算的分数，直接回车默认 10 分。达标后走完本轮再进入终局计分入口。操作步骤见 [人人对打试玩](规则指南/人人对打试玩.md)。选 `1` 人进入人机占位入口。
+- `codex_game` 开局选择 1 人进入人机模式，选择 2–4 人进入人人对打。结算门槛默认 10 分，可在开局调整。达标后走完本轮并结算，随后显示各方分数和获胜者。 [人人对打试玩](规则指南/人人对打试玩.md)
 - `card_demo` 打印四类牌的数量，以及部分牌面和计分参数。
 
 ## 游戏启动函数
@@ -34,9 +35,11 @@ cmake --build cmake-build-debug --config Debug
 |---|---|---|
 | [`main()`](main.cpp) | 读取开局设置并初始化，进入选定模式，按对局返回的状态清算分数并公布结果。 | 已接好入口流程 |
 | [`codex::playHumanVsHuman()`](game_controller.h) | 按座位调用真实回合并补公共候选。有人达到本局结算门槛后，走完本轮再返回清算状态。 | 已实现 |
-| [`codex::playHumanVsAI()`](game_controller.h) | 人机对局入口。 | 占位 |
-| [`codex::calculateFinalScore()`](final_score.h) | 接收整局状态，清算后返回玩家总分和胜利者。 | 占位 |
-| [`codex::announceWinner()`](final_score.cpp) | 根据清算结果输出每位玩家的总分和胜利者。 | 已实现 |
+| [`codex::playHumanVsAI()`](game_controller.h) | 真人和 Tybor 轮流行动，使用同一套终局规则。 | 已实现 |
+| [`codex::tybor::playTurn()`](Tybor_Kwelein/tybor_turn.h) | 自动抽牌，按即时分、资源数和可用落点选择落牌。 | 已实现 |
+| [`codex::calculateFinalScore()`](final_score.h) | 结算所有玩家的落牌分和目标分，并标记胜者。 | 已实现 |
+| [`codex::calculateObjectiveScore()`](objective_score.h) | 根据一名玩家的最终棋盘计算一张目标牌的得分。 | 已实现 |
+| [`codex::announceWinner()`](final_score.cpp) | 按座位显示落牌分、目标分和总分，并公布胜者。 | 已实现 |
 | [`codex::readGameSetup()`](game_start.h) | 显示欢迎页，读取人数、姓名和结算门槛，返回 `GameSetup`。输入结束时返回空值。 | 已实现 |
 | [`readPlayerCount()`](game_start.cpp) | 读取 `1–4` 之间的整数，遇到无效输入时提示重试。 | 已实现，启动模块内部使用 |
 | [`trimWhitespace()`](game_start.cpp) | 去掉输入首尾的空白，保留姓名中间的空格。 | 已实现，启动模块内部使用 |
@@ -51,7 +54,7 @@ cmake --build cmake-build-debug --config Debug
 
 ## 游戏初始化函数
 
-按输入姓名的顺序交接终端。每位玩家按 Enter 后，从两张个人目标牌中保留一张，另一张弃置。程序清屏后，玩家选择起始牌朝向，起始牌落在个人桌面的 `(0,0)`。之后从剩余牌中抽两张公共目标，打印「请大家记录」，等待 Enter。
+按输入姓名的顺序交接终端。每位真人按 Enter 后，从两张个人目标牌中保留一张，另一张弃置。程序清屏后，玩家选择起始牌朝向，起始牌落在个人桌面的 `(0,0)`。单人模式下程序自动给 Tybor 发牌并放置起始牌。之后从剩余牌中抽两张公共目标，打印「请大家记录」，等待 Enter。
 
 `GameState::players` 保存姓名、个人目标、手牌、棋盘和即时分。`commonObjectives` 保存两张公共目标，`decks` 保存剩余牌组，`drawCandidates` 保存全员共用的四格候选牌，`finalRoundScore` 保存本局结算门槛。
 
@@ -95,7 +98,7 @@ cmake --build cmake-build-debug --config Debug
 | `generateResourceCards()` 内的 `addCard` | 打乱一张资源牌的正面四角，组装牌面并加入牌组。 | 已实现 |
 | [`generateGoldCards()`](cards/gold_card_generator.cpp) | 每个群系生成 10 张黄金牌，保存放置门槛及固定分、按物品或按覆盖角的计分参数。 | 已实现 |
 | `generateGoldCards()` 内的 `makeCard` | 打乱黄金牌的正面四角，填入主、副群系的放置门槛，然后构造一张黄金牌。 | 已实现 |
-| [`generateObjectiveCards()`](cards/objective_card_generator.cpp) | 生成 16 张目标牌，包含同类资源、同类物品、三种物品各一个及三牌图案。 | 已实现牌组数据，匹配与结算待实现 |
+| [`generateObjectiveCards()`](cards/objective_card_generator.cpp) | 生成 16 张目标牌，包含同类资源、同类物品、三种物品各一个及三牌图案。 | 已实现 |
 
 ## 牌类的成员函数
 
@@ -145,7 +148,7 @@ cmake --build cmake-build-debug --config Debug
 | [`codex::displayBoardPreview()`](turn/display_board_preview.h) | 用 `A`、`O`、`X` 和数字显示棋盘。 | 已实现 |
 | [`codex::scanLegalPositions()`](turn/scan_legal_positions.cpp) | 扫描对角候选点，返回合法和角槽被挡的位置。 | 已实现 |
 | [`codex::checkPlacement()`](turn/check_placement.cpp) | 判断坐标能否接牌，列出一次落牌会盖住的全部旧牌角。 | 已实现 |
-| [`codex::countVisibleSymbols()`](turn/board_symbols.cpp) | 统计朝上牌面露出的资源和物品，供门槛与物品分共用。 | 已实现 |
+| [`codex::countVisibleSymbols()`](turn/board_symbols.cpp) | 统计可见资源和物品，供落牌门槛、物品即时分和终局目标计分共用。 | 已实现 |
 
 ## 演示入口
 
@@ -155,4 +158,4 @@ cmake --build cmake-build-debug --config Debug
 | `main()` 内的 `name` | 把角位内容或群系枚举转换成显示名称。 | 已实现 |
 | `main()` 内的 `printFront` | 按左上、右上、右下、左下依次输出一张牌的正面四角。 | 已实现 |
 
-终局仍需实现目标匹配和清算，人机模式仍需补 AI 对手流程。牌组生成的详细配额见 [秦逸涛笔记.md](秦逸涛笔记.md)。
+牌组生成的详细配额见 [秦逸涛笔记.md](秦逸涛笔记.md)。

@@ -14,14 +14,17 @@ add_library(group_project_new STATIC
     cards/gold_card_generator.cpp
     cards/objective_card_generator.cpp
     final_score.cpp
+    objective_score.cpp
     game_controller.cpp
     game_start.cpp
     initialization/game_initialization.cpp
+    Tybor_Kwelein/tybor_turn.cpp
     display/card_panel.cpp
     display/display_objective_cards.cpp
     display/display_playable_card.cpp
     display/display_starting_card.cpp
     turn/board_symbols.cpp
+    turn/card_actions.cpp
     turn/player_turn.cpp
     turn/display_board_preview.cpp
     turn/display_draw_candidates.cpp

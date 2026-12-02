@@ -1,12 +1,12 @@
 #include "player_turn.h"
 
 #include "board_symbols.h"
+#include "card_actions.h"
 #include "check_placement.h"
 #include "display_board_preview.h"
 #include "display_draw_candidates.h"
 #include "display_hand.h"
 #include "display/card_panel.h"
-#include "record_placement_score.h"
 #include "scan_legal_positions.h"
 
 #include <algorithm>
@@ -41,7 +41,6 @@ std::array<CornerContent, 4> PlacedCard::corners() const {
 
 namespace {
 
-constexpr std::size_t maxHandSize = 3;
 constexpr auto firstResource = static_cast<std::size_t>(CornerContent::Plant);
 constexpr auto firstItem = static_cast<std::size_t>(CornerContent::Quill);
 constexpr auto lastItem = static_cast<std::size_t>(CornerContent::Manuscript);
@@ -66,23 +65,16 @@ void showResources(const SymbolCounts& counts, std::ostream& output) {
 
 bool meetsPlacementRequirements(const PlayableCard& card, CardSide side,
                                 const SymbolCounts& counts, std::ostream& output) {
-    const auto* gold = std::get_if<GoldCardRecord>(&card);
-    if (!gold || side == CardSide::Back) {
-        return true;
-    }
-
-    const auto& required = gold->card.getFrontConditions();
+    const auto missing = missingGoldResources(card, side, counts);
     bool sufficient = true;
-    for (std::size_t resource = 0; resource < required.size(); ++resource) {
-        const auto symbol = firstResource + resource;
-        const int missing = required[resource] - counts[symbol];
-        if (missing > 0) {
+    for (std::size_t resource = 0; resource < missing.size(); ++resource) {
+        if (missing[resource] > 0) {
             if (sufficient) {
                 output << u8"Missing resources for this gold card. 黄金牌正面还缺少";
                 sufficient = false;
             }
             output << " | ";
-            printSymbolCount(symbol, missing, output);
+            printSymbolCount(firstResource + resource, missing[resource], output);
         }
     }
     if (!sufficient) {
@@ -137,14 +129,10 @@ bool drawCard(Hand& hand, DrawCandidates& candidates, std::istream& input,
         if (!choice) {
             return false;
         }
-        auto& slot = candidates[*choice - 1];
-        if (!slot) {
-            output << u8"That slot is empty. Choose another. 该位置没有牌，请另选一张。\n";
-            continue;
+        if (takeDrawCandidate(hand, candidates, *choice - 1)) {
+            return true;
         }
-        hand.push_back(std::move(*slot));
-        slot.reset();
-        return true;
+        output << u8"That slot is empty. Choose another. 该位置没有牌，请另选一张。\n";
     }
 }
 
@@ -231,17 +219,10 @@ PlacementResult playSelectedCard(PlayerTurnState& player, std::size_t cardIndex,
                 continue;
             }
 
-            auto boardCard = std::visit([](const auto& value) -> BoardCard { return value; }, card);
-            player.board.push_back({std::move(boardCard), position, side});
-            for (const auto& covered : check.coveredCorners) {
-                player.board[covered.cardIndex].covered[static_cast<std::size_t>(covered.corner)] = true;
-            }
-            player.hand.erase(player.hand.begin() + static_cast<std::ptrdiff_t>(cardIndex));
-            const int previousScore = player.score;
-            recordPlacementScore(player.score, player.board, player.board.back(), check.coveredCorners);
+            const int points = placeHandCard(player, cardIndex, side, position, check.coveredCorners);
             output << u8"Card placed. 已放牌。\n";
-            output << "Scored " << player.score - previousScore << " points, total " << player.score
-                   << u8". 本次得 " << player.score - previousScore << u8" 分，累计 " << player.score << u8" 分。\n";
+            output << "Scored " << points << " points, total " << player.score
+                   << u8". 本次得 " << points << u8" 分，累计 " << player.score << u8" 分。\n";
             return PlacementResult::Placed;
         }
     }

@@ -17,10 +17,10 @@
 
 | 文件 | 职责 |
 |---|---|
-| [Tybor_Kwelein/tybor_turn.cpp](Tybor_Kwelein/tybor_turn.cpp) | 枚举摆法、比较方案，执行并显示 Tybor 的回合 |
-| [turn/card_actions.cpp](turn/card_actions.cpp) | 真人和电脑共用黄金牌门槛、抽牌、更新牌角和即时计分 |
-| [initialization/game_initialization.cpp](initialization/game_initialization.cpp) | 给双方发起始牌、手牌和目标牌 |
-| [game_controller.cpp](game_controller.cpp) | 按座位轮转、补公共候选，在轮末决定是否结算 |
-| [final_score.cpp](final_score.cpp) | 汇总落牌分和目标分，公布胜者 |
+| [Tybor_Kwelein/tybor_turn.cpp](tybor_turn.cpp) | 枚举摆法、比较方案，执行并显示 Tybor 的回合 |
+| [turn/card_actions.cpp](../turn/card_actions.cpp) | 真人和电脑共用黄金牌门槛、抽牌、更新牌角和即时计分 |
+| [initialization/game_initialization.cpp](../initialization/game_initialization.cpp) | 给双方发起始牌、手牌和目标牌 |
+| [controller/game_controller.cpp](../controller/game_controller.cpp) | 按座位轮转、补公共候选，在轮末决定是否结算 |
+| [scoring/final_score.cpp](../scoring/final_score.cpp) | 汇总落牌分和目标分，公布胜者 |
 
 想快速检查从开局到结算的流程，可以把结算门槛设为 `1`。Tybor 行动时无需输入，看到下一次真人出牌提示后再继续。

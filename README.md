@@ -6,12 +6,14 @@ C++17 控制台项目。支持单人对 Tybor Kwelein 和 2–4 人本地对打�
 
 ## 项目文档
 
+- [提交说明](作业说明/Projet-2026.md) 与 [课程要求](作业说明/LO02_Projet_A26_FR_ZH.md) 列出交付格式和评分标准。
+
 - [人人对打试玩](规则指南/人人对打试玩.md) 记录两人从开局到终局结算的操作。
-- [游戏 AI · Tybor Kwelein](<游戏ai-Tybor Kwelein.md>) 记录单人模式、AI 决策和子程序。
-- [对局主控](对局主控.md) 说明 `main()`、模式入口、轮转和结算的调用关系。
-- [当前全部完成](当前全部完成.md) 汇总已完成的功能和回合调用顺序。
+- [游戏 AI · Tybor Kwelein](<Tybor_Kwelein/游戏ai-Tybor Kwelein.md>) 记录单人模式、AI 决策和子程序。
+- [对局主控](controller/对局主控.md) 说明 `main()`、模式入口、轮转和结算的调用关系。
+- [单回合实现](turn/player_turn.cpp) 展示真人回合的操作顺序。
 - [积分规则](规则指南/积分规则.md) 记录官方原版和项目规则。
-- [秦逸涛笔记](秦逸涛笔记.md) 保存开发记录，最新一节记录终局计分、Tybor 和验收结果。
+- [秦逸涛笔记](秦逸涛笔记.md) 保存开发记录，包括终局计分、Tybor、目录调整和验收结果。
 
 ## 构建与运行
 
@@ -60,7 +62,7 @@ cmake --build cmake-build-debug --config Debug
 | 选落点 | 输入棋盘上的编号。`0` 返回选朝向。`A` 表示已有牌，`O` 表示不可选格，`X` 表示角槽被挡。 |
 | 预览和确认 | 看完被覆盖的旧牌角及损失后，输入 `y` 落牌，或输入 `n` 重选落点。成功落牌后显示本次得分和累计分。 |
 
-棋盘没有合法落点，或手牌和公开候选都空时，程序结束该玩家的回合。多人模式换座位时，下一位真人按 Enter 后继续。单人模式中，真人行动后 Tybor 自动出牌。 [人人对打试玩](规则指南/人人对打试玩.md) · [单人试玩](<游戏ai-Tybor Kwelein.md>)
+棋盘没有合法落点，或手牌和公开候选都空时，程序结束该玩家的回合。多人模式换座位时，下一位真人按 Enter 后继续。单人模式中，真人行动后 Tybor 自动出牌。 [人人对打试玩](规则指南/人人对打试玩.md) · [单人试玩](<Tybor_Kwelein/游戏ai-Tybor Kwelein.md>)
 
 ### 牌面符号
 
@@ -105,47 +107,47 @@ Winner 获胜者：小李
 
 Tybor 和真人共用抽牌、落牌、计分和结算规则。Tybor 有独立的秘密目标和棋盘。开局保留先发到的秘密目标，起始牌背面朝上，每轮在真人之后行动。
 
-AI 在棋盘副本上试算每张手牌和可用公开候选的正反面及合法落点。黄金牌正面缺资源时只考虑背面。候选方案按即时分、剩余可见资源总数、剩余合法落点数依次比较。手牌不足三张时，AI 抽取最佳公开候选，再比较新牌和原手牌的最佳方案。正式落牌后，界面显示抽牌槽、牌面、坐标、本次得分和累计分。 [Tybor 设计说明](<游戏ai-Tybor Kwelein.md>)
+AI 在棋盘副本上试算每张手牌和可用公开候选的正反面及合法落点。黄金牌正面缺资源时只考虑背面。候选方案按即时分、剩余可见资源总数、剩余合法落点数依次比较。手牌不足三张时，AI 抽取最佳公开候选，再比较新牌和原手牌的最佳方案。正式落牌后，界面显示抽牌槽、牌面、坐标、本次得分和累计分。 [Tybor 设计说明](<Tybor_Kwelein/游戏ai-Tybor Kwelein.md>)
 
 ## 从哪里读代码
 
-`main.cpp` 调用初始化和对局主控。主控按座位从真人输入或 Tybor 的决策取得行动，两者通过 `turn/card_actions.cpp` 共用抽牌、落牌和即时计分。轮末由 `final_score.cpp` 汇总分数，每张目标牌的分数交给 `objective_score.cpp` 独立计算。 [对局主控](对局主控.md) · [AI 决策](Tybor_Kwelein/tybor_turn.cpp) · [落牌操作](turn/card_actions.cpp) · [终局结算](final_score.cpp)
+`main.cpp` 调用初始化和对局主控。主控按座位从真人输入或 Tybor 的决策取得行动，两者通过 `turn/card_actions.cpp` 共用抽牌、落牌和即时计分。轮末由 `scoring/final_score.cpp` 汇总分数，每张目标牌的分数交给 `scoring/objective_score.cpp` 独立计算。 [对局主控](controller/对局主控.md) · [AI 决策](Tybor_Kwelein/tybor_turn.cpp) · [落牌操作](turn/card_actions.cpp) · [终局结算](scoring/final_score.cpp)
 
 | 路径 | 内容 |
 | --- | --- |
 | [CMakeLists.txt](CMakeLists.txt) | C++17 构建配置。共享模块编译成静态库，两个可执行目标链接此库。 |
-| [main.cpp](main.cpp)、[game_start.cpp](game_start.cpp) | 游戏入口、终端设置、人数姓名和结算门槛。 |
+| [main.cpp](main.cpp)、[initialization/game_start.cpp](initialization/game_start.cpp) | 游戏入口、终端设置、人数姓名和结算门槛。 |
 | [cards/](cards/) | 牌类、正反面和目标条件，以及四类牌的生成。 |
 | [initialization/](initialization/) | 洗牌、发牌、设置个人棋盘和创建 `GameState`。 |
-| [game_controller.cpp](game_controller.cpp) | 轮转、候选槽补牌、判断最后一轮。 |
+| [controller/game_controller.cpp](controller/game_controller.cpp) | 轮转、候选槽补牌、判断最后一轮。 |
 | [turn/](turn/) | 真人回合、棋盘状态、落点检查、共用落牌操作和即时计分。 |
 | [display/](display/) | 起始牌、目标牌、资源牌和黄金牌的卡框及符号。 |
 | [Tybor_Kwelein/](Tybor_Kwelein/) | Tybor 的候选动作比较和自动回合。 |
-| [objective_score.cpp](objective_score.cpp)、[final_score.cpp](final_score.cpp) | 单张目标牌匹配、终局汇总和胜负判定。 |
-| [card_demo.cpp](card_demo.cpp) | 独立牌组演示入口。 |
+| [scoring/objective_score.cpp](scoring/objective_score.cpp)、[scoring/final_score.cpp](scoring/final_score.cpp) | 单张目标牌匹配、终局汇总和胜负判定。 |
+| [demo/card_demo.cpp](demo/card_demo.cpp) | 独立牌组演示入口。 |
 
 ## 游戏启动函数
 
 | 函数 | 功能 | 实现情况 |
 |---|---|---|
 | [`main()`](main.cpp) | 读取开局设置并初始化，进入选定模式，按对局返回的状态清算分数并公布结果。 | 已接好入口流程 |
-| [`codex::playHumanVsHuman()`](game_controller.h) | 按座位调用真实回合并补公共候选。有人达到本局结算门槛后，走完本轮再返回清算状态。 | 已实现 |
-| [`codex::playHumanVsAI()`](game_controller.h) | 真人和 Tybor 轮流行动，使用同一套终局规则。 | 已实现 |
+| [`codex::playHumanVsHuman()`](controller/game_controller.h) | 按座位调用真实回合并补公共候选。有人达到本局结算门槛后，走完本轮再返回清算状态。 | 已实现 |
+| [`codex::playHumanVsAI()`](controller/game_controller.h) | 真人和 Tybor 轮流行动，使用同一套终局规则。 | 已实现 |
 | [`codex::tybor::playTurn()`](Tybor_Kwelein/tybor_turn.h) | 自动抽牌，按即时分、资源数和可用落点选择落牌。 | 已实现 |
-| [`codex::calculateFinalScore()`](final_score.h) | 结算所有玩家的落牌分和目标分，并标记胜者。 | 已实现 |
-| [`codex::calculateObjectiveScore()`](objective_score.h) | 根据一名玩家的最终棋盘计算一张目标牌的得分。 | 已实现 |
-| [`codex::announceWinner()`](final_score.cpp) | 按座位显示落牌分、目标分和总分，并公布胜者。 | 已实现 |
-| [`codex::readGameSetup()`](game_start.h) | 显示欢迎页，读取人数、姓名和结算门槛，返回 `GameSetup`。输入结束时返回空值。 | 已实现 |
-| [`readPlayerCount()`](game_start.cpp) | 读取 `1–4` 之间的整数，遇到无效输入时提示重试。 | 已实现，启动模块内部使用 |
-| [`trimWhitespace()`](game_start.cpp) | 去掉输入首尾的空白，保留姓名中间的空格。 | 已实现，启动模块内部使用 |
+| [`codex::calculateFinalScore()`](scoring/final_score.h) | 结算所有玩家的落牌分和目标分，并标记胜者。 | 已实现 |
+| [`codex::calculateObjectiveScore()`](scoring/objective_score.h) | 根据一名玩家的最终棋盘计算一张目标牌的得分。 | 已实现 |
+| [`codex::announceWinner()`](scoring/final_score.cpp) | 按座位显示落牌分、目标分和总分，并公布胜者。 | 已实现 |
+| [`codex::readGameSetup()`](initialization/game_start.h) | 显示欢迎页，读取人数、姓名和结算门槛，返回 `GameSetup`。输入结束时返回空值。 | 已实现 |
+| [`readPlayerCount()`](initialization/game_start.cpp) | 读取 `1–4` 之间的整数，遇到无效输入时提示重试。 | 已实现，启动模块内部使用 |
+| [`trimWhitespace()`](initialization/game_start.cpp) | 去掉输入首尾的空白，保留姓名中间的空格。 | 已实现，启动模块内部使用 |
 | `ConsoleOutput::ConsoleOutput()` | 在 Windows 控制台启用终端清屏序列和 UTF-8 输出。 | 已实现，游戏入口内部使用 |
 | `ConsoleOutput::~ConsoleOutput()` | 刷新输出并恢复原来的 Windows 控制台设置。 | 已实现，游戏入口内部使用 |
 
 ### 全局游戏人数 `codex::playerCount`
 
-`codex::playerCount` 在 [game_start.h](game_start.h) 中声明，在 [game_start.cpp](game_start.cpp) 中定义。初始值为 `0`。启动程序收齐所有姓名后、调用 `initializeGame()` 前，将它设为 `1–4`。
+`codex::playerCount` 在 [initialization/game_start.h](initialization/game_start.h) 中声明，在 [initialization/game_start.cpp](initialization/game_start.cpp) 中定义。初始值为 `0`。启动程序收齐所有姓名后、调用 `initializeGame()` 前，将它设为 `1–4`。
 
-它记录真人玩家数。单人模式下值为 `1`。其他子程序可以包含 `game_start.h`，在启动完成后读取 `codex::playerCount`。启动模块负责写入。
+它记录真人玩家数。单人模式下值为 `1`。其他子程序可以包含 `initialization/game_start.h`，在启动完成后读取 `codex::playerCount`。启动模块负责写入。
 
 ## 游戏初始化函数
 
@@ -223,7 +225,7 @@ AI 在棋盘副本上试算每张手牌和可用公开候选的正反面及合�
 
 ## 单回合函数
 
-对局控制器调用 `codex::playPlayerTurn()`，传入该玩家的状态和共享候选区。回合开头显示当前资源和物品。手牌为零时必须抽牌，有一到两张时可选抽牌，三张时直接选手牌。输入落点后，程序报告覆盖和损失。按 `y` 放牌计分，按 `n` 重选落点。人人模式换座位时，下一位按 Enter 才开始回合。 [完整调用顺序](当前全部完成.md#回合调用顺序)
+对局控制器调用 `codex::playPlayerTurn()`，传入该玩家的状态和共享候选区。回合开头显示当前资源和物品。手牌为零时必须抽牌，有一到两张时可选抽牌，三张时直接选手牌。输入落点后，程序报告覆盖和损失。按 `y` 放牌计分，按 `n` 重选落点。人人模式换座位时，下一位按 Enter 才开始回合。 [完整调用顺序](turn/player_turn.cpp)
 
 | 函数 | 功能 | 实现情况 |
 |---|---|---|
@@ -255,7 +257,7 @@ AI 在棋盘副本上试算每张手牌和可用公开候选的正反面及合�
 
 | 函数 | 功能 | 实现情况 |
 |---|---|---|
-| [`main()`](card_demo.cpp) | 以固定种子生成牌组，输出四类牌数量、部分正反面、黄金牌计分参数和目标图案示例。 | 已实现，`card_demo` 的入口 |
+| [`main()`](demo/card_demo.cpp) | 以固定种子生成牌组，输出四类牌数量、部分正反面、黄金牌计分参数和目标图案示例。 | 已实现，`card_demo` 的入口 |
 | `main()` 内的 `name` | 把角位内容或群系枚举转换成显示名称。 | 已实现 |
 | `main()` 内的 `printFront` | 按左上、右上、右下、左下依次输出一张牌的正面四角。 | 已实现 |
 
@@ -264,7 +266,7 @@ AI 在棋盘副本上试算每张手牌和可用公开候选的正反面及合�
 ## 扩展方式
 
 - **增加现有类型的目标。** 用 `ObjectiveCard` 的现有条件和新参数在牌组生成器添加一张牌，发牌、展示和终局流程仍通过相同接口处理。 [目标牌生成器](cards/objective_card_generator.cpp)
-- **引入新的目标条件。** 在 `ObjectiveCondition` 增加一种条件，同时为其补上牌面展示和计算分数的分支，最后在牌组生成时使用新条件。 [目标数据](cards/card.h) · [目标牌展示](display/display_objective_cards.cpp) · [目标计分](objective_score.cpp)
+- **引入新的目标条件。** 在 `ObjectiveCondition` 增加一种条件，同时为其补上牌面展示和计算分数的分支，最后在牌组生成时使用新条件。 [目标数据](cards/card.h) · [目标牌展示](display/display_objective_cards.cpp) · [目标计分](scoring/objective_score.cpp)
 - **改进电脑策略。** 更换候选摆法的评价顺序或增加策略入口时，从 `Tybor_Kwelein/` 下的决策代码入手。主控通过回合接口取得结果，合法性检查和落牌操作仍可共用。 [Tybor 实现](Tybor_Kwelein/tybor_turn.cpp) · [共用操作](turn/card_actions.h)
 
 ## 验收与课程交付
@@ -274,7 +276,7 @@ AI 在棋盘副本上试算每张手牌和可用公开候选的正反面及合�
 - 实测单人模式的自动行动、从公共候选抽牌和终局结算，包括真人先达标和 Tybor 先达到默认 10 分两个场景。
 - 用独立用例检查了黄金牌门槛、无合法落点、被覆盖符号、重叠目标图案、同分比较和并列获胜。 [开发与验收记录](秦逸涛笔记.md)
 
-课程要求提交源码、20–25 页 PDF 报告和带语音的演示视频。源码不含可执行文件和目标文件，视频最多 10 分钟、99 MB。报告需说明功能覆盖、架构与扩展、UML、实际进度，以及各组员的贡献比例和估计工时。交付截止为 12 月 28 日 23:59（AoE）。 [课程交付要求](LO02_Projet_A26_FR_ZH.md#5-livrable-attendu)
+课程要求提交源码、20–25 页 PDF 报告和带语音的演示视频。源码不含可执行文件和目标文件，视频最多 10 分钟、99 MB。报告需说明功能覆盖、架构与扩展、UML、实际进度，以及各组员的贡献比例和估计工时。交付截止为 12 月 28 日 23:59（AoE）。 [课程交付要求](作业说明/LO02_Projet_A26_FR_ZH.md#5-livrable-attendu)
 
 ## GitHub 和 Gitee 同步（给秦逸涛的 AI）
 

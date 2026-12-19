@@ -13,10 +13,10 @@ add_library(group_project_new STATIC
     cards/resource_card_generator.cpp
     cards/gold_card_generator.cpp
     cards/objective_card_generator.cpp
-    final_score.cpp
-    objective_score.cpp
-    game_controller.cpp
-    game_start.cpp
+    scoring/final_score.cpp
+    scoring/objective_score.cpp
+    controller/game_controller.cpp
+    initialization/game_start.cpp
     initialization/game_initialization.cpp
     Tybor_Kwelein/tybor_turn.cpp
     display/card_panel.cpp
@@ -35,7 +35,7 @@ add_library(group_project_new STATIC
 )
 target_include_directories(group_project_new PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 
-add_executable(card_demo card_demo.cpp)
+add_executable(card_demo demo/card_demo.cpp)
 target_link_libraries(card_demo PRIVATE group_project_new)
 
 add_executable(codex_game main.cpp)

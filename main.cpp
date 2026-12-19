@@ -1,7 +1,7 @@
 #include "cards/card_generator.h"
-#include "final_score.h"
-#include "game_controller.h"
-#include "game_start.h"
+#include "scoring/final_score.h"
+#include "controller/game_controller.h"
+#include "initialization/game_start.h"
 #include "initialization/game_initialization.h"
 
 #include <iostream>

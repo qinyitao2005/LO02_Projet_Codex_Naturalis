@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2680" height="1650" viewBox="0 0 2680 1650"><title>06   Display — Card panels and rendering interfaces</title><rect width="100%" height="100%" fill="white"/><defs><marker id="arr" markerWidth="22" markerHeight="22" refX="20" refY="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L20 11 L1 21" stroke="black" stroke-width="2.5" fill="none"/></marker><marker id="call" markerWidth="22" markerHeight="22" refX="20" refY="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 2 L20 11 L0 20Z"/></marker></defs>
+<text x="40" y="58" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="bold"  xml:space="preserve">06   Display — Card panels and rendering interfaces</text>
+<path d="M40 85H2640" stroke="black" stroke-width="3" fill="none"  />
+<rect x="70" y="135" width="1020" height="150" fill="white" stroke="black" stroke-width="3"/>
+<text x="580" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="normal"  xml:space="preserve">«file»</text>
+<text x="580" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold"  xml:space="preserve">03 initialization/game_initialization.cpp</text>
+<path d="M70 205h1020 M70 223h1020" stroke="black" stroke-width="2.5" fill="none"  />
+<text x="83" y="262.05" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+initializeGame(...): std::optional&lt;GameState&gt;</text>
+<rect x="1260" y="135" width="580" height="150" fill="white" stroke="black" stroke-width="3"/>
+<text x="1550" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="normal"  xml:space="preserve">«files»</text>
+<text x="1550" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold"  xml:space="preserve">05 turn</text>
+<path d="M1260 205h580 M1260 223h580" stroke="black" stroke-width="2.5" fill="none"  />
+<text x="1273" y="248.06" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="21.6" font-weight="normal"  xml:space="preserve">+displayHand(...)</text>
+<text x="1273" y="275.06" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="21.6" font-weight="normal"  xml:space="preserve">+displayDrawCandidates(...)</text>
+<rect x="2000" y="135" width="580" height="150" fill="white" stroke="black" stroke-width="3"/>
+<text x="2290" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="normal"  xml:space="preserve">«file»</text>
+<text x="2290" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold"  xml:space="preserve">07 Tybor_Kwelein/tybor_turn.cpp</text>
+<path d="M2000 205h580 M2000 223h580" stroke="black" stroke-width="2.5" fill="none"  />
+<text x="2013" y="262.05" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+tybor::playTurn(...): TurnResult</text>
+<rect x="40" y="485" width="655" height="250" fill="white" stroke="black" stroke-width="3"/>
+<text x="367.5" y="510" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="normal"  xml:space="preserve">«file»</text>
+<text x="367.5" y="541" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold"  xml:space="preserve">display_starting_card.cpp</text>
+<path d="M40 555h655 M40 573h655" stroke="black" stroke-width="2.5" fill="none"  />
+<text x="53" y="648.0451269732326" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="21.65408373369938" font-weight="normal"  xml:space="preserve">+displayStartingCard(card: const StartingCard&amp;,</text>
+<text x="53" y="675.1127316403569" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="21.65408373369938" font-weight="normal"  xml:space="preserve">    output: std::ostream&amp;): void</text>
+<rect x="805" y="485" width="785" height="295" fill="white" stroke="black" stroke-width="3"/>
+<text x="1197.5" y="510" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="normal"  xml:space="preserve">«file»</text>
+<text x="1197.5" y="541" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold"  xml:space="preserve">display_objective_cards.cpp</text>
+<path d="M805 555h785 M805 573h785" stroke="black" stroke-width="2.5" fill="none"  />
+<text x="818" y="599.1742857142858" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="22.74285714285714" font-weight="normal"  xml:space="preserve">+displayObjectiveCards(</text>
+<text x="818" y="627.6028571428571" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="22.74285714285714" font-weight="normal"  xml:space="preserve">    cards: const std::array&lt;ObjectiveCard, 2&gt;&amp;,</text>
+<text x="818" y="656.0314285714286" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="22.74285714285714" font-weight="normal"  xml:space="preserve">    output: std::ostream&amp;): void</text>
+<text x="818" y="684.46" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="22.74285714285714" font-weight="normal"  xml:space="preserve">-makeObjectivePanel(card: const ObjectiveCard&amp;,</text>
+<text x="818" y="712.8885714285715" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="22.74285714285714" font-weight="normal"  xml:space="preserve">    number: int): CardPanel</text>
+<text x="818" y="741.3171428571429" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="22.74285714285714" font-weight="normal"  xml:space="preserve">-drawPattern(panel: CardPanel&amp;,</text>
+<text x="818" y="769.7457142857143" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="22.74285714285714" font-weight="normal"  xml:space="preserve">    pattern: const ThreeCardPattern&amp;): void</text>
+<rect x="1700" y="485" width="940" height="385" fill="white" stroke="black" stroke-width="3"/>
+<text x="2170" y="510" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="normal"  xml:space="preserve">«file»</text>
+<text x="2170" y="541" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold"  xml:space="preserve">display_playable_card.cpp</text>
+<path d="M1700 555h940 M1700 573h940" stroke="black" stroke-width="2.5" fill="none"  />
+<text x="1713" y="614.55" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+playableTypeName(card: const PlayableCard&amp;): std::string_view</text>
+<text x="1713" y="643.3" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+makePlayableFrontPanel(card: const PlayableCard&amp;,</text>
+<text x="1713" y="672.05" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">    title: std::string): CardPanel</text>
+<text x="1713" y="700.8" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">-makePlayableBackPanel(card: const PlayableCard&amp;): CardPanel</text>
+<text x="1713" y="729.55" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+printPlayedCard(card: const PlayableCard&amp;, side: CardSide,</text>
+<text x="1713" y="758.3" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">    output: std::ostream&amp;): void</text>
+<text x="1713" y="787.05" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+printPlayableCardPair(card: const PlayableCard&amp;,</text>
+<text x="1713" y="815.8" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">    output: std::ostream&amp;): void</text>
+<text x="1713" y="844.55" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+printPlayableLegend(output: std::ostream&amp;): void</text>
+<rect x="665" y="1100" width="1180" height="465" fill="white" stroke="black" stroke-width="3"/>
+<text x="1255" y="1125" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="normal"  xml:space="preserve">«file»</text>
+<text x="1255" y="1156" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold"  xml:space="preserve">card_panel.h / card_panel.cpp</text>
+<path d="M665 1170h1180 M665 1288h1180" stroke="black" stroke-width="2.5" fill="none"  />
+<text x="678" y="1208.3" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+cardWidth: std::size_t = 25 {constexpr}</text>
+<text x="678" y="1237.05" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+kingdomLegend: std::string_view {constexpr}</text>
+<text x="678" y="1265.8" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+chineseCornerNames: std::array&lt;std::string_view, 9&gt; {constexpr}</text>
+<text x="678" y="1348.3" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+cornerSymbol(content: CornerContent): char</text>
+<text x="678" y="1377.05" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+centerOnCard(text: std::string_view): std::string</text>
+<text x="678" y="1405.8" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+makeCornerPanel(title: std::string,</text>
+<text x="678" y="1434.55" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">    corners: const std::array&lt;CornerContent, 4&gt;&amp;): CardPanel</text>
+<text x="678" y="1463.3" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+printCard(panel: const CardPanel&amp;, output: std::ostream&amp;): void</text>
+<text x="678" y="1492.05" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+printCardPair(left: const CardPanel&amp;, right: const CardPanel&amp;,</text>
+<text x="678" y="1520.8" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">    output: std::ostream&amp;): void</text>
+<rect x="1970" y="1090" width="670" height="220" fill="white" stroke="black" stroke-width="4"/>
+<text x="2305" y="1115" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="normal"  xml:space="preserve">«struct»</text>
+<text x="2305" y="1146" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold"  xml:space="preserve">CardPanel</text>
+<path d="M1970 1160h670 M1970 1288h670" stroke="black" stroke-width="2.5" fill="none"  />
+<text x="1983" y="1217.675" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+title: std::string</text>
+<text x="1983" y="1246.425" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+body: std::array&lt;std::string, 5&gt;</text>
+<path d="M367 285V485" stroke="black" stroke-width="2.5" fill="none" stroke-dasharray="11 8" marker-end="url(#arr)"/>
+<text x="460" y="392" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">Starting card</text>
+<path d="M937 285V485" stroke="black" stroke-width="2.5" fill="none" stroke-dasharray="11 8" marker-end="url(#arr)"/>
+<text x="1020" y="392" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">Objectives</text>
+<path d="M1700 285V375H1869V485" stroke="black" stroke-width="2.5" fill="none" stroke-dasharray="11 8" marker-end="url(#arr)"/>
+<text x="1785" y="360" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">Hand and draw slots</text>
+<path d="M2290 285V485" stroke="black" stroke-width="2.5" fill="none" stroke-dasharray="11 8" marker-end="url(#arr)"/>
+<text x="2380" y="390" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">Played card</text>
+<path d="M367 735V940H771V1100" stroke="black" stroke-width="2.5" fill="none" stroke-dasharray="11 8" marker-end="url(#arr)"/>
+<text x="566" y="925" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">Front and back</text>
+<path d="M1197 780V1100" stroke="black" stroke-width="2.5" fill="none" stroke-dasharray="11 8" marker-end="url(#arr)"/>
+<text x="1295" y="944" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">Objective pair</text>
+<path d="M1907 870V982H1762V1100" stroke="black" stroke-width="2.5" fill="none" stroke-dasharray="11 8" marker-end="url(#arr)"/>
+<text x="1610" y="962" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">Single or paired panels</text>
+<path d="M2305 870V1090" stroke="black" stroke-width="2.5" fill="none" stroke-dasharray="11 8" marker-end="url(#arr)"/>
+<text x="2360" y="987" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">Builds</text>
+<path d="M1845 1244H1970" stroke="black" stroke-width="2.5" fill="none" stroke-dasharray="11 8" marker-end="url(#arr)"/>
+<text x="1907" y="1226" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">Uses</text>
+</svg>

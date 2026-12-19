@@ -25,6 +25,7 @@
 *.gch
 
 # Local archive and OS metadata
+/codex/
 /old_project/
 Thumbs.db
 .DS_Store

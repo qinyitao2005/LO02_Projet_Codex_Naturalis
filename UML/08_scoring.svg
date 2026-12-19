@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="2470" viewBox="0 0 1900 2470"><title>08   Scoring — Objectives and Winners</title><rect width="100%" height="100%" fill="white"/><defs><marker id="arr" markerWidth="22" markerHeight="22" refX="20" refY="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L20 11 L1 21" stroke="black" stroke-width="2.5" fill="none"/></marker><marker id="call" markerWidth="22" markerHeight="22" refX="20" refY="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 2 L20 11 L0 20Z"/></marker></defs>
+<text x="40" y="58" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="bold"  xml:space="preserve">08   Scoring — Objectives and Winners</text>
+<path d="M40 85H1860" stroke="black" stroke-width="3" fill="none"  />
+<rect x="90" y="140" width="640" height="216" fill="white" stroke="black" stroke-width="2.5"/>
+<text x="410" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="normal"  xml:space="preserve">«type alias»</text>
+<text x="410" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" font-weight="bold"  xml:space="preserve">FinalScoreResult</text>
+<path d="M90 215h640" stroke="black" stroke-width="2.5" fill="none"  />
+<text x="108" y="250" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">std::vector&lt;PlayerFinalScore&gt;</text>
+<path d="M90 336h640" stroke="black" stroke-width="2.5" fill="none"  />
+<rect x="1130" y="115" width="680" height="265" fill="white" stroke="black" stroke-width="2.5"/>
+<text x="1470" y="143" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="normal"  xml:space="preserve">«struct»</text>
+<text x="1470" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" font-weight="bold"  xml:space="preserve">PlayerFinalScore</text>
+<path d="M1130 190h680" stroke="black" stroke-width="2.5" fill="none"  />
+<text x="1148" y="225" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+name: std::string</text>
+<text x="1148" y="256" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+total: int</text>
+<text x="1148" y="287" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+isWinner: bool = false</text>
+<text x="1148" y="318" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+placementPoints: int = 0</text>
+<text x="1148" y="349" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+objectivePoints: int = 0</text>
+<path d="M1130 360h680" stroke="black" stroke-width="2.5" fill="none"  />
+<path d="M689 505h522a1 1 0 0 1 0 98h-522a1 1 0 0 1 0 -98Z" stroke="black" stroke-width="2.5" fill="none"  />
+<text x="950" y="562.16" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal"  xml:space="preserve">01 main.cpp calls calculateFinalScore(game)</text>
+<path d="M640 785L950 710L1260 785L950 860Z" stroke="black" stroke-width="2.5" fill="none"  />
+<text x="950" y="793.16" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold"  xml:space="preserve">Any players?</text>
+<path d="M1450 735h320a1 1 0 0 1 0 100h-320a1 1 0 0 1 0 -100Z" stroke="black" stroke-width="2.5" fill="none"  />
+<text x="1610" y="793.16" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal"  xml:space="preserve">Return std::nullopt</text>
+<rect x="640" y="960" width="620" height="106" fill="white" stroke="black" stroke-width="2.5"/>
+<text x="950" y="1005.66" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal"  xml:space="preserve">For each player in GameState [03]</text>
+<text x="950" y="1036.6599999999999" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal"  xml:space="preserve">Read placementPoints from player.turn.score.</text>
+<rect x="640" y="1180" width="620" height="138" fill="white" stroke="black" stroke-width="2.5"/>
+<text x="950" y="1226.16" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal"  xml:space="preserve">calculateObjectiveScore(board, objective)</text>
+<text x="950" y="1257.16" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal"  xml:space="preserve">Evaluate one secret and two shared objectives</text>
+<text x="950" y="1288.16" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal"  xml:space="preserve">independently for each player.</text>
+<rect x="50" y="1100" width="445" height="300" fill="white" stroke="black" stroke-width="2.5"/>
+<text x="272.5" y="1148.9465811965813" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.901709401709404" font-weight="bold"  xml:space="preserve">Visible symbols [05 Turn]</text>
+<text x="272.5" y="1179.9465811965813" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.901709401709404" font-weight="normal"  xml:space="preserve"></text>
+<text x="272.5" y="1210.9465811965813" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.901709401709404" font-weight="bold"  xml:space="preserve">ThreeSameResources</text>
+<text x="272.5" y="1241.9465811965813" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.901709401709404" font-weight="normal"  xml:space="preserve">Complete groups of 3 in one kingdom</text>
+<text x="272.5" y="1272.9465811965813" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.901709401709404" font-weight="bold"  xml:space="preserve">TwoSameItems</text>
+<text x="272.5" y="1303.9465811965813" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.901709401709404" font-weight="normal"  xml:space="preserve">Complete pairs of the specified item</text>
+<text x="272.5" y="1334.9465811965813" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.901709401709404" font-weight="bold"  xml:space="preserve">OneOfEachItem</text>
+<text x="272.5" y="1365.9465811965813" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.901709401709404" font-weight="normal"  xml:space="preserve">min(quills, inkwells, manuscripts)</text>
+<rect x="1400" y="1075" width="450" height="350" fill="white" stroke="black" stroke-width="2.5"/>
+<text x="1625" y="1148.1181988742965" text-anchor="middle" font-family="Arial, sans-serif" font-size="19.465290806754222" font-weight="bold"  xml:space="preserve">ThreeCardPattern [02 Cards]</text>
+<text x="1625" y="1179.1181988742965" text-anchor="middle" font-family="Arial, sans-serif" font-size="19.465290806754222" font-weight="normal"  xml:space="preserve"></text>
+<text x="1625" y="1210.1181988742965" text-anchor="middle" font-family="Arial, sans-serif" font-size="19.465290806754222" font-weight="normal"  xml:space="preserve">Exclude starting cards. Match three</text>
+<text x="1625" y="1241.1181988742965" text-anchor="middle" font-family="Arial, sans-serif" font-size="19.465290806754222" font-weight="normal"  xml:space="preserve">distinct positions by offset and kingdom.</text>
+<text x="1625" y="1272.1181988742965" text-anchor="middle" font-family="Arial, sans-serif" font-size="19.465290806754222" font-weight="normal"  xml:space="preserve"></text>
+<text x="1625" y="1303.1181988742965" text-anchor="middle" font-family="Arial, sans-serif" font-size="19.465290806754222" font-weight="normal"  xml:space="preserve">countDisjointMatches() finds the</text>
+<text x="1625" y="1334.1181988742965" text-anchor="middle" font-family="Arial, sans-serif" font-size="19.465290806754222" font-weight="normal"  xml:space="preserve">maximum number of matches sharing</text>
+<text x="1625" y="1365.1181988742965" text-anchor="middle" font-family="Arial, sans-serif" font-size="19.465290806754222" font-weight="normal"  xml:space="preserve">no cards within this objective.</text>
+<rect x="640" y="1450" width="620" height="106" fill="white" stroke="black" stroke-width="2.5"/>
+<text x="950" y="1494.5833333333333" text-anchor="middle" font-family="Arial, sans-serif" font-size="20.833333333333332" font-weight="normal"  xml:space="preserve">For each objective, multiply groups by pointsPerGroup.</text>
+<text x="950" y="1525.5833333333333" text-anchor="middle" font-family="Arial, sans-serif" font-size="20.833333333333332" font-weight="normal"  xml:space="preserve">Sum all three scores into objectivePoints.</text>
+<rect x="640" y="1660" width="620" height="106" fill="white" stroke="black" stroke-width="2.5"/>
+<text x="950" y="1705.66" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal"  xml:space="preserve">Append one PlayerFinalScore per player.</text>
+<text x="950" y="1736.66" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal"  xml:space="preserve">total = placementPoints + objectivePoints</text>
+<rect x="640" y="1870" width="620" height="106" fill="white" stroke="black" stroke-width="2.5"/>
+<text x="950" y="1915.15" text-anchor="middle" font-family="Arial, sans-serif" font-size="22.5" font-weight="normal"  xml:space="preserve">After all players have been scored, rank by total.</text>
+<text x="950" y="1946.15" text-anchor="middle" font-family="Arial, sans-serif" font-size="22.5" font-weight="normal"  xml:space="preserve">Break ties by objectivePoints.</text>
+<rect x="640" y="2080" width="620" height="106" fill="white" stroke="black" stroke-width="2.5"/>
+<text x="950" y="2125.3061224489797" text-anchor="middle" font-family="Arial, sans-serif" font-size="22.959183673469386" font-weight="normal"  xml:space="preserve">Set isWinner for every player with the best pair.</text>
+<text x="950" y="2156.3061224489797" text-anchor="middle" font-family="Arial, sans-serif" font-size="22.959183673469386" font-weight="normal"  xml:space="preserve">Equal pairs share the win.</text>
+<path d="M697.5 2290h505a1 1 0 0 1 0 115h-505a1 1 0 0 1 0 -115Z" stroke="black" stroke-width="2.5" fill="none"  />
+<text x="950" y="2340.16" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal"  xml:space="preserve">Return FinalScoreResult to main()</text>
+<text x="950" y="2371.16" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal"  xml:space="preserve">announceWinner(result, output)</text>
+<path d="M730 248v0 M770 248v0" stroke="black" stroke-width="2.5" fill="none"  />
+<path d="M731 247.5v1 M769 247.5v1" stroke="black" stroke-width="2.5" fill="none"  />
+<path d="M732 247v2 M768 247v2" stroke="black" stroke-width="2.5" fill="none"  />
+<path d="M733 246.5v3 M767 246.5v3" stroke="black" stroke-width="2.5" fill="none"  />
+<path d="M734 246v4 M766 246v4" stroke="black" stroke-width="2.5" fill="none"  />
+<path d="M735 245.5v5 M765 245.5v5" stroke="black" stroke-width="2.5" fill="none"  />
+<path d="M736 245v6 M764 245v6" stroke="black" stroke-width="2.5" fill="none"  />
+<path d="M737 244.5v7 M763 244.5v7" stroke="black" stroke-width="2.5" fill="none"  />
+<path d="M738 244v8 M762 244v8" stroke="black" stroke-width="2.5" fill="none"  />
+<path d="M739 243.5v9 M761 243.5v9" stroke="black" stroke-width="2.5" fill="none"  />
+<path d="M740 243v10 M760 243v10" stroke="black" stroke-width="2.5" fill="none"  />
+<path d="M741 242.5v11 M759 242.5v11" stroke="black" stroke-width="2.5" fill="none"  />
+<path d="M742 242v12 M758 242v12" stroke="black" stroke-width="2.5" fill="none"  />
+<path d="M743 241.5v13 M757 241.5v13" stroke="black" stroke-width="2.5" fill="none"  />
+<path d="M744 241v14 M756 241v14" stroke="black" stroke-width="2.5" fill="none"  />
+<path d="M745 240.5v15 M755 240.5v15" stroke="black" stroke-width="2.5" fill="none"  />
+<path d="M746 240v16 M754 240v16" stroke="black" stroke-width="2.5" fill="none"  />
+<path d="M747 239.5v17 M753 239.5v17" stroke="black" stroke-width="2.5" fill="none"  />
+<path d="M748 239v18 M752 239v18" stroke="black" stroke-width="2.5" fill="none"  />
+<path d="M749 238.5v19 M751 238.5v19" stroke="black" stroke-width="2.5" fill="none"  />
+<path d="M730 248L1130 247.5" stroke="black" stroke-width="2.5" fill="none"  />
+<text x="930" y="233.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="normal"  xml:space="preserve">scores  0..*</text>
+<path d="M950 603L950 710" stroke="black" stroke-width="2.5" fill="none"  marker-end="url(#call)"/>
+<path d="M1260 785L1400 785" stroke="black" stroke-width="2.5" fill="none"  marker-end="url(#call)"/>
+<text x="1330" y="771" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="normal"  xml:space="preserve">No</text>
+<path d="M950 860L950 960" stroke="black" stroke-width="2.5" fill="none"  marker-end="url(#call)"/>
+<text x="970" y="916" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="normal"  xml:space="preserve">Yes</text>
+<path d="M950 1066L950 1180" stroke="black" stroke-width="2.5" fill="none"  marker-end="url(#call)"/>
+<path d="M640 1249L495 1250" stroke="black" stroke-width="2.5" fill="none" stroke-dasharray="11 8" marker-end="url(#arr)"/>
+<path d="M1260 1249L1400 1250" stroke="black" stroke-width="2.5" fill="none" stroke-dasharray="11 8" marker-end="url(#arr)"/>
+<path d="M950 1318L950 1450" stroke="black" stroke-width="2.5" fill="none"  marker-end="url(#call)"/>
+<path d="M950 1556L950 1660" stroke="black" stroke-width="2.5" fill="none"  marker-end="url(#call)"/>
+<path d="M950 1766L950 1870" stroke="black" stroke-width="2.5" fill="none"  marker-end="url(#call)"/>
+<path d="M950 1976L950 2080" stroke="black" stroke-width="2.5" fill="none"  marker-end="url(#call)"/>
+<path d="M950 2186L950 2290" stroke="black" stroke-width="2.5" fill="none"  marker-end="url(#call)"/>
+</svg>

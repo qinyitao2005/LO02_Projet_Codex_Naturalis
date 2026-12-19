@@ -35,9 +35,6 @@ add_library(group_project_new STATIC
 )
 target_include_directories(group_project_new PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 
-add_executable(card_demo demo/card_demo.cpp)
-target_link_libraries(card_demo PRIVATE group_project_new)
-
 add_executable(codex_game main.cpp)
 target_link_libraries(codex_game PRIVATE group_project_new)
 

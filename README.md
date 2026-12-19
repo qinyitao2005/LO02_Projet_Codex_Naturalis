@@ -31,17 +31,15 @@ cmake -S . -B cmake-build-debug
 cmake --build cmake-build-debug --config Debug
 ```
 
-构建生成 `codex_game` 和 `card_demo`。使用 Ninja 或 MinGW Makefiles 做单配置构建时，可以在项目根目录的 PowerShell 运行以下命令。
+构建生成 `codex_game`。使用 Ninja 或 MinGW Makefiles 做单配置构建时，可以在项目根目录的 PowerShell 运行以下命令。
 
 ```powershell
 .\cmake-build-debug\codex_game.exe
-.\cmake-build-debug\card_demo.exe
 ```
 
-使用 Visual Studio 多配置生成器时，从 `.\cmake-build-debug\Debug\` 运行对应的 `.exe`。在 CLion 中打开本目录并加载 CMake 后，选择 `codex_game` 或 `card_demo` 运行目标。
+使用 Visual Studio 多配置生成器时，从 `.\cmake-build-debug\Debug\` 运行对应的 `.exe`。在 CLion 中打开本目录并加载 CMake 后，选择 `codex_game` 运行目标。
 
 - `codex_game` 进入正式对局，界面提示同一行先英文后中文。
-- `card_demo` 用固定的随机种子生成牌组，并打印四类牌的数量、部分牌面和计分参数。
 
 ## 按键和一局流程
 
@@ -115,7 +113,7 @@ AI 在棋盘副本上试算每张手牌和可用公开候选的正反面及合�
 
 | 路径 | 内容 |
 | --- | --- |
-| [CMakeLists.txt](CMakeLists.txt) | C++17 构建配置。共享模块编译成静态库，两个可执行目标链接此库。 |
+| [CMakeLists.txt](CMakeLists.txt) | C++17 构建配置。共享模块编译成静态库，唯一的可执行目标 `codex_game` 链接此库。 |
 | [main.cpp](main.cpp)、[initialization/game_start.cpp](initialization/game_start.cpp) | 游戏入口、终端设置、人数姓名和结算门槛。 |
 | [cards/](cards/) | 牌类、正反面和目标条件，以及四类牌的生成。 |
 | [initialization/](initialization/) | 洗牌、发牌、设置个人棋盘和创建 `GameState`。 |
@@ -124,7 +122,6 @@ AI 在棋盘副本上试算每张手牌和可用公开候选的正反面及合�
 | [display/](display/) | 起始牌、目标牌、资源牌和黄金牌的卡框及符号。 |
 | [Tybor_Kwelein/](Tybor_Kwelein/) | Tybor 的候选动作比较和自动回合。 |
 | [scoring/objective_score.cpp](scoring/objective_score.cpp)、[scoring/final_score.cpp](scoring/final_score.cpp) | 单张目标牌匹配、终局汇总和胜负判定。 |
-| [demo/card_demo.cpp](demo/card_demo.cpp) | 独立牌组演示入口。 |
 
 ## 游戏启动函数
 
@@ -253,13 +250,9 @@ AI 在棋盘副本上试算每张手牌和可用公开候选的正反面及合�
 | [`codex::checkPlacement()`](turn/check_placement.cpp) | 判断坐标能否接牌，列出一次落牌会盖住的全部旧牌角。 | 已实现 |
 | [`codex::countVisibleSymbols()`](turn/board_symbols.cpp) | 统计可见资源和物品，供落牌门槛、物品即时分和终局目标计分共用。 | 已实现 |
 
-## 演示入口
+## 牌组验证记录
 
-| 函数 | 功能 | 实现情况 |
-|---|---|---|
-| [`main()`](demo/card_demo.cpp) | 以固定种子生成牌组，输出四类牌数量、部分正反面、黄金牌计分参数和目标图案示例。 | 已实现，`card_demo` 的入口 |
-| `main()` 内的 `name` | 把角位内容或群系枚举转换成显示名称。 | 已实现 |
-| `main()` 内的 `printFront` | 按左上、右上、右下、左下依次输出一张牌的正面四角。 | 已实现 |
+独立牌组演示程序 `card_demo` 已完成牌组数量、牌面和计分参数的验证任务，现已删除。正式游戏继续使用 `cards/` 中的牌组生成代码。
 
 牌组生成的详细配额见 [秦逸涛笔记.md](秦逸涛笔记.md)。
 
@@ -271,7 +264,7 @@ AI 在棋盘副本上试算每张手牌和可用公开候选的正反面及合�
 
 ## 验收与课程交付
 
-- CMake Debug 正常构建 `codex_game` 和 `card_demo`。
+- CMake Debug 正常构建 `codex_game`。
 - 实测 2、3、4 人从开局到公布胜者，包括回合交接、重选落点和首位玩家达标后走完本轮。
 - 实测单人模式的自动行动、从公共候选抽牌和终局结算，包括真人先达标和 Tybor 先达到默认 10 分两个场景。
 - 用独立用例检查了黄金牌门槛、无合法落点、被覆盖符号、重叠目标图案、同分比较和并列获胜。 [开发与验收记录](秦逸涛笔记.md)

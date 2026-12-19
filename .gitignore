@@ -1,2 +1,30 @@
+# Local IDE settings
 /.idea/
+/.vscode/
+/.vs/
+
+# CMake and local builds
+/build/
+/build-*/
 /cmake-build-*/
+/.cmake/
+/CMakeFiles/
+/CMakeCache.txt
+/cmake_install.cmake
+/compile_commands.json
+/CMakeUserPresets.json
+/.ninja_*
+/build.ninja
+
+# Compiler and debugger output
+*.o
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.gch
+
+# Local archive and OS metadata
+/old_project/
+Thumbs.db
+.DS_Store

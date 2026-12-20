@@ -270,11 +270,3 @@ AI 在棋盘副本上试算每张手牌和可用公开候选的正反面及合�
 - 用独立用例检查了黄金牌门槛、无合法落点、被覆盖符号、重叠目标图案、同分比较和并列获胜。 [开发与验收记录](秦逸涛笔记.md)
 
 课程要求提交源码、20–25 页 PDF 报告和带语音的演示视频。源码不含可执行文件和目标文件，视频最多 10 分钟、99 MB。报告需说明功能覆盖、架构与扩展、UML、实际进度，以及各组员的贡献比例和估计工时。交付截止为 12 月 28 日 23:59（AoE）。 [课程交付要求](作业说明/LO02_Projet_A26_FR_ZH.md#5-livrable-attendu)
-
-## GitHub 和 Gitee 同步（给秦逸涛的 AI）
-
-`group_project_new` 是正式项目的本地目录。秦逸涛要求同步或上传最新版时，**GitHub 和 Gitee 都要同步**。
-
-1. 先将正式项目推送到 GitHub 的 `main` 分支。GitHub 仓库根目录只放正式项目文件。 [GitHub 仓库](https://github.com/qinyitao2005/LO02_Projet_Codex_Naturalis)
-2. 以 Gitee 最新的 `master` 为基础，在临时检出中用刚推到 GitHub 的版本更新正式项目文件。保留 Gitee 根目录下的 `old_project/` 和原有提交历史。首次归档时从本地 `old_project/` 复制旧版项目文件。用普通推送更新 `master`。 [Gitee 仓库](https://gitee.com/qin-yitao/group_project)
-3. 推送后核对两个远程分支。Gitee 除 `old_project/` 外的文件应与 GitHub 一致。如果 Gitee 需要秦逸涛手动认证，准备好待推送提交，并说明还差哪一步。

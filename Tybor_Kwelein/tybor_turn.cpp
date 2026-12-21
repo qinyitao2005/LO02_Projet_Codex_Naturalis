@@ -1,14 +1,16 @@
 #include "tybor_turn.h"
 
-#include "display/display_playable_card.h"
+#include "game/game_state.h"
 #include "turn/card_actions.h"
+#include "turn/check_placement.h"
 #include "turn/scan_legal_positions.h"
 
 #include <algorithm>
 #include <array>
 #include <numeric>
-#include <ostream>
+#include <optional>
 #include <tuple>
+#include <vector>
 
 namespace codex::tybor {
 namespace {
@@ -37,7 +39,7 @@ std::vector<LegalPlacement> legalPlacements(const Board& board) {
 
 void considerCard(const Board& board, const SymbolCounts& counts,
                   const std::vector<LegalPlacement>& placements, const PlayableCard& card,
-                  std::size_t cardIndex, std::optional<Move>& best) {
+                  std::size_t cardIndex, PlacementScoring scoring, std::optional<Move>& best) {
     constexpr std::array sides{CardSide::Front, CardSide::Back};
     constexpr auto firstResource = static_cast<std::size_t>(CornerContent::Plant);
     constexpr auto firstItem = static_cast<std::size_t>(CornerContent::Quill);
@@ -50,7 +52,7 @@ void considerCard(const Board& board, const SymbolCounts& counts,
             const auto& placement = placements[index];
             auto trialBoard = board;
             const int points = applyCardPlacement(trialBoard, card, side, placement.position,
-                                                   placement.coveredCorners);
+                                                  placement.coveredCorners, scoring);
             const auto visible = countVisibleSymbols(trialBoard);
             const int resources = std::accumulate(visible.begin() + firstResource,
                                                   visible.begin() + firstItem, 0);
@@ -65,54 +67,50 @@ void considerCard(const Board& board, const SymbolCounts& counts,
 
 } // namespace
 
-TurnResult playTurn(PlayerTurnState& player, DrawCandidates& candidates, std::ostream& output) {
+AgentDecision TyborAgent::decide(const GameState& state, std::size_t seat) {
+    const auto& seatedPlayer = state.players.at(seat);
+    const auto& player = seatedPlayer.turn;
     const auto placements = legalPlacements(player.board);
     if (placements.empty()) {
-        output << u8"Tybor has no legal positions. Tybor 没有合法落点。\n";
-        return TurnResult::NoLegalPlacement;
+        return AgentDecision::stop(TurnResult::NoLegalPlacement);
     }
 
+    const PlacementScoring scoring = state.mode == GameMode::Solo && seatedPlayer.control == PlayerControl::Computer
+        ? PlacementScoring::TyborSolo
+        : PlacementScoring::Standard;
     const auto counts = countVisibleSymbols(player.board);
-    std::optional<Move> bestMove;
+    std::optional<Move> bestHandMove;
     for (std::size_t index = 0; index < player.hand.size(); ++index) {
-        considerCard(player.board, counts, placements, player.hand[index], index, bestMove);
+        considerCard(player.board, counts, placements, player.hand[index], index, scoring, bestHandMove);
     }
 
+    std::optional<Move> bestDraw;
     if (player.hand.size() < maxHandSize) {
-        std::optional<Move> bestDraw;
-        for (std::size_t index = 0; index < candidates.size(); ++index) {
-            if (candidates[index]) {
-                considerCard(player.board, counts, placements, *candidates[index], index, bestDraw);
-            }
-        }
-        if (bestDraw && takeDrawCandidate(player.hand, candidates, bestDraw->cardIndex)) {
-            const auto slot = bestDraw->cardIndex + 1;
-            output << "Tybor draws from public slot " << slot << u8". Tybor 从公共牌区抽取第 "
-                   << slot << u8" 张牌。\n";
-            if (!bestMove || bestDraw->merit > bestMove->merit) {
-                bestDraw->cardIndex = player.hand.size() - 1;
-                bestMove = bestDraw;
+        for (std::size_t index = 0; index < state.drawCandidates.size(); ++index) {
+            if (state.drawCandidates[index]) {
+                considerCard(player.board, counts, placements, *state.drawCandidates[index],
+                             index, scoring, bestDraw);
             }
         }
     }
 
-    if (!bestMove) {
-        output << u8"Tybor has no card to play. Tybor 没有可打出的牌。\n";
-        return TurnResult::NoCardAvailable;
+    if (bestDraw) {
+        // Take the best public card when there is room, but play it only if it beats the best hand move.
+        if (!bestHandMove || bestDraw->merit > bestHandMove->merit) {
+            const auto& placement = placements[bestDraw->placementIndex];
+            return AgentDecision::play(TurnAction{bestDraw->cardIndex, player.hand.size(),
+                                                  bestDraw->side, placement.position});
+        }
+        const auto& placement = placements[bestHandMove->placementIndex];
+        return AgentDecision::play(TurnAction{bestDraw->cardIndex, bestHandMove->cardIndex,
+                                              bestHandMove->side, placement.position});
     }
-
-    const auto& move = *bestMove;
-    const auto& placement = placements[move.placementIndex];
-    const auto& card = player.hand[move.cardIndex];
-    const auto [x, y] = placement.position;
-    output << "Tybor plays at (" << x << ", " << y << u8"). Tybor 落牌坐标为 (" << x << ", " << y
-           << u8")。 | " << display::playableTypeName(card) << '\n';
-    display::printPlayedCard(card, move.side, output);
-    const int points = placeHandCard(player, move.cardIndex, move.side, placement.position,
-                                     placement.coveredCorners);
-    output << "Tybor scores " << points << " | Total " << player.score << u8". Tybor 本次得 "
-           << points << u8" 分，累计 " << player.score << u8" 分。\n";
-    return TurnResult::Played;
+    if (bestHandMove) {
+        const auto& placement = placements[bestHandMove->placementIndex];
+        return AgentDecision::play(TurnAction{std::nullopt, bestHandMove->cardIndex,
+                                              bestHandMove->side, placement.position});
+    }
+    return AgentDecision::stop(TurnResult::NoCardAvailable);
 }
 
 } // namespace codex::tybor

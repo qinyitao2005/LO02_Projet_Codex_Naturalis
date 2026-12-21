@@ -32,20 +32,20 @@ bool takeDrawCandidate(Hand& hand, DrawCandidates& candidates, std::size_t index
 }
 
 int applyCardPlacement(Board& board, const PlayableCard& card, CardSide side, BoardPosition position,
-                       const std::vector<CoveredCorner>& coveredCorners) {
+                       const std::vector<CoveredCorner>& coveredCorners, PlacementScoring scoring) {
     auto boardCard = std::visit([](const auto& value) -> BoardCard { return value; }, card);
     board.push_back({std::move(boardCard), position, side});
     for (const auto& covered : coveredCorners) {
         board[covered.cardIndex].covered[static_cast<std::size_t>(covered.corner)] = true;
     }
     int points = 0;
-    recordPlacementScore(points, board, board.back(), coveredCorners);
+    recordPlacementScore(points, board, board.back(), coveredCorners, scoring);
     return points;
 }
 
 int placeHandCard(PlayerTurnState& player, std::size_t index, CardSide side, BoardPosition position,
-                  const std::vector<CoveredCorner>& coveredCorners) {
-    const int points = applyCardPlacement(player.board, player.hand[index], side, position, coveredCorners);
+                  const std::vector<CoveredCorner>& coveredCorners, PlacementScoring scoring) {
+    const int points = applyCardPlacement(player.board, player.hand[index], side, position, coveredCorners, scoring);
     player.hand.erase(player.hand.begin() + static_cast<std::ptrdiff_t>(index));
     player.score += points;
     return points;

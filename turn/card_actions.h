@@ -12,9 +12,11 @@ namespace codex {
 
 // The caller checks the required resources and the position before applying a placement.
 int applyCardPlacement(Board& board, const PlayableCard& card, CardSide side, BoardPosition position,
-                       const std::vector<CoveredCorner>& coveredCorners);
+                       const std::vector<CoveredCorner>& coveredCorners,
+                       PlacementScoring scoring = PlacementScoring::Standard);
 int placeHandCard(PlayerTurnState& player, std::size_t index, CardSide side, BoardPosition position,
-                  const std::vector<CoveredCorner>& coveredCorners);
+                  const std::vector<CoveredCorner>& coveredCorners,
+                  PlacementScoring scoring = PlacementScoring::Standard);
 
 } // namespace codex
 

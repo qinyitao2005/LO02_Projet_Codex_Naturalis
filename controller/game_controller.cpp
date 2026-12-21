@@ -1,29 +1,48 @@
 #include "game_controller.h"
 
-#include "Tybor_Kwelein/tybor_turn.h"
+#include "game/game_state.h"
+#include "game/player_agent.h"
 #include "initialization/game_initialization.h"
-#include "turn/player_turn.h"
+#include "turn/turn_executor.h"
 
+#include <algorithm>
 #include <istream>
-#include <limits>
 #include <ostream>
+#include <stdexcept>
 #include <string>
 
 namespace codex {
 namespace {
 
-GameEndReason playRounds(GameState& game, std::istream& input, std::ostream& output,
-                         bool passTerminal) {
+bool drawPilesExhausted(const GameState& game) {
+    return game.decks.resource.empty() && game.decks.gold.empty();
+}
+
+} // namespace
+
+GameEndReason playGame(GameState& game,
+                       const std::vector<std::unique_ptr<PlayerAgent>>& agents,
+                       std::istream& input, std::ostream& output) {
+    if (agents.size() != game.players.size() ||
+        std::any_of(agents.begin(), agents.end(), [](const auto& agent) { return !agent; })) {
+        throw std::invalid_argument("A player agent is required for every seat.");
+    }
+
+    const bool passTerminal = game.mode == GameMode::Multiplayer;
+    output << (passTerminal ? u8"\nHuman vs human. 人人对打。\n" : u8"\nHuman vs AI. 人机对打。\n");
     const int finalRoundScore = game.finalRoundScore;
     output << "Final-round score " << finalRoundScore << u8" points. 结算门槛 " << finalRoundScore << u8" 分。\n";
 
     bool hasPreviousTurn = false;
+    bool lastTurnRound = false;
     for (int round = 1; ; ++round) {
-        output << "\nRound " << round << u8" | 第 " << round << u8" 轮\n";
-        bool lastRound = false;
+        output << "\nRound " << round << u8" | 第 " << round << u8" 轮"
+               << (lastTurnRound ? u8"（final turn 最后行动轮）" : "") << '\n';
         bool anyonePlayed = false;
+        bool thresholdTriggered = false;
 
-        for (auto& player : game.players) {
+        for (std::size_t seat = 0; seat < game.players.size(); ++seat) {
+            const auto& player = game.players[seat];
             if (passTerminal && hasPreviousTurn) {
                 output << "\nPass the terminal to " << player.name << u8". 请把终端交给 " << player.name
                        << u8"。 Press Enter when ready. 准备好后按 Enter。\n" << std::flush;
@@ -33,51 +52,50 @@ GameEndReason playRounds(GameState& game, std::istream& input, std::ostream& out
                 }
             }
             hasPreviousTurn = true;
-            const bool computer = player.control == PlayerControl::Computer;
             output << player.name << u8" to play. 轮到 " << player.name << u8"。\n" << std::flush;
-            const auto result = computer ? tybor::playTurn(player.turn, game.drawCandidates, output)
-                                         : playPlayerTurn(player.turn, game.drawCandidates, input, output);
+            const TurnResult result = executeTurn(game, seat, *agents[seat], output);
             if (result == TurnResult::InputClosed) {
                 return GameEndReason::InputClosed;
+            }
+            if (result == TurnResult::InvalidAction) {
+                output << u8"Invalid action rejected; the turn was not executed. "
+                          u8"非法动作已被拒绝，本回合未执行。\n";
+                continue;
             }
             refillDrawCandidates(game);
             if (result != TurnResult::Played) {
                 continue;
             }
-            if (!computer) {
-                // Discard the remainder of the human confirmation line.
-                input.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            }
             anyonePlayed = true;
 
-            if (!lastRound && player.turn.score >= finalRoundScore) {
-                lastRound = true;
+            if (!lastTurnRound && !thresholdTriggered && player.turn.score >= finalRoundScore) {
+                thresholdTriggered = true;
                 output << player.name << " reached the " << finalRoundScore
-                       << u8"-point threshold. The game ends after this round. "
-                       << player.name << u8" 已达到 " << finalRoundScore << u8" 分，本轮结束后，游戏结束。\n";
+                       << u8"-point threshold. This round will be completed, then every player takes one final turn. "
+                       << player.name << u8" 已达到 " << finalRoundScore
+                       << u8" 分，本轮结束后每位玩家再行动最后一次。\n";
             }
         }
 
         if (!anyonePlayed) {
             output << u8"No player can place a card. 本轮无人能出牌，进入结算。\n";
-        }
-        if (lastRound || !anyonePlayed) {
-            output << u8"Round finished. 本轮全部结束。\n";
             return GameEndReason::ReadyForFinalScore;
         }
+        if (lastTurnRound) {
+            output << u8"The final turn round is complete. 最后行动轮结束，进入结算。\n";
+            return GameEndReason::ReadyForFinalScore;
+        }
+
+        const bool drawExhausted = drawPilesExhausted(game);
+        if (thresholdTriggered || drawExhausted) {
+            if (drawExhausted) {
+                output << u8"The resource and gold draw piles are empty. 资源牌堆与黄金牌堆均已抽空。\n";
+            }
+            output << u8"The round is finished. Each player takes one final turn. "
+                      u8"本轮结束，每位玩家再行动最后一次。\n";
+            lastTurnRound = true;
+        }
     }
-}
-
-} // namespace
-
-GameEndReason playHumanVsAI(GameState& game, std::istream& input, std::ostream& output) {
-    output << u8"\nHuman vs AI. 人机对打。\n";
-    return playRounds(game, input, output, false);
-}
-
-GameEndReason playHumanVsHuman(GameState& game, std::istream& input, std::ostream& output) {
-    output << u8"\nHuman vs human. 人人对打。\n";
-    return playRounds(game, input, output, true);
 }
 
 } // namespace codex

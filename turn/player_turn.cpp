@@ -7,38 +7,21 @@
 #include "display_draw_candidates.h"
 #include "display_hand.h"
 #include "display/card_panel.h"
+#include "game/game_state.h"
 #include "scan_legal_positions.h"
 
 #include <algorithm>
+#include <array>
 #include <charconv>
 #include <istream>
+#include <limits>
+#include <optional>
 #include <ostream>
 #include <string>
 #include <string_view>
-#include <type_traits>
+#include <vector>
 
 namespace codex {
-
-const Card& PlacedCard::baseCard() const {
-    return std::visit([](const auto& value) -> const Card& {
-        if constexpr (std::is_same_v<std::decay_t<decltype(value)>, GoldCardRecord>) {
-            return value.card;
-        } else {
-            return value;
-        }
-    }, card);
-}
-
-std::array<CornerContent, 4> PlacedCard::corners() const {
-    const auto& faceCard = baseCard();
-    if (side == CardSide::Front) {
-        const auto& front = faceCard.getFront();
-        return {front.front1, front.front2, front.front3, front.front4};
-    }
-    const auto& back = faceCard.getBack();
-    return {back.back1, back.back2, back.back3, back.back4};
-}
-
 namespace {
 
 constexpr auto firstResource = static_cast<std::size_t>(CornerContent::Plant);
@@ -121,16 +104,16 @@ std::optional<bool> readYesNo(std::istream& input, std::ostream& output,
     }
 }
 
-bool drawCard(Hand& hand, DrawCandidates& candidates, std::istream& input,
-              std::ostream& output) {
+std::optional<std::size_t> chooseDrawSlot(const DrawCandidates& candidates,
+                                         std::istream& input, std::ostream& output) {
     while (true) {
-        const auto choice = readChoice(input, output, u8"Draw which card (1-4)? 要抽哪一张（1-4）？ ", 1,
-                                       candidates.size());
+        const auto choice = readChoice(input, output, u8"Draw which card (1-4)? 要抽哪一张（1-4）？ ",
+                                       1, candidates.size());
         if (!choice) {
-            return false;
+            return std::nullopt;
         }
-        if (takeDrawCandidate(hand, candidates, *choice - 1)) {
-            return true;
+        if (candidates[*choice - 1]) {
+            return *choice - 1;
         }
         output << u8"That slot is empty. Choose another. 该位置没有牌，请另选一张。\n";
     }
@@ -172,116 +155,110 @@ void showCoveredCorners(const Board& board, const std::vector<CoveredCorner>& co
     output << '\n';
 }
 
-enum class PlacementResult { Placed, ChooseHandCard, InputClosed };
-
-PlacementResult playSelectedCard(PlayerTurnState& player, std::size_t cardIndex,
-                                 const PlacementOptions& options, const SymbolCounts& counts,
-                                 std::istream& input, std::ostream& output) {
-    const auto& card = player.hand[cardIndex];
-    while (true) {
-        const auto sideChoice = readChoice(input, output,
-                                           u8"Choose side (1=front, 2=back, 0=change card): "
-                                           u8"选择朝向（1=正面，2=背面，0=换牌）： ",
-                                           0, 2);
-        if (!sideChoice) {
-            return PlacementResult::InputClosed;
-        }
-        if (*sideChoice == 0) {
-            return PlacementResult::ChooseHandCard;
-        }
-
-        const auto side = *sideChoice == 1 ? CardSide::Front : CardSide::Back;
-        if (!meetsPlacementRequirements(card, side, counts, output)) {
-            continue;
-        }
-
-        while (true) {
-            displayBoardPreview(player.board, options, output);
-            const auto choice = readChoice(input, output,
-                                           u8"Choose a position (0=change side): 选择落点（0=重选朝向）： ", 0,
-                                           options.legal.size());
-            if (!choice) {
-                return PlacementResult::InputClosed;
-            }
-            if (*choice == 0) {
-                break;
-            }
-
-            const auto position = options.legal[*choice - 1];
-            const auto check = checkPlacement(player.board, position);
-            showCoveredCorners(player.board, check.coveredCorners, output);
-            const auto confirmed = readYesNo(input, output,
-                                             u8"Place the card here (y/n)? 还要放在这里吗（y=放置，n=重选落点）？ ");
-            if (!confirmed) {
-                return PlacementResult::InputClosed;
-            }
-            if (!*confirmed) {
-                continue;
-            }
-
-            const int points = placeHandCard(player, cardIndex, side, position, check.coveredCorners);
-            output << u8"Card placed. 已放牌。\n";
-            output << "Scored " << points << " points, total " << player.score
-                   << u8". 本次得 " << points << u8" 分，累计 " << player.score << u8" 分。\n";
-            return PlacementResult::Placed;
-        }
-    }
-}
-
 } // namespace
 
-TurnResult playPlayerTurn(PlayerTurnState& player, DrawCandidates& candidates,
-                         std::istream& input, std::ostream& output) {
+HumanAgent::HumanAgent(std::istream& input, std::ostream& output)
+    : input_(input), output_(output) {}
+
+AgentDecision HumanAgent::decide(const GameState& state, std::size_t seat) {
+    const auto& player = state.players.at(seat).turn;
     const auto counts = countVisibleSymbols(player.board);
-    showResources(counts, output);
+    showResources(counts, output_);
     const auto options = scanLegalPositions(player.board);
     if (options.legal.empty()) {
-        displayBoardPreview(player.board, options, output);
-        output << u8"No legal positions. 当前棋盘没有合法落点。\n";
-        return TurnResult::NoLegalPlacement;
+        return AgentDecision::stop(TurnResult::NoLegalPlacement);
     }
 
+    std::optional<std::size_t> drawSlot;
     if (player.hand.size() < maxHandSize) {
-        displayDrawCandidates(candidates, output);
-        const bool canDraw = std::any_of(candidates.begin(), candidates.end(),
+        displayDrawCandidates(state.drawCandidates, output_);
+        const bool canDraw = std::any_of(state.drawCandidates.begin(), state.drawCandidates.end(),
                                          [](const auto& slot) { return slot.has_value(); });
         if (!canDraw) {
-            output << u8"There are no cards to draw. 当前无牌可抽。\n";
+            output_ << u8"There are no cards to draw. 当前无牌可抽。\n";
             if (player.hand.empty()) {
-                return TurnResult::NoCardAvailable;
+                return AgentDecision::stop(TurnResult::NoCardAvailable);
             }
         } else {
             bool shouldDraw = true;
             if (player.hand.empty()) {
-                output << u8"Your hand is empty. Draw a card to play. 当前没有手牌，必须先抽一张。\n";
+                output_ << u8"Your hand is empty. Draw a card to play. 当前没有手牌，必须先抽一张。\n";
             } else {
-                const auto choice = readYesNo(input, output, u8"Draw a card this turn (y/n)? 本轮要抽牌吗（y/n）？ ");
+                const auto choice = readYesNo(
+                    input_, output_, u8"Draw a card this turn (y/n)? 本轮要抽牌吗（y/n）？ ");
                 if (!choice) {
-                    return TurnResult::InputClosed;
+                    return AgentDecision::stop(TurnResult::InputClosed);
                 }
                 shouldDraw = *choice;
             }
-            if (shouldDraw && !drawCard(player.hand, candidates, input, output)) {
-                return TurnResult::InputClosed;
+            if (shouldDraw) {
+                drawSlot = chooseDrawSlot(state.drawCandidates, input_, output_);
+                if (!drawSlot) {
+                    return AgentDecision::stop(TurnResult::InputClosed);
+                }
             }
         }
     }
 
-    while (true) {
-        displayHand(player.hand, output);
-        const auto cardChoice = readChoice(input, output, u8"Play which card? 要打出哪张手牌？ ",
-                                           1, player.hand.size());
-        if (!cardChoice) {
-            return TurnResult::InputClosed;
-        }
+    Hand hand = player.hand;
+    if (drawSlot) {
+        hand.push_back(*state.drawCandidates[*drawSlot]);
+    }
 
-        switch (playSelectedCard(player, *cardChoice - 1, options, counts, input, output)) {
-        case PlacementResult::Placed:
-            return TurnResult::Played;
-        case PlacementResult::InputClosed:
-            return TurnResult::InputClosed;
-        case PlacementResult::ChooseHandCard:
-            break;
+    while (true) {
+        displayHand(hand, output_);
+        const auto cardChoice = readChoice(input_, output_, u8"Play which card? 要打出哪张手牌？ ",
+                                           1, hand.size());
+        if (!cardChoice) {
+            return AgentDecision::stop(TurnResult::InputClosed);
+        }
+        const std::size_t cardIndex = *cardChoice - 1;
+
+        while (true) {
+            const auto sideChoice = readChoice(input_, output_,
+                                               u8"Choose side (1=front, 2=back, 0=change card): "
+                                               u8"选择朝向（1=正面，2=背面，0=换牌）： ",
+                                               0, 2);
+            if (!sideChoice) {
+                return AgentDecision::stop(TurnResult::InputClosed);
+            }
+            if (*sideChoice == 0) {
+                break;
+            }
+
+            const auto side = *sideChoice == 1 ? CardSide::Front : CardSide::Back;
+            if (!meetsPlacementRequirements(hand[cardIndex], side, counts, output_)) {
+                continue;
+            }
+
+            while (true) {
+                displayBoardPreview(player.board, options, output_);
+                const auto positionChoice = readChoice(
+                    input_, output_, u8"Choose a position (0=change side): 选择落点（0=重选朝向）： ",
+                    0, options.legal.size());
+                if (!positionChoice) {
+                    return AgentDecision::stop(TurnResult::InputClosed);
+                }
+                if (*positionChoice == 0) {
+                    break;
+                }
+
+                const auto position = options.legal[*positionChoice - 1];
+                const auto check = checkPlacement(player.board, position);
+                showCoveredCorners(player.board, check.coveredCorners, output_);
+                const auto confirmed = readYesNo(
+                    input_, output_,
+                    u8"Place the card here (y/n)? 还要放在这里吗（y=放置，n=重选落点）？ ");
+                if (!confirmed) {
+                    return AgentDecision::stop(TurnResult::InputClosed);
+                }
+                if (!*confirmed) {
+                    continue;
+                }
+                // Leave the next Enter key for the terminal handoff prompt.
+                input_.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+                return AgentDecision::play(TurnAction{drawSlot, cardIndex, side, position});
+            }
         }
     }
 }

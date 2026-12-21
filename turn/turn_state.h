@@ -22,6 +22,9 @@ using DrawCandidates = std::array<std::optional<PlayableCard>, 4>;
 enum class CardSide { Front, Back };
 enum class CardCorner : std::size_t { TopLeft, TopRight, BottomRight, BottomLeft };
 
+// Tybor's solo variant only awards printed points for gold cards.
+enum class PlacementScoring { Standard, TyborSolo };
+
 struct BoardPosition {
     int x;
     int y; // Increases down the board.

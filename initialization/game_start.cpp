@@ -8,8 +8,6 @@
 
 namespace codex {
 
-int playerCount = 0;
-
 namespace {
 
 std::string_view trimWhitespace(std::string_view value) {
@@ -109,7 +107,6 @@ std::optional<GameSetup> readGameSetup(std::istream& input, std::ostream& output
         return std::nullopt;
     }
     setup.finalRoundScore = *score;
-    playerCount = *count;
     return setup;
 }
 

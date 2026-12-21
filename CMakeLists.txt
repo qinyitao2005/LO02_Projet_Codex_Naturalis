@@ -13,6 +13,7 @@ add_library(group_project_new STATIC
     cards/resource_card_generator.cpp
     cards/gold_card_generator.cpp
     cards/objective_card_generator.cpp
+    game/agent_factory.cpp
     scoring/final_score.cpp
     scoring/objective_score.cpp
     controller/game_controller.cpp
@@ -32,6 +33,8 @@ add_library(group_project_new STATIC
     turn/scan_legal_positions.cpp
     turn/check_placement.cpp
     turn/record_placement_score.cpp
+    turn/turn_executor.cpp
+    turn/turn_state.cpp
 )
 target_include_directories(group_project_new PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 
@@ -41,4 +44,19 @@ target_link_libraries(codex_game PRIVATE group_project_new)
 if(MSVC)
     target_compile_options(group_project_new PRIVATE /utf-8)
     target_compile_options(codex_game PRIVATE /utf-8)
+endif()
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(codex_tests
+        tests/test_main.cpp
+        tests/card_tests.cpp
+        tests/objective_tests.cpp
+        tests/game_tests.cpp
+    )
+    target_link_libraries(codex_tests PRIVATE group_project_new)
+    if(MSVC)
+        target_compile_options(codex_tests PRIVATE /utf-8)
+    endif()
+    add_test(NAME codex_tests COMMAND codex_tests)
 endif()

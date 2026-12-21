@@ -4,8 +4,16 @@
 namespace codex {
 
 void recordPlacementScore(int& totalScore, const Board& board, const PlacedCard& placedCard,
-                          const std::vector<CoveredCorner>& coveredCorners) {
+                          const std::vector<CoveredCorner>& coveredCorners, PlacementScoring scoring) {
     if (placedCard.side == CardSide::Back) {
+        return;
+    }
+
+    const auto* gold = std::get_if<GoldCardRecord>(&placedCard.card);
+    if (scoring == PlacementScoring::TyborSolo) {
+        if (gold) {
+            totalScore += gold->card.getFrontPoints();
+        }
         return;
     }
 
@@ -14,7 +22,6 @@ void recordPlacementScore(int& totalScore, const Board& board, const PlacedCard&
         return;
     }
 
-    const auto* gold = std::get_if<GoldCardRecord>(&placedCard.card);
     if (!gold) {
         return;
     }

@@ -1,6 +1,6 @@
 #include "final_score.h"
 
-#include "initialization/game_initialization.h"
+#include "game/game_state.h"
 #include "objective_score.h"
 
 #include <algorithm>
@@ -19,12 +19,27 @@ std::optional<FinalScoreResult> calculateFinalScore(const GameState& game) {
     for (const auto& player : game.players) {
         const auto& board = player.turn.board;
         const int placementPoints = player.turn.score;
-        int objectivePoints = calculateObjectiveScore(board, player.secretObjective);
-        for (const auto& objective : game.commonObjectives) {
-            objectivePoints += calculateObjectiveScore(board, objective);
+        int objectivePoints = 0;
+        if (game.mode != GameMode::Solo || player.control != PlayerControl::Computer) {
+            if (player.secretObjective) {
+                objectivePoints += calculateObjectiveScore(board, *player.secretObjective);
+            }
+            for (const auto& objective : game.commonObjectives) {
+                objectivePoints += calculateObjectiveScore(board, objective);
+            }
         }
         result.push_back({player.name, placementPoints + objectivePoints, false,
                           placementPoints, objectivePoints});
+    }
+
+    if (game.mode == GameMode::Solo && result.size() == 2 &&
+        game.players[0].control != game.players[1].control) {
+        const std::size_t human = game.players[0].control == PlayerControl::Human ? 0 : 1;
+        const std::size_t tybor = 1 - human;
+        const bool humanWins = result[human].total > result[tybor].total;
+        result[human].isWinner = humanWins;
+        result[tybor].isWinner = !humanWins;
+        return result;
     }
 
     const auto rank = [](const PlayerFinalScore& score) {

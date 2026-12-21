@@ -1,8 +1,9 @@
 #include "cards/card_generator.h"
-#include "scoring/final_score.h"
 #include "controller/game_controller.h"
-#include "initialization/game_start.h"
+#include "game/agent_factory.h"
 #include "initialization/game_initialization.h"
+#include "initialization/game_start.h"
+#include "scoring/final_score.h"
 
 #include <iostream>
 #include <random>
@@ -21,6 +22,10 @@ public:
             SetConsoleMode(handle, originalMode | ENABLE_VIRTUAL_TERMINAL_PROCESSING);
             SetConsoleOutputCP(CP_UTF8);
         }
+        originalInputCodePage = GetConsoleCP();
+        if (originalInputCodePage != 0) {
+            SetConsoleCP(CP_UTF8);
+        }
     }
 
     ~ConsoleOutput() {
@@ -29,12 +34,16 @@ public:
             SetConsoleOutputCP(originalCodePage);
             SetConsoleMode(handle, originalMode);
         }
+        if (originalInputCodePage != 0) {
+            SetConsoleCP(originalInputCodePage);
+        }
     }
 
 private:
     HANDLE handle = GetStdHandle(STD_OUTPUT_HANDLE);
     DWORD originalMode = 0;
     UINT originalCodePage = 0;
+    UINT originalInputCodePage = 0;
 };
 
 } // namespace
@@ -55,26 +64,29 @@ int main() {
 
     const auto setup = codex::readGameSetup(std::cin, std::cout);
     if (!setup) {
+        std::cout << u8"\nInput ended before setup was complete. 输入已结束，未开始游戏。\n";
         return 0;
     }
 
     if (setup->mode == codex::GameMode::Solo) {
         std::cout << u8"Solo mode selected. 已进入单人模式。\n";
     } else {
-        std::cout << "Multiplayer mode selected (" << codex::playerCount
-                  << u8" players). 已进入多人模式（" << codex::playerCount << u8" 人）。\n";
+        const auto playerCount = setup->playerNames.size();
+        std::cout << "Multiplayer mode selected (" << playerCount
+                  << u8" players). 已进入多人模式（" << playerCount << u8" 人）。\n";
     }
 
     auto game = codex::initializeGame(*setup, std::move(decks), rng, std::cin, std::cout);
     if (!game) {
+        std::cout << u8"\nInput ended during setup. 初始化过程中输入结束，游戏未开始。\n";
         return 0;
     }
 
-    const auto endReason = game->mode == codex::GameMode::Solo
-        ? codex::playHumanVsAI(*game, std::cin, std::cout)
-        : codex::playHumanVsHuman(*game, std::cin, std::cout);
+    const auto agents = codex::makeDefaultAgents(*game, std::cin, std::cout);
+    const auto endReason = codex::playGame(*game, agents, std::cin, std::cout);
 
     if (endReason != codex::GameEndReason::ReadyForFinalScore) {
+        std::cout << u8"\nInput ended before the game finished. 输入已结束，游戏未完成。\n";
         return 0;
     }
 

@@ -74,7 +74,7 @@ std::optional<GameState> initializeGame(const GameSetup& setup, CardDecks decks,
     if (solo && humanCount != 1) {
         throw std::invalid_argument(u8"Solo mode needs one human player. 单人模式需要一位真人玩家。");
     }
-    if (decks.starting.size() < seatCount || decks.objective.size() < seatCount * 2 + 2) {
+    if (decks.starting.size() < seatCount || decks.objective.size() < humanCount * 2 + commonObjectiveCount) {
         throw std::invalid_argument(u8"Not enough starting or objective cards. 起始牌或目标牌数量不足。");
     }
     if (decks.resource.size() < 2 * seatCount + 2 || decks.gold.size() < seatCount + 2) {
@@ -120,15 +120,13 @@ std::optional<GameState> initializeGame(const GameSetup& setup, CardDecks decks,
     }
 
     if (solo) {
-        auto secretObjective = takeTopCard(decks.objective);
-        decks.objective.pop_back(); // Tybor keeps the first of its two choices.
-        players.push_back({tybor::name, std::move(secretObjective),
+        players.push_back({tybor::name, std::nullopt,
                            dealStartingTurn(decks, takeTopCard(decks.starting), tybor::startingSide),
                            PlayerControl::Computer});
     }
 
     std::array commonObjectives{takeTopCard(decks.objective), takeTopCard(decks.objective)};
-    output << u8"\nCommon objectives (all players) 全员公共目标\n";
+    output << u8"\nCommon objectives 公共目标\n";
     displayObjectiveCards(commonObjectives, output);
     output << u8"Please record the objectives. 请大家记录\n";
     if (!waitForEnter(input, output, u8"Press Enter to continue. 按 Enter 继续。\n")) {
@@ -147,7 +145,7 @@ void refillDrawCandidates(GameState& game) {
         if (slot) {
             continue;
         }
-        if (index < 2) {
+        if (index < resourceDrawSlotCount) {
             if (!game.decks.resource.empty()) {
                 slot.emplace(takeTopCard(game.decks.resource));
             }

@@ -1,87 +1,152 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1940" height="1900" viewBox="0 0 1940 1900"><title>04   Controller — Round scheduling and end-of-game decisions</title><rect width="100%" height="100%" fill="white"/><defs><marker id="arr" markerWidth="22" markerHeight="22" refX="20" refY="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L20 11 L1 21" stroke="black" stroke-width="2.5" fill="none"/></marker><marker id="call" markerWidth="22" markerHeight="22" refX="20" refY="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 2 L20 11 L0 20Z"/></marker></defs>
-<text x="40" y="58" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="bold"  xml:space="preserve">04   Controller — Round scheduling and end-of-game decisions</text>
-<path d="M40 85H1900" stroke="black" stroke-width="3" fill="none"  />
-<rect x="38" y="122" width="244" height="64" fill="white" stroke="black" stroke-width="2.5"/>
-<text x="160" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold"  xml:space="preserve">01 main.cpp</text>
-<path d="M160 186V1845" stroke="black" stroke-width="1.6" fill="none" stroke-dasharray="11 8" />
-<rect x="398" y="122" width="244" height="64" fill="white" stroke="black" stroke-width="2.5"/>
-<text x="520" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold"  xml:space="preserve">04 Controller</text>
-<path d="M520 186V1845" stroke="black" stroke-width="1.6" fill="none" stroke-dasharray="11 8" />
-<rect x="748" y="122" width="244" height="64" fill="white" stroke="black" stroke-width="2.5"/>
-<text x="870" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold"  xml:space="preserve">05 Turn</text>
-<path d="M870 186V1845" stroke="black" stroke-width="1.6" fill="none" stroke-dasharray="11 8" />
-<rect x="1078" y="122" width="244" height="64" fill="white" stroke="black" stroke-width="2.5"/>
-<text x="1200" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold"  xml:space="preserve">07 Tybor</text>
-<path d="M1200 186V1845" stroke="black" stroke-width="1.6" fill="none" stroke-dasharray="11 8" />
-<rect x="1378" y="122" width="244" height="64" fill="white" stroke="black" stroke-width="2.5"/>
-<text x="1500" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold"  xml:space="preserve">03 Initialization</text>
-<path d="M1500 186V1845" stroke="black" stroke-width="1.6" fill="none" stroke-dasharray="11 8" />
-<rect x="1668" y="122" width="244" height="64" fill="white" stroke="black" stroke-width="2.5"/>
-<text x="1790" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold"  xml:space="preserve">08 Scoring</text>
-<path d="M1790 186V1845" stroke="black" stroke-width="1.6" fill="none" stroke-dasharray="11 8" />
-<rect x="55" y="218" width="765" height="186" fill="none" stroke="black" stroke-width="2"/>
-<path d="M55 260h80l16 -16v-26" stroke="black" stroke-width="2" fill="none"  />
-<text x="97" y="247" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">alt</text>
-<text x="170" y="247" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">[Solo]</text>
-<path d="M160 302H520" stroke="black" stroke-width="2.5" fill="none"  marker-end="url(#call)"/>
-<text x="340" y="291" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">playHumanVsAI()</text>
-<path d="M55 321h765" stroke="black" stroke-width="1.6" fill="none" stroke-dasharray="11 8" />
-<text x="85" y="351" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">[Multiplayer]</text>
-<path d="M160 388H520" stroke="black" stroke-width="2.5" fill="none"  marker-end="url(#call)"/>
-<text x="340" y="377" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">playHumanVsHuman()</text>
-<path d="M520 438h66v38h-66" stroke="black" stroke-width="2.5" fill="none"  marker-end="url(#call)"/>
-<text x="613" y="463" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">playRounds(game, input, output, passTerminal)</text>
-<rect x="260" y="510" width="1400" height="960" fill="none" stroke="black" stroke-width="2"/>
-<path d="M260 552h80l16 -16v-26" stroke="black" stroke-width="2" fill="none"  />
-<text x="302" y="539" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">loop</text>
-<text x="375" y="539" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">[Each round until the end condition is met]</text>
-<text x="540" y="589" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">lastRound = false, anyonePlayed = false</text>
-<rect x="298" y="614" width="1325" height="716" fill="none" stroke="black" stroke-width="2"/>
-<path d="M298 656h80l16 -16v-26" stroke="black" stroke-width="2" fill="none"  />
-<text x="340" y="643" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">loop</text>
-<text x="413" y="643" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">[Each seat in game.players]</text>
-<text x="540" y="688" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">Multiplayer handoff after the first turn: wait for Enter or return InputClosed.</text>
-<rect x="340" y="714" width="1040" height="292" fill="none" stroke="black" stroke-width="2"/>
-<path d="M340 756h80l16 -16v-26" stroke="black" stroke-width="2" fill="none"  />
-<text x="382" y="743" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">alt</text>
-<text x="455" y="743" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">[PlayerControl::Human]</text>
-<path d="M520 803H870" stroke="black" stroke-width="2.5" fill="none"  marker-end="url(#call)"/>
-<text x="695" y="792" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">playPlayerTurn(...)</text>
-<path d="M870 852H520" stroke="black" stroke-width="2.5" fill="none" stroke-dasharray="11 8" marker-end="url(#arr)"/>
-<text x="695" y="841" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">TurnResult</text>
-<path d="M340 869h1040" stroke="black" stroke-width="1.6" fill="none" stroke-dasharray="11 8" />
-<text x="370" y="899" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">[PlayerControl::Computer]</text>
-<path d="M520 946H1200" stroke="black" stroke-width="2.5" fill="none"  marker-end="url(#call)"/>
-<text x="860" y="935" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">tybor::playTurn(...)</text>
-<path d="M1200 988H520" stroke="black" stroke-width="2.5" fill="none" stroke-dasharray="11 8" marker-end="url(#arr)"/>
-<text x="860" y="977" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">TurnResult</text>
-<rect x="330" y="1031" width="1050" height="90" fill="none" stroke="black" stroke-width="2"/>
-<path d="M330 1073h80l16 -16v-26" stroke="black" stroke-width="2" fill="none"  />
-<text x="372" y="1060" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">break</text>
-<text x="445" y="1060" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">[TurnResult::InputClosed]</text>
-<text x="545" y="1101" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">Return GameEndReason::InputClosed to main() and exit.</text>
-<path d="M520 1176H1500" stroke="black" stroke-width="2.5" fill="none"  marker-end="url(#call)"/>
-<text x="1010" y="1165" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">refillDrawCandidates(game)</text>
-<rect x="336" y="1204" width="1212" height="105" fill="none" stroke="black" stroke-width="2"/>
-<path d="M336 1246h80l16 -16v-26" stroke="black" stroke-width="2" fill="none"  />
-<text x="378" y="1233" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">opt</text>
-<text x="451" y="1233" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">[TurnResult::Played]</text>
-<text x="545" y="1283" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">anyonePlayed = true. If score &gt;= finalRoundScore, set lastRound = true.</text>
-<rect x="306" y="1350" width="1292" height="98" fill="none" stroke="black" stroke-width="2"/>
-<path d="M306 1392h80l16 -16v-26" stroke="black" stroke-width="2" fill="none"  />
-<text x="348" y="1379" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">opt</text>
-<text x="421" y="1379" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">[lastRound or !anyonePlayed]</text>
-<text x="545" y="1422" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">Finish the match after all seats have taken their turn.</text>
-<path d="M520 1533H160" stroke="black" stroke-width="2.5" fill="none" stroke-dasharray="11 8" marker-end="url(#arr)"/>
-<text x="340" y="1522" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">ReadyForFinalScore</text>
-<path d="M160 1598H1790" stroke="black" stroke-width="2.5" fill="none"  marker-end="url(#call)"/>
-<text x="975" y="1587" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">calculateFinalScore(game)</text>
-<path d="M1790 1659H160" stroke="black" stroke-width="2.5" fill="none" stroke-dasharray="11 8" marker-end="url(#arr)"/>
-<text x="975" y="1648" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">std::optional&lt;FinalScoreResult&gt;</text>
-<rect x="52" y="1701" width="1830" height="114" fill="none" stroke="black" stroke-width="2"/>
-<path d="M52 1743h80l16 -16v-26" stroke="black" stroke-width="2" fill="none"  />
-<text x="94" y="1730" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">opt</text>
-<text x="167" y="1730" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">[A score result is available]</text>
-<path d="M160 1791H1790" stroke="black" stroke-width="2.5" fill="none"  marker-end="url(#call)"/>
-<text x="975" y="1780" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="21" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">announceWinner(result, output)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1940" height="2370" viewBox="0 0 1940 2370" role="img" aria-labelledby="title">
+  <title id="title">04 Controller — Round scheduling and end-of-game decisions</title>
+  <rect width="100%" height="100%" fill="white"/>
+  <defs>
+    <marker id="arr" markerWidth="22" markerHeight="22" refX="20" refY="11" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L20 11 L1 21" stroke="black" stroke-width="2.5" fill="none"/>
+    </marker>
+    <marker id="call" markerWidth="22" markerHeight="22" refX="20" refY="11" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 2 L20 11 L0 20Z"/>
+    </marker>
+    <style>
+      .heading { font: bold 32px Arial, sans-serif; }
+      .participant { fill: white; stroke: black; stroke-width: 2.5; }
+      .participant-name { font: bold 24px Arial, sans-serif; text-anchor: middle; }
+      .lifeline { stroke: black; stroke-width: 1.6; stroke-dasharray: 11 8; fill: none; }
+      .frame { fill: none; stroke: black; stroke-width: 2; }
+      .separator { fill: none; stroke: black; stroke-width: 1.6; stroke-dasharray: 11 8; }
+      .call { fill: none; stroke: black; stroke-width: 2.5; marker-end: url(#call); }
+      .reply { fill: none; stroke: black; stroke-width: 2.5; stroke-dasharray: 11 8; marker-end: url(#arr); }
+      .operator { font: bold 21px Arial, sans-serif; text-anchor: middle; }
+      .guard, .note { font: 21px Arial, sans-serif; }
+      .message, .state { font: 21px Consolas, 'Courier New', monospace; }
+      .message { text-anchor: middle; }
+      .operator, .guard, .note, .message, .state { paint-order: stroke; stroke: white; stroke-width: 9; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <text x="40" y="58" class="heading">04   Controller — Round scheduling and end-of-game decisions</text>
+  <path d="M40 85H1900" stroke="black" stroke-width="3"/>
+
+  <g>
+    <rect class="participant" x="38" y="122" width="244" height="70"/>
+    <text class="participant-name" x="160" y="165">01 main.cpp</text>
+    <path class="lifeline" d="M160 192V2330"/>
+    <rect class="participant" x="398" y="122" width="244" height="70"/>
+    <text class="participant-name" x="520" y="165">04 Controller</text>
+    <path class="lifeline" d="M520 192V2330"/>
+    <rect class="participant" x="748" y="122" width="244" height="70"/>
+    <text class="participant-name" x="870" y="165">05 Turn</text>
+    <path class="lifeline" d="M870 192V2330"/>
+    <rect class="participant" x="1060" y="122" width="280" height="70"/>
+    <text class="participant-name" x="1200" y="151">agent: PlayerAgent</text>
+    <text x="1200" y="178" font-family="Arial, sans-serif" font-size="19" text-anchor="middle">09 Game</text>
+    <path class="lifeline" d="M1200 192V2330"/>
+    <rect class="participant" x="1378" y="122" width="244" height="70"/>
+    <text class="participant-name" x="1500" y="165">03 Initialization</text>
+    <path class="lifeline" d="M1500 192V2330"/>
+    <rect class="participant" x="1668" y="122" width="244" height="70"/>
+    <text class="participant-name" x="1790" y="165">08 Scoring</text>
+    <path class="lifeline" d="M1790 192V2330"/>
+  </g>
+
+  <text class="note" x="180" y="226">Agents are created by makeDefaultAgents() before the match.</text>
+  <path class="call" d="M160 292H520"/>
+  <text class="message" x="340" y="255">playGame(game, agents,</text>
+  <text class="message" x="340" y="280">input, output)</text>
+  <text class="note" x="540" y="327">Validate one non-null agent per seat (otherwise throw std::invalid_argument).</text>
+  <text class="state" x="540" y="358">passTerminal = (game.mode == GameMode::Multiplayer)</text>
+  <text class="state" x="540" y="389">hasPreviousTurn = false; lastTurnRound = false</text>
+
+  <!-- Round scheduling -->
+  <rect class="frame" x="260" y="420" width="1400" height="1445"/>
+  <path class="frame" d="M260 462h80l16 -16v-26"/>
+  <text class="operator" x="302" y="449">loop</text>
+  <text class="guard" x="375" y="449">[Each round until the end condition is met]</text>
+  <text class="state" x="540" y="490">anyonePlayed = false; thresholdTriggered = false</text>
+
+  <!-- Each seat takes a turn -->
+  <rect class="frame" x="298" y="520" width="1325" height="1025"/>
+  <path class="frame" d="M298 562h80l16 -16v-26"/>
+  <text class="operator" x="340" y="549">loop</text>
+  <text class="guard" x="413" y="549">[Each seat in game.players]</text>
+
+  <rect class="frame" x="336" y="575" width="1260" height="115"/>
+  <path class="frame" d="M336 617h80l16 -16v-26"/>
+  <text class="operator" x="378" y="604">opt</text>
+  <text class="guard" x="451" y="604">[passTerminal &amp;&amp; hasPreviousTurn]</text>
+  <text class="note" x="540" y="651">Wait for Enter; on input closure return GameEndReason::InputClosed and exit.</text>
+  <text class="state" x="540" y="718">hasPreviousTurn = true</text>
+
+  <path class="call" d="M520 780H870"/>
+  <text class="message" x="695" y="744">executeTurn(game, seat,</text>
+  <text class="message" x="695" y="769">*agents[seat], output)</text>
+  <text class="note" x="890" y="816">Scan legal positions and check card availability.</text>
+
+  <rect class="frame" x="780" y="839" width="650" height="175"/>
+  <path class="frame" d="M780 881h80l16 -16v-26"/>
+  <text class="operator" x="822" y="868">opt</text>
+  <text class="guard" x="895" y="868">[Legal position and card available]</text>
+  <path class="call" d="M870 918H1200"/>
+  <text class="message" x="1035" y="906">decide(game, seat)</text>
+  <path class="reply" d="M1200 977H870"/>
+  <text class="message" x="1035" y="965">AgentDecision</text>
+
+  <text class="note" x="890" y="1048">If Played: validate action, then draw, place and score if valid.</text>
+  <text class="note" x="890" y="1078">Otherwise return the decision or early pass result.</text>
+  <path class="reply" d="M870 1120H520"/>
+  <text class="message" x="695" y="1108">TurnResult</text>
+
+  <rect class="frame" x="335" y="1150" width="1265" height="380"/>
+  <path class="frame" d="M335 1192h80l16 -16v-26"/>
+  <text class="operator" x="377" y="1179">alt</text>
+  <text class="guard" x="450" y="1179">[result == TurnResult::InputClosed]</text>
+  <text class="note" x="540" y="1221">Return GameEndReason::InputClosed to main() and exit.</text>
+  <path class="separator" d="M335 1240H1600"/>
+  <text class="guard" x="365" y="1270">[result == TurnResult::InvalidAction]</text>
+  <text class="note" x="540" y="1302">Reject the invalid action and continue to the next seat.</text>
+  <path class="separator" d="M335 1320H1600"/>
+  <text class="guard" x="365" y="1350">[else]</text>
+  <path class="call" d="M520 1400H1500"/>
+  <text class="message" x="1010" y="1388">refillDrawCandidates(game)</text>
+
+  <rect class="frame" x="370" y="1420" width="1190" height="100"/>
+  <path class="frame" d="M370 1462h80l16 -16v-26"/>
+  <text class="operator" x="412" y="1449">opt</text>
+  <text class="guard" x="485" y="1449">[result == TurnResult::Played]</text>
+  <text class="state" x="540" y="1480">anyonePlayed = true</text>
+  <text class="note" x="540" y="1507">Before the final round, set thresholdTriggered = true on the first score at or above the threshold.</text>
+
+  <!-- End-of-round decisions -->
+  <rect class="frame" x="300" y="1580" width="1290" height="115"/>
+  <path class="frame" d="M300 1622h80l16 -16v-26"/>
+  <text class="operator" x="342" y="1609">break</text>
+  <text class="guard" x="415" y="1609">[!anyonePlayed || lastTurnRound]</text>
+  <text class="note" x="540" y="1657">End the match if no one played or the final turn round is complete.</text>
+
+  <rect class="frame" x="300" y="1720" width="1290" height="120"/>
+  <path class="frame" d="M300 1762h80l16 -16v-26"/>
+  <text class="operator" x="342" y="1749">opt</text>
+  <text class="guard" x="415" y="1749">[thresholdTriggered || drawPilesExhausted(game)]</text>
+  <text class="state" x="540" y="1795">lastTurnRound = true</text>
+  <text class="note" x="540" y="1822">Draw piles exhausted means both resource and gold decks are empty. The next round is final.</text>
+
+  <path class="reply" d="M520 1920H160"/>
+  <text class="message" x="340" y="1908">ReadyForFinalScore</text>
+
+  <!-- Final scoring is reached only after normal game completion. -->
+  <rect class="frame" x="52" y="1950" width="1830" height="350"/>
+  <path class="frame" d="M52 1992h80l16 -16v-26"/>
+  <text class="operator" x="94" y="1979">opt</text>
+  <text class="guard" x="167" y="1979">[endReason == GameEndReason::ReadyForFinalScore]</text>
+  <path class="call" d="M160 2040H1790"/>
+  <text class="message" x="975" y="2028">calculateFinalScore(game)</text>
+  <path class="reply" d="M1790 2100H160"/>
+  <text class="message" x="975" y="2088">std::optional&lt;FinalScoreResult&gt;</text>
+  <rect class="frame" x="85" y="2140" width="1770" height="128"/>
+  <path class="frame" d="M85 2182h80l16 -16v-26"/>
+  <text class="operator" x="127" y="2169">opt</text>
+  <text class="guard" x="200" y="2169">[A score result is available]</text>
+  <path class="call" d="M160 2230H1790"/>
+  <text class="message" x="975" y="2218">announceWinner(result, output)</text>
 </svg>

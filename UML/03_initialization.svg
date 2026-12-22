@@ -2,7 +2,7 @@
 <title id="title">03 Initialization — UML Class Diagram</title>
 <rect x="-40" y="-40" width="2650" height="1695" fill="white"/>
 <defs><marker id="diamond" markerUnits="userSpaceOnUse" markerWidth="40" markerHeight="26" refX="0" refY="13" orient="auto"><path d="M0 13 L20 2 L40 13 L20 24 Z" fill="#000" stroke="#000" stroke-width="1"/></marker><marker id="open" markerUnits="userSpaceOnUse" markerWidth="25" markerHeight="25" refX="24" refY="12.5" orient="auto"><path d="M2 1 L24 12.5 L2 24" fill="none" stroke="black" stroke-width="3"/></marker></defs>
-<polyline points="320,300 320,485" fill="none" stroke="black" stroke-width="3" stroke-dasharray="13 9" marker-end="url(#open)"/>
+<polyline points="320,234 320,485" fill="none" stroke="black" stroke-width="3" stroke-dasharray="13 9" marker-end="url(#open)"/>
 <polyline points="866,293 866,382 589,382 589,485" fill="none" stroke="black" stroke-width="3" stroke-dasharray="13 9" marker-end="url(#open)"/>
 <polyline points="1292,293 1292,470" fill="none" stroke="black" stroke-width="3" stroke-dasharray="13 9" marker-end="url(#open)"/>
 <polyline points="320,690 320,935" fill="none" stroke="black" stroke-width="3" stroke-dasharray="13 9" marker-end="url(#open)"/>
@@ -14,18 +14,16 @@
 <polyline points="1710,1050 1960,1050" fill="none" stroke="black" stroke-width="3" marker-start="url(#diamond)"/>
 <polyline points="910,1155 910,1300 750,1300 750,1461 680,1461" fill="none" stroke="black" stroke-width="3" stroke-dasharray="13 9" marker-end="url(#open)"/>
 <polyline points="1405,1155 1405,1400" fill="none" stroke="black" stroke-width="3" marker-start="url(#diamond)"/>
-<rect x="0" y="0" width="640" height="300" fill="white" stroke="black" stroke-width="3"/>
-<path d="M0 66 H640 M0 132 H640" fill="none" stroke="black" stroke-width="3"/>
+<rect x="0" y="0" width="640" height="234" fill="white" stroke="black" stroke-width="3"/>
+<path d="M0 66 H640 M0 90 H640" fill="none" stroke="black" stroke-width="3"/>
 <text x="320" y="25" font-family="Arial, sans-serif" font-size="19" text-anchor="middle">«file»</text>
 <text x="320" y="54" font-family="Arial, sans-serif" font-size="25" font-weight="bold" text-anchor="middle">game_start.h / game_start.cpp</text>
-<text xml:space="preserve" x="12" y="93.72" font-family="Consolas, 'Courier New', monospace" font-size="19.20">+playerCount: int = 0 {global}</text>
-<text xml:space="preserve" x="12" y="117.72" font-family="Consolas, 'Courier New', monospace" font-size="19.20">+defaultFinalRoundScore: int = 10 {constexpr}</text>
-<text xml:space="preserve" x="12" y="158" font-family="Consolas, 'Courier New', monospace" font-size="19.00">+readGameSetup(input: std::istream&amp;,</text>
-<text xml:space="preserve" x="12" y="182" font-family="Consolas, 'Courier New', monospace" font-size="19.00">    output: std::ostream&amp;): std::optional&lt;GameSetup&gt;</text>
-<text xml:space="preserve" x="12" y="206" font-family="Consolas, 'Courier New', monospace" font-size="19.00">-readPlayerCount(input: std::istream&amp;,</text>
-<text xml:space="preserve" x="12" y="230" font-family="Consolas, 'Courier New', monospace" font-size="19.00">    output: std::ostream&amp;): std::optional&lt;int&gt;</text>
-<text xml:space="preserve" x="12" y="254" font-family="Consolas, 'Courier New', monospace" font-size="19.00">-readFinalRoundScore(input: std::istream&amp;,</text>
-<text xml:space="preserve" x="12" y="278" font-family="Consolas, 'Courier New', monospace" font-size="19.00">    output: std::ostream&amp;): std::optional&lt;int&gt;</text>
+<text xml:space="preserve" x="12" y="110" font-family="Consolas, 'Courier New', monospace" font-size="19.00">+readGameSetup(input: std::istream&amp;,</text>
+<text xml:space="preserve" x="12" y="132" font-family="Consolas, 'Courier New', monospace" font-size="19.00">    output: std::ostream&amp;): std::optional&lt;GameSetup&gt;</text>
+<text xml:space="preserve" x="12" y="154" font-family="Consolas, 'Courier New', monospace" font-size="19.00">-readPlayerCount(input: std::istream&amp;,</text>
+<text xml:space="preserve" x="12" y="176" font-family="Consolas, 'Courier New', monospace" font-size="19.00">    output: std::ostream&amp;): std::optional&lt;int&gt;</text>
+<text xml:space="preserve" x="12" y="198" font-family="Consolas, 'Courier New', monospace" font-size="19.00">-readFinalRoundScore(input: std::istream&amp;,</text>
+<text xml:space="preserve" x="12" y="220" font-family="Consolas, 'Courier New', monospace" font-size="19.00">    output: std::ostream&amp;): std::optional&lt;int&gt;</text>
 <rect x="840" y="0" width="870" height="293" fill="white" stroke="black" stroke-width="3"/>
 <path d="M840 66 H1710 M840 90 H1710" fill="none" stroke="black" stroke-width="3"/>
 <text x="1275" y="25" font-family="Arial, sans-serif" font-size="19" text-anchor="middle">«file»</text>
@@ -45,20 +43,20 @@
 <text xml:space="preserve" x="1972" y="161.475" font-family="Consolas, 'Courier New', monospace" font-size="21.00">{4 slots, 0..4 occupied}</text>
 <rect x="0" y="485" width="640" height="205" fill="white" stroke="black" stroke-width="3"/>
 <path d="M0 551 H640 M0 666 H640" fill="none" stroke="black" stroke-width="3"/>
-<text x="320" y="510" font-family="Arial, sans-serif" font-size="19" text-anchor="middle">«struct»</text>
-<text x="320" y="539" font-family="Arial, sans-serif" font-size="25" font-weight="bold" text-anchor="middle">GameSetup</text>
+<text x="320" y="510" font-family="Arial, sans-serif" font-size="19" text-anchor="middle">«struct» · game/game_setup.h</text>
+<text x="320" y="539" font-family="Arial, sans-serif" font-size="25" font-weight="bold" text-anchor="middle">GameSetup [09 Game]</text>
 <text xml:space="preserve" x="12" y="589.6" font-family="Consolas, 'Courier New', monospace" font-size="21.00">+mode: GameMode</text>
 <text xml:space="preserve" x="12" y="615.85" font-family="Consolas, 'Courier New', monospace" font-size="21.00">+playerNames: std::vector&lt;std::string&gt;</text>
 <text xml:space="preserve" x="12" y="642.1" font-family="Consolas, 'Courier New', monospace" font-size="21.00">+finalRoundScore: int = defaultFinalRoundScore</text>
 <rect x="840" y="470" width="870" height="272" fill="white" stroke="black" stroke-width="4"/>
 <path d="M840 536 H1710 M840 718 H1710" fill="none" stroke="black" stroke-width="3"/>
-<text x="1275" y="495" font-family="Arial, sans-serif" font-size="19" text-anchor="middle">«struct»</text>
-<text x="1275" y="524" font-family="Arial, sans-serif" font-size="25" font-weight="bold" text-anchor="middle">GameState</text>
+<text x="1275" y="495" font-family="Arial, sans-serif" font-size="19" text-anchor="middle">«struct» · game/game_state.h</text>
+<text x="1275" y="524" font-family="Arial, sans-serif" font-size="25" font-weight="bold" text-anchor="middle">GameState [09 Game]</text>
 <text xml:space="preserve" x="852" y="568.725" font-family="Consolas, 'Courier New', monospace" font-size="21.00">+mode: GameMode</text>
 <text xml:space="preserve" x="852" y="594.975" font-family="Consolas, 'Courier New', monospace" font-size="21.00">+players: std::vector&lt;InitializedPlayer&gt;</text>
-<text xml:space="preserve" x="852" y="621.225" font-family="Consolas, 'Courier New', monospace" font-size="21.00">+commonObjectives: std::array&lt;ObjectiveCard, 2&gt;</text>
+<text xml:space="preserve" x="852" y="621.225" font-family="Consolas, 'Courier New', monospace" font-size="21.00">+commonObjectives: std::array&lt;ObjectiveCard, commonObjectiveCount&gt;</text>
 <text xml:space="preserve" x="852" y="647.475" font-family="Consolas, 'Courier New', monospace" font-size="21.00">+decks: CardDecks</text>
-<text xml:space="preserve" x="852" y="673.725" font-family="Consolas, 'Courier New', monospace" font-size="21.00">+drawCandidates: DrawCandidates</text>
+<text xml:space="preserve" x="852" y="673.725" font-family="Consolas, 'Courier New', monospace" font-size="21.00">+drawCandidates: DrawCandidates = {}</text>
 <text xml:space="preserve" x="852" y="699.975" font-family="Consolas, 'Courier New', monospace" font-size="21.00">+finalRoundScore: int = defaultFinalRoundScore</text>
 <rect x="1960" y="470" width="610" height="225" fill="white" stroke="black" stroke-width="3"/>
 <path d="M1960 536 H2570 M1960 671 H2570" fill="none" stroke="black" stroke-width="3"/>
@@ -70,16 +68,16 @@
 <text xml:space="preserve" x="1972" y="650.225" font-family="Consolas, 'Courier New', monospace" font-size="21.00">+objective: std::vector&lt;ObjectiveCard&gt;</text>
 <rect x="155" y="935" width="340" height="165" fill="white" stroke="black" stroke-width="3"/>
 <path d="M155 1001 H495 M155 1076 H495" fill="none" stroke="black" stroke-width="3"/>
-<text x="325" y="960" font-family="Arial, sans-serif" font-size="19" text-anchor="middle">«enumeration»</text>
-<text x="325" y="989" font-family="Arial, sans-serif" font-size="25" font-weight="bold" text-anchor="middle">GameMode</text>
+<text x="325" y="960" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">«enumeration» · game_setup.h</text>
+<text x="325" y="989" font-family="Arial, sans-serif" font-size="25" font-weight="bold" text-anchor="middle">GameMode [09 Game]</text>
 <text xml:space="preserve" x="167" y="1032.725" font-family="Consolas, 'Courier New', monospace" font-size="21.00">Solo</text>
 <text xml:space="preserve" x="167" y="1058.975" font-family="Consolas, 'Courier New', monospace" font-size="21.00">Multiplayer</text>
 <rect x="840" y="920" width="870" height="235" fill="white" stroke="black" stroke-width="3"/>
 <path d="M840 986 H1710 M840 1131 H1710" fill="none" stroke="black" stroke-width="3"/>
-<text x="1275" y="945" font-family="Arial, sans-serif" font-size="19" text-anchor="middle">«struct»</text>
-<text x="1275" y="974" font-family="Arial, sans-serif" font-size="25" font-weight="bold" text-anchor="middle">InitializedPlayer</text>
+<text x="1275" y="945" font-family="Arial, sans-serif" font-size="19" text-anchor="middle">«struct» · game/game_state.h</text>
+<text x="1275" y="974" font-family="Arial, sans-serif" font-size="25" font-weight="bold" text-anchor="middle">InitializedPlayer [09 Game]</text>
 <text xml:space="preserve" x="852" y="1026.475" font-family="Consolas, 'Courier New', monospace" font-size="21.00">+name: std::string</text>
-<text xml:space="preserve" x="852" y="1052.725" font-family="Consolas, 'Courier New', monospace" font-size="21.00">+secretObjective: ObjectiveCard</text>
+<text xml:space="preserve" x="852" y="1052.725" font-family="Consolas, 'Courier New', monospace" font-size="21.00">+secretObjective: std::optional&lt;ObjectiveCard&gt; {Solo Tybor: nullopt}</text>
 <text xml:space="preserve" x="852" y="1078.975" font-family="Consolas, 'Courier New', monospace" font-size="21.00">+turn: PlayerTurnState</text>
 <text xml:space="preserve" x="852" y="1105.225" font-family="Consolas, 'Courier New', monospace" font-size="21.00">+control: PlayerControl = PlayerControl::Human</text>
 <rect x="1960" y="920" width="610" height="295" fill="white" stroke="black" stroke-width="3"/>
@@ -92,10 +90,17 @@
 <text xml:space="preserve" x="1972" y="1130.85" font-family="Consolas, 'Courier New', monospace" font-size="21.00">+getPointsPerGroup(): int {const, noexcept}</text>
 <text xml:space="preserve" x="1972" y="1157.1" font-family="Consolas, 'Courier New', monospace" font-size="21.00">+getCondition(): const ObjectiveCondition&amp;</text>
 <text xml:space="preserve" x="1972" y="1183.35" font-family="Consolas, 'Courier New', monospace" font-size="21.00">    {const, noexcept}</text>
+<rect x="0" y="1170" width="640" height="165" fill="white" stroke="black" stroke-width="3"/>
+<path d="M0 1236 H640 M0 1311 H640" fill="none" stroke="black" stroke-width="3"/>
+<text x="320" y="1195" font-family="Arial, sans-serif" font-size="19" text-anchor="middle">«file»</text>
+<text x="320" y="1224" font-family="Arial, sans-serif" font-size="25" font-weight="bold" text-anchor="middle">game/game_constants.h [09 Game]</text>
+<text xml:space="preserve" x="12" y="1257" font-family="Consolas, 'Courier New', monospace" font-size="19.00">+defaultFinalRoundScore: int = 20 {constexpr}</text>
+<text xml:space="preserve" x="12" y="1279" font-family="Consolas, 'Courier New', monospace" font-size="19.00">+resourceDrawSlotCount: std::size_t = 2 {constexpr}</text>
+<text xml:space="preserve" x="12" y="1301" font-family="Consolas, 'Courier New', monospace" font-size="19.00">+commonObjectiveCount: std::size_t = 2 {constexpr}</text>
 <rect x="250" y="1400" width="430" height="165" fill="white" stroke="black" stroke-width="3"/>
 <path d="M250 1466 H680 M250 1541 H680" fill="none" stroke="black" stroke-width="3"/>
-<text x="465" y="1425" font-family="Arial, sans-serif" font-size="19" text-anchor="middle">«enumeration»</text>
-<text x="465" y="1454" font-family="Arial, sans-serif" font-size="25" font-weight="bold" text-anchor="middle">PlayerControl</text>
+<text x="465" y="1425" font-family="Arial, sans-serif" font-size="19" text-anchor="middle">«enumeration» · game/game_state.h</text>
+<text x="465" y="1454" font-family="Arial, sans-serif" font-size="25" font-weight="bold" text-anchor="middle">PlayerControl [09 Game]</text>
 <text xml:space="preserve" x="262" y="1497.725" font-family="Consolas, 'Courier New', monospace" font-size="21.00">Human</text>
 <text xml:space="preserve" x="262" y="1523.975" font-family="Consolas, 'Courier New', monospace" font-size="21.00">Computer</text>
 <rect x="1110" y="1400" width="590" height="205" fill="white" stroke="black" stroke-width="3"/>
@@ -123,8 +128,8 @@
 <text x="1275" y="832" font-family="Arial, sans-serif" font-size="20" text-anchor="middle">players  2..4 (normal setup)</text>
 <rect x="1719.25" y="789" width="211.5" height="26" fill="white"/>
 <text x="1825" y="809" font-family="Arial, sans-serif" font-size="20" text-anchor="middle">commonObjectives  2</text>
-<rect x="1734.5" y="1014" width="201" height="26" fill="white"/>
-<text x="1835" y="1034" font-family="Arial, sans-serif" font-size="20" text-anchor="middle">secretObjective  1</text>
+<rect x="1721" y="1014" width="228" height="26" fill="white"/>
+<text x="1835" y="1034" font-family="Arial, sans-serif" font-size="20" text-anchor="middle">secretObjective  0..1</text>
 <rect x="785.25" y="1265" width="85.5" height="26" fill="white"/>
 <text x="828" y="1285" font-family="Arial, sans-serif" font-size="20" text-anchor="middle">control</text>
 <rect x="1407.25" y="1265" width="85.5" height="26" fill="white"/>

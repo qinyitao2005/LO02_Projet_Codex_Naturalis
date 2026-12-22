@@ -8,15 +8,15 @@
 <text x="83" y="262.05" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+initializeGame(...): std::optional&lt;GameState&gt;</text>
 <rect x="1260" y="135" width="580" height="150" fill="white" stroke="black" stroke-width="3"/>
 <text x="1550" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="normal"  xml:space="preserve">«files»</text>
-<text x="1550" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold"  xml:space="preserve">05 turn</text>
+<text x="1550" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold"  xml:space="preserve">05 turn (hand and draw slots)</text>
 <path d="M1260 205h580 M1260 223h580" stroke="black" stroke-width="2.5" fill="none"  />
 <text x="1273" y="248.06" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="21.6" font-weight="normal"  xml:space="preserve">+displayHand(...)</text>
 <text x="1273" y="275.06" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="21.6" font-weight="normal"  xml:space="preserve">+displayDrawCandidates(...)</text>
 <rect x="2000" y="135" width="580" height="150" fill="white" stroke="black" stroke-width="3"/>
 <text x="2290" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="normal"  xml:space="preserve">«file»</text>
-<text x="2290" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold"  xml:space="preserve">07 Tybor_Kwelein/tybor_turn.cpp</text>
+<text x="2290" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold"  xml:space="preserve">05 turn/turn_executor.cpp</text>
 <path d="M2000 205h580 M2000 223h580" stroke="black" stroke-width="2.5" fill="none"  />
-<text x="2013" y="262.05" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+tybor::playTurn(...): TurnResult</text>
+<text x="2013" y="262.05" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal"  xml:space="preserve">+executeTurn(...): TurnResult</text>
 <rect x="40" y="485" width="655" height="250" fill="white" stroke="black" stroke-width="3"/>
 <text x="367.5" y="510" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="normal"  xml:space="preserve">«file»</text>
 <text x="367.5" y="541" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold"  xml:space="preserve">display_starting_card.cpp</text>
@@ -74,7 +74,7 @@
 <path d="M1700 285V375H1869V485" stroke="black" stroke-width="2.5" fill="none" stroke-dasharray="11 8" marker-end="url(#arr)"/>
 <text x="1785" y="360" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">Hand and draw slots</text>
 <path d="M2290 285V485" stroke="black" stroke-width="2.5" fill="none" stroke-dasharray="11 8" marker-end="url(#arr)"/>
-<text x="2380" y="390" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">Played card</text>
+<text x="2440" y="390" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">Played card (all players)</text>
 <path d="M367 735V940H771V1100" stroke="black" stroke-width="2.5" fill="none" stroke-dasharray="11 8" marker-end="url(#arr)"/>
 <text x="566" y="925" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="normal" paint-order="stroke" stroke="white" stroke-width="9" xml:space="preserve">Front and back</text>
 <path d="M1197 780V1100" stroke="black" stroke-width="2.5" fill="none" stroke-dasharray="11 8" marker-end="url(#arr)"/>

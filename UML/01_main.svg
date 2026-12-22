@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2160" height="1170" viewBox="0 0 2160 1170" role="img" aria-labelledby="title">
+  <title id="title">01 Main — Game module dependencies</title>
+  <defs>
+    <marker id="open" markerUnits="userSpaceOnUse" markerWidth="21" markerHeight="21" refX="19" refY="10.5" orient="auto">
+      <path d="M1 1 L19 10.5 L1 20" fill="none" stroke="#111" stroke-width="2.8"/>
+    </marker>
+    <style>
+      .box { fill: white; stroke: #111; stroke-width: 2.8; rx: 7; }
+      .main-box { stroke-width: 4.5; }
+      .stereotype { font: 22px Arial, sans-serif; text-anchor: middle; }
+      .name { font: bold 27px Arial, sans-serif; text-anchor: middle; }
+      .member { font: 22px Arial, sans-serif; text-anchor: middle; }
+      .dependency { fill: none; stroke: #111; stroke-width: 3; stroke-dasharray: 18 12; marker-end: url(#open); }
+      .label { font: 20px Arial, sans-serif; text-anchor: middle; paint-order: stroke; stroke: white; stroke-width: 9; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <rect width="2160" height="1170" fill="white"/>
+
+  <!-- Entry point and its direct module calls. -->
+  <path class="dependency" d="M850 130 H460"/>
+  <path class="dependency" d="M865 220 L325 420"/>
+  <path class="dependency" d="M1000 220 L800 420"/>
+  <path class="dependency" d="M1150 220 L1350 420"/>
+  <path class="dependency" d="M1290 220 L1900 420"/>
+
+  <!-- Round execution and rendering. -->
+  <path class="dependency" d="M590 510 H460"/>
+  <path class="dependency" d="M800 620 L930 920"/>
+  <path class="dependency" d="M1350 620 L1140 920"/>
+  <path class="dependency" d="M250 620 V920"/>
+  <path class="dependency" d="M850 1025 H460"/>
+
+  <!-- Agent creation, decisions, and AI trial placements. -->
+  <path class="dependency" d="M1690 580 H1620 V810 H1285 V920"/>
+  <path class="dependency" d="M1310 955 H1500 V875 H1810 V620"/>
+  <path class="dependency" d="M1935 620 V920"/>
+  <path class="dependency" d="M1690 1040 H1310"/>
+
+  <g class="label">
+    <text x="655" y="121">Build decks</text>
+    <text x="595" y="302">Set up game</text>
+    <text x="896" y="315">Start match</text>
+    <text x="1255" y="315">Rank players</text>
+    <text x="1595" y="302">Create agents</text>
+    <text x="525" y="501">Refill slots</text>
+    <text x="840" y="756">Execute turn</text>
+    <text x="1255" y="748">Count symbols</text>
+    <text x="250" y="766">Show starting cards / objectives</text>
+    <text x="655" y="1015">Show cards and moves</text>
+    <text x="1450" y="800">Create HumanAgent</text>
+    <text x="1655" y="865">Request agent decision</text>
+    <text x="1935" y="766">Create TyborAgent</text>
+    <text x="1500" y="1030">Trial placements</text>
+  </g>
+
+  <g>
+    <rect class="box" x="40" y="40" width="420" height="180"/>
+    <text class="stereotype" x="250" y="67">«package»</text>
+    <text class="name" x="250" y="98">02  cards</text>
+    <text class="member" x="250" y="133">generateStartingCards()</text>
+    <text class="member" x="250" y="158">generateResourceCards()</text>
+    <text class="member" x="250" y="183">generateGoldCards()</text>
+    <text class="member" x="250" y="208">generateObjectiveCards()</text>
+  </g>
+
+  <g>
+    <rect class="box main-box" x="850" y="40" width="460" height="180"/>
+    <text class="stereotype" x="1080" y="97">«file»</text>
+    <text class="name" x="1080" y="130">01  main.cpp</text>
+    <text class="member" x="1080" y="171">main(): int</text>
+  </g>
+
+  <g>
+    <rect class="box" x="40" y="420" width="420" height="200"/>
+    <text class="stereotype" x="250" y="463">«package»</text>
+    <text class="name" x="250" y="494">03  initialization</text>
+    <text class="member" x="250" y="536">readGameSetup()</text>
+    <text class="member" x="250" y="563">initializeGame()</text>
+    <text class="member" x="250" y="590">refillDrawCandidates()</text>
+  </g>
+
+  <g>
+    <rect class="box" x="590" y="420" width="420" height="200"/>
+    <text class="stereotype" x="800" y="472">«package»</text>
+    <text class="name" x="800" y="503">04  controller</text>
+    <text class="member" x="800" y="552">playGame()</text>
+  </g>
+
+  <g>
+    <rect class="box" x="1140" y="420" width="420" height="200"/>
+    <text class="stereotype" x="1350" y="472">«package»</text>
+    <text class="name" x="1350" y="503">08  scoring</text>
+    <text class="member" x="1350" y="545">calculateFinalScore()</text>
+    <text class="member" x="1350" y="572">announceWinner()</text>
+  </g>
+
+  <g>
+    <rect class="box" x="1690" y="420" width="420" height="200"/>
+    <text class="stereotype" x="1900" y="449">«package»</text>
+    <text class="name" x="1900" y="480">09  game</text>
+    <text class="member" x="1900" y="515">GameSetup / GameState</text>
+    <text class="member" x="1900" y="542">PlayerAgent / AgentDecision</text>
+    <text class="member" x="1900" y="569">TurnAction</text>
+    <text class="member" x="1900" y="596">makeDefaultAgents()</text>
+  </g>
+
+  <g>
+    <rect class="box" x="40" y="920" width="420" height="210"/>
+    <text class="stereotype" x="250" y="954">«package»</text>
+    <text class="name" x="250" y="985">06  display</text>
+    <text class="member" x="250" y="1022">displayStartingCard()</text>
+    <text class="member" x="250" y="1049">displayObjectiveCards()</text>
+    <text class="member" x="250" y="1076">printPlayedCard()</text>
+    <text class="member" x="250" y="1103">printPlayableCardPair()</text>
+  </g>
+
+  <g>
+    <rect class="box" x="850" y="920" width="460" height="210"/>
+    <text class="stereotype" x="1080" y="954">«package»</text>
+    <text class="name" x="1080" y="985">05  turn</text>
+    <text class="member" x="1080" y="1022">HumanAgent::decide()</text>
+    <text class="member" x="1080" y="1049">executeTurn()</text>
+    <text class="member" x="1080" y="1076">placeHandCard()</text>
+    <text class="member" x="1080" y="1103">countVisibleSymbols()</text>
+  </g>
+
+  <g>
+    <rect class="box" x="1690" y="920" width="420" height="210"/>
+    <text class="stereotype" x="1900" y="985">«package»</text>
+    <text class="name" x="1900" y="1016">07  Tybor_Kwelein</text>
+    <text class="member" x="1900" y="1059">TyborAgent::decide()</text>
+  </g>
+</svg>

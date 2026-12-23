@@ -1,3 +1,5 @@
+#include "gui/game_snapshot.h"
+
 #include "game_initialization.h"
 
 #include "Tybor_Kwelein/tybor_turn.h"
@@ -89,6 +91,7 @@ std::optional<GameState> initializeGame(const GameSetup& setup, CardDecks decks,
     std::vector<InitializedPlayer> players;
     players.reserve(seatCount);
     for (const auto& name : setup.playerNames) {
+        if (monitor::observer) monitor::observer->setup(setup.mode, name);
         const auto handoff = "\nPass the terminal to " + name + u8". 请把终端交给 " + name + u8"。\n";
         if (!waitForEnter(input, output, handoff + u8"Press Enter when ready. 准备好后按 Enter。\n")) {
             return std::nullopt;
@@ -96,6 +99,10 @@ std::optional<GameState> initializeGame(const GameSetup& setup, CardDecks decks,
 
         output << "Secret objectives for " << name << u8" | " << name << u8" 的个人目标\n";
         std::array choices{takeTopCard(decks.objective), takeTopCard(decks.objective)};
+        if (auto* view = monitor::observer) {
+            view->frame.choices.assign(choices.begin(), choices.end());
+            view->send(monitor::Stage::Objectives);
+        }
         displayObjectiveCards(choices, output);
         const auto objectiveChoice = readSelection(input, output,
                                                    u8"Keep objective 1 or 2: 请选择保留目标牌 1 或 2： ");
@@ -107,6 +114,12 @@ std::optional<GameState> initializeGame(const GameSetup& setup, CardDecks decks,
 
         auto startingCard = takeTopCard(decks.starting);
         output << "Starting card for " << name << u8" | " << name << u8" 的起始牌\n";
+        if (auto* view = monitor::observer) {
+            view->frame.choices.clear();
+            view->frame.secret = secretObjective;
+            view->frame.starter = startingCard;
+            view->send(monitor::Stage::Start);
+        }
         displayStartingCard(startingCard, output);
         const auto sideChoice = readSelection(input, output,
                                                u8"Choose side (1=front, 2=back): 选择朝向（1=正面，2=背面）： ");
@@ -127,6 +140,12 @@ std::optional<GameState> initializeGame(const GameSetup& setup, CardDecks decks,
 
     std::array commonObjectives{takeTopCard(decks.objective), takeTopCard(decks.objective)};
     output << u8"\nCommon objectives 公共目标\n";
+    if (auto* view = monitor::observer) {
+        view->frame = monitor::Snapshot{};
+        view->frame.mode = setup.mode;
+        view->frame.goals.assign(commonObjectives.begin(), commonObjectives.end());
+        view->send(monitor::Stage::Common);
+    }
     displayObjectiveCards(commonObjectives, output);
     output << u8"Please record the objectives. 请大家记录\n";
     if (!waitForEnter(input, output, u8"Press Enter to continue. 按 Enter 继续。\n")) {

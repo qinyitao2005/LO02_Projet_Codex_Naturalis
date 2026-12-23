@@ -1,3 +1,5 @@
+#include "gui/game_snapshot.h"
+
 #include "player_turn.h"
 
 #include "board_symbols.h"
@@ -206,6 +208,8 @@ AgentDecision HumanAgent::decide(const GameState& state, std::size_t seat) {
     }
 
     while (true) {
+        if (auto* view = monitor::observer)
+            view->choose(monitor::Stage::HandChoice, hand, drawSlot);
         displayHand(hand, output_);
         const auto cardChoice = readChoice(input_, output_, u8"Play which card? 要打出哪张手牌？ ",
                                            1, hand.size());
@@ -215,6 +219,8 @@ AgentDecision HumanAgent::decide(const GameState& state, std::size_t seat) {
         const std::size_t cardIndex = *cardChoice - 1;
 
         while (true) {
+            if (auto* view = monitor::observer)
+                view->choose(monitor::Stage::Side, hand, drawSlot, cardIndex);
             const auto sideChoice = readChoice(input_, output_,
                                                u8"Choose side (1=front, 2=back, 0=change card): "
                                                u8"选择朝向（1=正面，2=背面，0=换牌）： ",
@@ -232,6 +238,8 @@ AgentDecision HumanAgent::decide(const GameState& state, std::size_t seat) {
             }
 
             while (true) {
+                if (auto* view = monitor::observer)
+                    view->choose(monitor::Stage::Positions, hand, drawSlot, cardIndex, side, options.legal);
                 displayBoardPreview(player.board, options, output_);
                 const auto positionChoice = readChoice(
                     input_, output_, u8"Choose a position (0=change side): 选择落点（0=重选朝向）： ",
@@ -245,6 +253,9 @@ AgentDecision HumanAgent::decide(const GameState& state, std::size_t seat) {
 
                 const auto position = options.legal[*positionChoice - 1];
                 const auto check = checkPlacement(player.board, position);
+                if (auto* view = monitor::observer)
+                    view->choose(monitor::Stage::Confirm, hand, drawSlot, cardIndex, side,
+                                 options.legal, *positionChoice - 1);
                 showCoveredCorners(player.board, check.coveredCorners, output_);
                 const auto confirmed = readYesNo(
                     input_, output_,

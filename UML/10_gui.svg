@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1940" height="1950" viewBox="0 0 1940 1950" role="img" aria-labelledby="title">
+  <title id="title">10 GUI — Read-only display and snapshot delivery</title>
+  <defs>
+    <marker id="call" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" refX="20" refY="11" orient="auto"><path d="M0 2L20 11L0 20Z"/></marker>
+    <marker id="reply" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" refX="20" refY="11" orient="auto"><path d="M1 1L20 11L1 21" stroke="black" stroke-width="2.5" fill="none"/></marker>
+    <style>
+      text { font: 23px Arial, sans-serif; fill: #111; }
+      .head { font-weight: bold; font-size: 26px; }
+      .msg { font: 22px Consolas, monospace; text-anchor: middle; }
+      .box { fill: white; stroke: #111; stroke-width: 2.5; }
+      .frame { fill: none; stroke: #111; stroke-width: 2; }
+      .life { stroke: #111; stroke-width: 1.6; stroke-dasharray: 11 8; }
+      .call, .reply { fill: none; stroke: #111; stroke-width: 2.5; marker-end: url(#call); }
+      .reply { stroke-dasharray: 11 8; marker-end: url(#reply); }
+      .msg, .note { paint-order: stroke; stroke: white; stroke-width: 9; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="1940" height="1950" fill="white"/>
+  <text x="40" y="58" style="font:bold 32px Arial,sans-serif">10   GUI — Read-only display and snapshot delivery</text>
+  <path d="M40 85H1900" stroke="black" stroke-width="3"/>
+  <text x="40" y="133">[codex_gui] main() calls runWindow(runConsole). The main thread creates the window and starts the console thread.</text>
+  <text x="40" y="172">[codex_game] main() calls runConsole() directly. No observer is installed.</text>
+  <g text-anchor="middle">
+    <text x="490" y="238" class="head">Console thread</text>
+    <text x="1450" y="238" class="head">Main thread</text>
+    <path d="M45 255H935M1005 255H1895" stroke="black" stroke-width="2"/>
+  </g>
+  <rect class="box" x="45" y="280" width="410" height="90"/>
+  <text x="250" y="318" class="head" text-anchor="middle">runConsole()</text>
+  <text x="250" y="350" text-anchor="middle">01 / 03 / 04 / 05</text>
+  <path class="life" d="M250 370V1820"/>
+  <rect class="box" x="525" y="280" width="410" height="90"/>
+  <text x="730" y="318" class="head" text-anchor="middle">bridge: Observer</text>
+  <text x="730" y="350" text-anchor="middle">gui/game_snapshot.h</text>
+  <path class="life" d="M730 370V1820"/>
+  <rect class="box" x="1005" y="280" width="410" height="90"/>
+  <text x="1210" y="318" class="head" text-anchor="middle">window: Window</text>
+  <text x="1210" y="350" text-anchor="middle">gui/window.cpp</text>
+  <path class="life" d="M1210 370V1820"/>
+  <rect class="box" x="1485" y="280" width="410" height="90"/>
+  <text x="1690" y="318" class="head" text-anchor="middle">render() / Painter</text>
+  <text x="1690" y="350" text-anchor="middle">gui/renderer.cpp</text>
+  <path class="life" d="M1690 370V1820"/>
+  <text class="note" x="280" y="421">The console thread sets its thread_local observer to &amp;bridge.</text>
+  <text class="note" x="1240" y="421">GetMessageW() waits for window events.</text>
+  <rect class="frame" x="48" y="458" width="1844" height="942"/><path class="frame" d="M48 506h94l18 -18v-30"/><text class="head" x="70" y="491">loop</text>
+  <text class="note" x="180" y="491">[A display stage changes while the observer is attached]</text>
+  <path class="call" d="M250 573H730"/><text class="msg" x="490" y="559">setup / update / choose / send</text>
+  <text class="note" x="758" y="612">03  Setup: Pass, Objectives, Start, Common</text>
+  <text class="note" x="758" y="653">04  Turn: Pass, Draw or Automatic, Played</text>
+  <text class="note" x="758" y="694">05  Choice: HandChoice, Side, Positions, Confirm</text>
+  <text class="note" x="758" y="735">01  Scoring: Results from calculateFinalScore()</text>
+  <rect class="box" x="285" y="780" width="1380" height="154"/>
+  <text class="note" x="315" y="822">Snapshot contains the active board, visible symbols, scores, public pool and goals. Pass hides private cards.</text>
+  <text class="note" x="315" y="864">choose() copies the temporary hand and removes the pending draw from the displayed pool only.</text>
+  <text class="note" x="315" y="906">Position n refers to options.legal[n − 1]. Only the console can confirm a move.</text>
+  <text class="note" x="758" y="988">publish() copies the snapshot into window.pending under guard, then releases the lock.</text>
+  <path class="call" d="M730 1060H1210"/><text class="msg" x="970" y="1046">SendMessageW(updateFrame)</text>
+  <text class="note" x="1238" y="1102">Move pending to visible under guard.</text>
+  <text class="note" x="1238" y="1140">InvalidateRect() and UpdateWindow()</text>
+  <path class="call" d="M1210 1213H1690"/><text class="msg" x="1450" y="1199">WM_PAINT: render(visible)</text>
+  <path class="reply" d="M1690 1280H1210"/><text class="msg" x="1450" y="1266">Display buffered frame</text>
+  <path class="reply" d="M1210 1347H730"/><text class="msg" x="970" y="1333">Return 1 if still open</text>
+  <text class="note" x="280" y="1382">Console input can block while the main thread continues processing window events.</text>
+  <rect class="frame" x="48" y="1442" width="1844" height="156"/><path class="frame" d="M48 1490h94l18 -18v-30"/><text class="head" x="70" y="1475">opt</text>
+  <text class="note" x="180" y="1475">[WM_CLOSE during play]</text>
+  <text class="note" x="280" y="1528">Hide the window and clear visible. The next update returns 0 and the console thread detaches its observer.</text>
+  <text class="note" x="280" y="1568">The console keeps running. Closing the display does not cancel a pending input request.</text>
+  <path class="call" d="M250 1670H1210"/><text class="msg" x="730" y="1656">PostMessageW(consoleEnded)</text>
+  <text class="note" x="280" y="1721">[Results visible] Keep the final scores on screen until WM_CLOSE.</text>
+  <text class="note" x="280" y="1768">[Input closed or display hidden] End the message loop immediately.</text>
+  <path d="M40 1840H1900" stroke="black" stroke-width="2"/>
+  <text class="note" x="48" y="1898">runWindow() joins the console thread, destroys the window, shuts down GDI+ and returns the console exit code.</text>
+</svg>

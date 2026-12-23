@@ -30,7 +30,7 @@
 
   <g>
     <rect class="participant" x="38" y="122" width="244" height="70"/>
-    <text class="participant-name" x="160" y="165">01 main.cpp</text>
+    <text class="participant-name" x="160" y="165">01 runConsole()</text>
     <path class="lifeline" d="M160 192V2330"/>
     <rect class="participant" x="398" y="122" width="244" height="70"/>
     <text class="participant-name" x="520" y="165">04 Controller</text>
@@ -50,7 +50,7 @@
     <path class="lifeline" d="M1790 192V2330"/>
   </g>
 
-  <text class="note" x="180" y="226">Agents are created by makeDefaultAgents() before the match.</text>
+  <text class="note" x="180" y="226">makeDefaultAgents() creates the agents. GUI notifications below require an active observer [10 GUI].</text>
   <path class="call" d="M160 292H520"/>
   <text class="message" x="340" y="255">playGame(game, agents,</text>
   <text class="message" x="340" y="280">input, output)</text>
@@ -75,8 +75,8 @@
   <path class="frame" d="M336 617h80l16 -16v-26"/>
   <text class="operator" x="378" y="604">opt</text>
   <text class="guard" x="451" y="604">[passTerminal &amp;&amp; hasPreviousTurn]</text>
-  <text class="note" x="540" y="651">Wait for Enter; on input closure return GameEndReason::InputClosed and exit.</text>
-  <text class="state" x="540" y="718">hasPreviousTurn = true</text>
+  <text class="note" x="540" y="651">GUI: Pass hides private cards. Wait for Enter or return InputClosed.</text>
+  <text class="state" x="540" y="718">hasPreviousTurn = true   |   GUI: Draw (human) or Automatic (AI)</text>
 
   <path class="call" d="M520 780H870"/>
   <text class="message" x="695" y="744">executeTurn(game, seat,</text>
@@ -101,7 +101,7 @@
   <path class="frame" d="M335 1192h80l16 -16v-26"/>
   <text class="operator" x="377" y="1179">alt</text>
   <text class="guard" x="450" y="1179">[result == TurnResult::InputClosed]</text>
-  <text class="note" x="540" y="1221">Return GameEndReason::InputClosed to main() and exit.</text>
+  <text class="note" x="540" y="1221">Return GameEndReason::InputClosed to runConsole() and exit.</text>
   <path class="separator" d="M335 1240H1600"/>
   <text class="guard" x="365" y="1270">[result == TurnResult::InvalidAction]</text>
   <text class="note" x="540" y="1302">Reject the invalid action and continue to the next seat.</text>
@@ -115,7 +115,7 @@
   <text class="operator" x="412" y="1449">opt</text>
   <text class="guard" x="485" y="1449">[result == TurnResult::Played]</text>
   <text class="state" x="540" y="1480">anyonePlayed = true</text>
-  <text class="note" x="540" y="1507">Before the final round, set thresholdTriggered = true on the first score at or above the threshold.</text>
+  <text class="note" x="540" y="1507">First threshold hit before the final round: set thresholdTriggered. Then notify Played.</text>
 
   <!-- End-of-round decisions -->
   <rect class="frame" x="300" y="1580" width="1290" height="115"/>
@@ -147,6 +147,7 @@
   <path class="frame" d="M85 2182h80l16 -16v-26"/>
   <text class="operator" x="127" y="2169">opt</text>
   <text class="guard" x="200" y="2169">[A score result is available]</text>
+  <text class="note" x="760" y="2169">GUI: Publish Results before announcing winners.</text>
   <path class="call" d="M160 2230H1790"/>
   <text class="message" x="975" y="2218">announceWinner(result, output)</text>
 </svg>

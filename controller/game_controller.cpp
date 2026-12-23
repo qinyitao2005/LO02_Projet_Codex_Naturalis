@@ -1,3 +1,5 @@
+#include "gui/game_snapshot.h"
+
 #include "game_controller.h"
 
 #include "game/game_state.h"
@@ -43,7 +45,12 @@ GameEndReason playGame(GameState& game,
 
         for (std::size_t seat = 0; seat < game.players.size(); ++seat) {
             const auto& player = game.players[seat];
+            const auto notify = [&](monitor::Stage stage) {
+                if (monitor::observer)
+                    monitor::observer->update(game, seat, round, thresholdTriggered, lastTurnRound, stage);
+            };
             if (passTerminal && hasPreviousTurn) {
+                notify(monitor::Stage::Pass);
                 output << "\nPass the terminal to " << player.name << u8". 请把终端交给 " << player.name
                        << u8"。 Press Enter when ready. 准备好后按 Enter。\n" << std::flush;
                 std::string line;
@@ -52,6 +59,8 @@ GameEndReason playGame(GameState& game,
                 }
             }
             hasPreviousTurn = true;
+            notify(player.control == PlayerControl::Human ? monitor::Stage::Draw
+                                                          : monitor::Stage::Automatic);
             output << player.name << u8" to play. 轮到 " << player.name << u8"。\n" << std::flush;
             const TurnResult result = executeTurn(game, seat, *agents[seat], output);
             if (result == TurnResult::InputClosed) {
@@ -75,6 +84,7 @@ GameEndReason playGame(GameState& game,
                        << player.name << u8" 已达到 " << finalRoundScore
                        << u8" 分，本轮结束后每位玩家再行动最后一次。\n";
             }
+            notify(monitor::Stage::Played);
         }
 
         if (!anyonePlayed) {

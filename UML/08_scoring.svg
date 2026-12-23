@@ -21,7 +21,7 @@
 <path d="M770 248 H1130" stroke="black" stroke-width="2.5" fill="none"/>
 <text x="930" y="234" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="normal" xml:space="preserve">scores  0..*</text>
 <rect x="640" y="500" width="620" height="100" rx="50.0" fill="white" stroke="black" stroke-width="2.5"/>
-<text x="950.0" y="558.16" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal" xml:space="preserve">01 main.cpp calls calculateFinalScore(game)</text>
+<text x="950.0" y="558.16" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal" xml:space="preserve">01 runConsole() calls calculateFinalScore(game)</text>
 <path d="M640.0 785.0 L950 710 L1260.0 785.0 L950 860 Z" stroke="black" stroke-width="2.5" fill="white"/>
 <text x="950" y="793.16" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" xml:space="preserve">Any players?</text>
 <rect x="1400" y="735" width="420" height="100" rx="50.0" fill="white" stroke="black" stroke-width="2.5"/>
@@ -110,8 +110,9 @@
 <text x="950.0" y="2717.98" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="normal" xml:space="preserve">Set isWinner for every player with the best pair.</text>
 <text x="950.0" y="2748.98" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="normal" xml:space="preserve">Equal pairs share the win.</text>
 <rect x="630" y="2890" width="640" height="115" rx="57.5" fill="white" stroke="black" stroke-width="2.5"/>
-<text x="950.0" y="2940.16" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal" xml:space="preserve">Return FinalScoreResult to main()</text>
-<text x="950.0" y="2971.16" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal" xml:space="preserve">announceWinner(result, output)</text>
+<text x="950.0" y="2925" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal" xml:space="preserve">Return FinalScoreResult to runConsole()</text>
+<text x="950" y="2956" text-anchor="middle" font-family="Arial, sans-serif" font-size="22">[observer] Publish Results to 10 GUI</text>
+<text x="950.0" y="2987" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal" xml:space="preserve">announceWinner(result, output)</text>
 <path d="M950 2770V2890" stroke="black" stroke-width="2.5" fill="none" marker-end="url(#call)"/>
 <path d="M1615 2535V2947.5H1270" stroke="black" stroke-width="2.5" fill="none" marker-end="url(#call)"/>
 </svg>

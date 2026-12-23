@@ -68,7 +68,8 @@
     <rect class="box main-box" x="850" y="40" width="460" height="180"/>
     <text class="stereotype" x="1080" y="97">«file»</text>
     <text class="name" x="1080" y="130">01  main.cpp</text>
-    <text class="member" x="1080" y="171">main(): int</text>
+    <text class="member" x="1080" y="165">main(): int</text>
+    <text class="member" x="1080" y="196">runConsole(): int</text>
   </g>
 
   <g>
@@ -130,5 +131,15 @@
     <text class="stereotype" x="1900" y="985">«package»</text>
     <text class="name" x="1900" y="1016">07  Tybor_Kwelein</text>
     <text class="member" x="1900" y="1059">TyborAgent::decide()</text>
+  </g>
+  <g id="optional-monitor">
+    <path class="dependency" d="M1310 130 H1690"/>
+    <text class="label" x="1500" y="116">[codex_gui] runWindow(runConsole)</text>
+    <rect class="box" x="1690" y="40" width="420" height="180"/>
+    <text class="stereotype" x="1900" y="69">«package»</text>
+    <text class="name" x="1900" y="100">10  gui</text>
+    <text class="member" x="1900" y="135">runWindow() / render()</text>
+    <text class="member" x="1900" y="165">Observer / Snapshot</text>
+    <text class="member" x="1900" y="195">Read-only display</text>
   </g>
 </svg>

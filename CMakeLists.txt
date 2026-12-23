@@ -41,6 +41,18 @@ target_include_directories(group_project_new PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}
 add_executable(codex_game main.cpp)
 target_link_libraries(codex_game PRIVATE group_project_new)
 
+if(WIN32)
+    # Console subsystem by design. Build explicitly to keep default CI unchanged.
+    add_executable(codex_gui EXCLUDE_FROM_ALL main.cpp gui/window.cpp gui/renderer.cpp)
+    target_compile_definitions(codex_gui PRIVATE CODEX_GUI NOMINMAX UNICODE _UNICODE)
+    target_link_libraries(codex_gui PRIVATE group_project_new gdiplus gdi32 user32)
+    if(MSVC)
+        target_compile_options(codex_gui PRIVATE /utf-8)
+    elseif(MINGW)
+        target_link_options(codex_gui PRIVATE -static)
+    endif()
+endif()
+
 if(MSVC)
     target_compile_options(group_project_new PRIVATE /utf-8)
     target_compile_options(codex_game PRIVATE /utf-8)

@@ -49,7 +49,12 @@ private:
 } // namespace
 #endif
 
-int main() {
+#ifdef CODEX_GUI
+#include "gui/game_snapshot.h"
+namespace codex::monitor { int runWindow(int (*play)()); }
+#endif
+
+static int runConsole() {
 #ifdef _WIN32
     const ConsoleOutput consoleOutput;
 #endif
@@ -95,7 +100,23 @@ int main() {
     const auto result = codex::calculateFinalScore(*game);
     std::cout << u8"======== Scoring complete 分数统计结束 =======\n";
     if (result) {
+#ifdef CODEX_GUI
+        if (auto* view = codex::monitor::observer) {
+            view->frame = codex::monitor::Snapshot{};
+            view->frame.mode = game->mode;
+            view->frame.results = *result;
+            view->send(codex::monitor::Stage::Results);
+        }
+#endif
         codex::announceWinner(*result, std::cout);
     }
     return 0;
+}
+
+int main() {
+#ifdef CODEX_GUI
+    return codex::monitor::runWindow(runConsole);
+#else
+    return runConsole();
+#endif
 }

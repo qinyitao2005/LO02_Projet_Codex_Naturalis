@@ -1,6 +1,6 @@
 # Codex Naturalis · LO02 小组项目
 
-C++17 控制台项目。支持单人对 Tybor Kwelein 和 2–4 人本地对打。两种模式都能完成开局、抽牌、合法落牌检查、即时计分、终局目标结算和胜负判定。基础牌组包含 **6 张起始牌、40 张资源牌、40 张黄金牌和 16 张目标牌**。灵魂卡为课程选做项。
+C++17 控制台项目。Windows 可选用 [GUI 只读显示窗口](gui/README.md)，左侧终端输入，右侧同步显示棋盘、双面卡牌和结算。支持单人对 Tybor Kwelein 和 2–4 人本地对打。两种模式都能完成开局、抽牌、合法落牌检查、即时计分、终局目标结算和胜负判定。基础牌组包含 **6 张起始牌、40 张资源牌、40 张黄金牌和 16 张目标牌**。灵魂卡为课程选做项。
 
 **快速索引** · [构建与运行](#构建与运行) · [按键和一局流程](#按键和一局流程) · [计分和结束条件](#计分和结束条件) · [单人 AI](#单人-ai) · [代码结构](#从哪里读代码) · [验收与课程交付](#验收与课程交付)
 
@@ -14,7 +14,8 @@ C++17 控制台项目。支持单人对 Tybor Kwelein 和 2–4 人本地对打�
 - [真人回合](turn/player_turn.cpp) 和 [回合执行器](turn/turn_executor.cpp) 分别负责选择动作与执行动作。
 - [积分规则](规则指南/积分规则.md) 记录官方原版和项目规则。
 - [秦逸涛笔记](秦逸涛笔记.md) 保留当时的开发和验收记录，不作为现行规则说明。
-- [UML 图](UML/) 保持原样，作为历史设计参考，未随本次实现更新。
+- [GUI 使用与实现](gui/README.md) 包含分屏录制、双面牌布局、落点编号和状态同步说明。
+- [UML 图](UML/) 包含 [入口依赖](UML/01_main.svg)、[主控流程](UML/04_controller.svg) 和 [GUI 线程与快照时序](UML/10_gui.svg)。
 
 ## 构建与运行
 
@@ -40,7 +41,18 @@ cmake --build build --config Debug
 
 使用 Visual Studio 多配置生成器时运行 `.\build\Debug\codex_game.exe`；在 Ubuntu 上用单配置生成器构建时运行 `./build/codex_game`。在 CLion 中打开项目并选择 `codex_game` 运行目标；CLion 配置可能使用自己的构建目录（例如 `cmake-build-debug`），与这里的 `build` 无关。
 
-- `codex_game` 进入正式对局，界面提示同一行先英文后中文。
+### Windows 双窗口演示
+
+默认构建只生成纯终端游戏和已启用的测试。要同时打开终端和右侧显示窗口，在上述配置后显式构建 `codex_gui`。游戏输入仍全部在终端完成。
+
+```powershell
+cmake --build build --config Debug --target codex_gui
+.\build\codex_gui.exe
+```
+
+Visual Studio 多配置构建请运行 `.\build\Debug\codex_gui.exe`。已有本地 VS Code 配置时，也可以选择 `Debug codex_gui (CMake)` 后按 F5。详见 [GUI 启动与分屏](gui/README.md#启动和分屏)。
+
+### 自动化测试
 
 运行自动测试（从项目根目录开始）：
 
@@ -119,7 +131,7 @@ AI 在棋盘副本上试算每张手牌和可用公开候选的正反面及合�
 
 ## 从哪里读代码
 
-`main.cpp` 读取 `GameSetup` 并初始化 `GameState`，为各座位创建代理后调用统一入口 `playGame()`。`HumanAgent` 和 `TyborAgent` 通过 `PlayerAgent` 返回可能带有 `TurnAction` 的 `AgentDecision`，不直接修改对局状态。`executeTurn()` 先验证完整动作，再应用抽牌、落牌和即时计分。对局结束后，`main()` 调用终局计分和结果展示。 [对局主控](controller/对局主控.md) · [回合执行器](turn/turn_executor.cpp) · [终局结算](scoring/final_score.cpp)
+`main.cpp` 中的 `runConsole()` 读取 `GameSetup` 并初始化 `GameState`，为各座位创建代理后调用统一入口 `playGame()`。`HumanAgent` 和 `TyborAgent` 通过 `PlayerAgent` 返回可能带有 `TurnAction` 的 `AgentDecision`，不直接修改对局状态。`executeTurn()` 先验证完整动作，再应用抽牌、落牌和即时计分。对局结束后，`runConsole()` 调用终局计分和结果展示。 [对局主控](controller/对局主控.md) · [回合执行器](turn/turn_executor.cpp) · [终局结算](scoring/final_score.cpp)
 
 | 路径 | 内容 |
 | --- | --- |
@@ -130,7 +142,8 @@ AI 在棋盘副本上试算每张手牌和可用公开候选的正反面及合�
 | [initialization/](initialization/) | 洗牌、发牌、设置个人棋盘和创建 `GameState`。 |
 | [controller/game_controller.cpp](controller/game_controller.cpp) | 轮转、候选槽补牌、判断最后一轮。 |
 | [turn/](turn/) | 真人输入、棋盘状态、落点检查、动作验证与执行、即时计分。 |
-| [display/](display/) | 起始牌、目标牌、资源牌和黄金牌的卡框及符号。 |
+| [gui/](gui/README.md) | 可选的 Windows 只读窗口、状态快照与绘制。 |
+| [display/](display/) | 终端中的起始牌、目标牌、资源牌和黄金牌的卡框及符号。 |
 | [Tybor_Kwelein/](Tybor_Kwelein/) | Tybor 的候选动作比较和自动回合。 |
 | [scoring/objective_score.cpp](scoring/objective_score.cpp)、[scoring/final_score.cpp](scoring/final_score.cpp) | 单张目标牌匹配、终局汇总和胜负判定。 |
 
@@ -138,7 +151,8 @@ AI 在棋盘副本上试算每张手牌和可用公开候选的正反面及合�
 
 | 函数 | 功能 | 实现情况 |
 |---|---|---|
-| [`main()`](main.cpp) | 读取开局设置、初始化、创建代理，调用 `playGame()`，再按返回结果决定是否结算。 | 已接好入口流程 |
+| [`main()`](main.cpp) | 纯终端版直接调用 `runConsole()`，GUI 版调用 `runWindow(runConsole)`。 | 已实现 |
+| [`runConsole()`](main.cpp) | 读取开局设置、初始化、创建代理，调用 `playGame()`，再按返回结果决定是否结算。 | 已接好入口流程 |
 | [`codex::playGame()`](controller/game_controller.h) | 两种模式共用的入口，负责座位轮转、补公共候选和终局触发。 | 已实现 |
 | [`codex::calculateFinalScore()`](scoring/final_score.h) | 结算所有玩家的落牌分和目标分，并标记胜者。 | 已实现 |
 | [`codex::calculateObjectiveScore()`](scoring/objective_score.h) | 根据一名玩家的最终棋盘计算一张目标牌的得分。 | 已实现 |
@@ -269,11 +283,11 @@ AI 在棋盘副本上试算每张手牌和可用公开候选的正反面及合�
 
 ## 小组协作记录
 
-鲍宸子在 `refactor-player-agent-tests` 分支提出并实现了玩家策略接口与统一回合执行、终局与 Tybor 单人计分修正，以及配套的测试和文档。Gitee `master` 采纳的是选择性整合版：保留这些改进，同时沿用原有的 `Card` 继承、牌组及目标牌模型，不纳入原重构分支的牌类改写。UML 本次未改。
+鲍宸子在 `refactor-player-agent-tests` 分支提出并实现了玩家策略接口与统一回合执行、终局与 Tybor 单人计分修正，以及配套的测试和文档。Gitee `master` 采纳的是选择性整合版：保留这些改进，同时沿用原有的 `Card` 继承、牌组及目标牌模型，不纳入原重构分支的牌类改写。后续 GUI 扩展已更新相关 UML，并新增 [GUI 时序图](UML/10_gui.svg)。
 
 ## 验收与课程交付
 
-`codex_tests` 通过 CTest 运行，覆盖牌组、摆放和计分、目标匹配及对局流程。GitHub Actions 配置在 Windows 和 Ubuntu 上构建和运行测试；尚未在 GitHub Actions 上验证。
+GUI 需要单独构建和[手动验收](gui/README.md#关闭与验收)。`codex_tests` 通过 CTest 运行，覆盖牌组、摆放和计分、目标匹配及对局流程。GitHub Actions 配置在 Windows 和 Ubuntu 上构建和运行测试；尚未在 GitHub Actions 上验证。
 
 以下为旧版的历史验收记录，不代表本次重构后的规则或测试结果：
 

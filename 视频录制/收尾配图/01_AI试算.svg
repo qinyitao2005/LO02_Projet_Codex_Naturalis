@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="45 938 470 530" style="background:white">
+  <title>07   Tybor Kwelein — Move Selection</title>
+  <rect width="100%" height="100%" fill="white" />
+  <defs>
+    <marker id="arr" markerWidth="22" markerHeight="22" refX="20" refY="11" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L20 11 L1 21" stroke="black" stroke-width="2.5" fill="none" />
+    </marker>
+    <marker id="call" markerWidth="22" markerHeight="22" refX="20" refY="11" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 2 L20 11 L0 20Z" />
+    </marker>
+  </defs>
+  <text x="40" y="58" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="bold" xml:space="preserve">07   Tybor Kwelein — Move Selection</text>
+  <path d="M40 85H1860" stroke="black" stroke-width="3" fill="none" />
+  <rect x="85" y="130" width="655" height="248" fill="white" stroke="black" stroke-width="2.5" />
+  <text x="412.5" y="158" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="normal" xml:space="preserve">«struct»</text>
+  <text x="412.5" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" font-weight="bold" xml:space="preserve">Move</text>
+  <path d="M85 205h655" stroke="black" stroke-width="2.5" fill="none" />
+  <text x="103" y="240" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal" xml:space="preserve">+cardIndex: std::size_t</text>
+  <text x="103" y="271" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal" xml:space="preserve">+side: CardSide</text>
+  <text x="103" y="302" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal" xml:space="preserve">+placementIndex: std::size_t</text>
+  <text x="103" y="333" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal" xml:space="preserve">+merit: std::tuple&lt;int, int, std::size_t&gt;</text>
+  <path d="M85 358h655" stroke="black" stroke-width="2.5" fill="none" />
+  <rect x="1140" y="130" width="675" height="248" fill="white" stroke="black" stroke-width="2.5" />
+  <text x="1477.5" y="158" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="normal" xml:space="preserve">«struct»</text>
+  <text x="1477.5" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" font-weight="bold" xml:space="preserve">LegalPlacement</text>
+  <path d="M1140 205h675" stroke="black" stroke-width="2.5" fill="none" />
+  <text x="1158" y="240" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal" xml:space="preserve">+position: BoardPosition</text>
+  <text x="1158" y="271" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="23" font-weight="normal" xml:space="preserve">+coveredCorners: std::vector&lt;CoveredCorner&gt;</text>
+  <path d="M1140 358h675" stroke="black" stroke-width="2.5" fill="none" />
+  <path d="M686 515h528a1 1 0 0 1 0 92h-528a1 1 0 0 1 0 -92Z" stroke="black" stroke-width="2.5" fill="none" />
+  <text x="950" y="552" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal" xml:space="preserve">05 Turn: executeTurn() calls</text>
+  <text x="950" y="583" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal" xml:space="preserve">TyborAgent::decide(state, seat)</text>
+  <rect x="640" y="710" width="620" height="106" fill="white" stroke="black" stroke-width="2.5" />
+  <text x="950" y="755.66" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal" xml:space="preserve">legalPlacements(board)</text>
+  <text x="950" y="786.66" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal" xml:space="preserve">Scan and check each legal position [05 Turn]</text>
+  <path d="M640 987.5L950 910L1260 987.5L950 1065Z" stroke="black" stroke-width="2.5" fill="none" />
+  <text x="950" y="995.66" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" xml:space="preserve">Any legal position?</text>
+  <path d="M1450 938h320a1 1 0 0 1 0 100h-320a1 1 0 0 1 0 -100Z" stroke="black" stroke-width="2.5" fill="none" />
+  <text x="1610" y="979" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="normal" xml:space="preserve">Return AgentDecision::stop</text>
+  <text x="1610" y="1010" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="normal" xml:space="preserve">(NoLegalPlacement)</text>
+  <rect x="640" y="1130" width="620" height="195" fill="white" stroke="black" stroke-width="2.5" />
+  <text x="950" y="1164" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="bold" xml:space="preserve">Select PlacementScoring [05 Turn]</text>
+  <text x="950" y="1195" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" xml:space="preserve">Solo and computer: TyborSolo; otherwise Standard.</text>
+  <text x="950" y="1226" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" xml:space="preserve">Count visible symbols on the board.</text>
+  <text x="950" y="1264" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" xml:space="preserve">Evaluate each hand card with considerCard().</text>
+  <text x="950" y="1295" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" xml:space="preserve">Keep the highest-ranked move as bestHandMove.</text>
+  <path d="M640 1450L950 1370L1260 1450L950 1530Z" stroke="black" stroke-width="2.5" fill="none" />
+  <text x="950" y="1458.16" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" xml:space="preserve">Hand size &lt; 3?</text>
+  <rect x="1400" y="1350" width="445" height="200" fill="white" stroke="black" stroke-width="2.5" />
+  <text x="1622.5" y="1410.7453222453223" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.309771309771307" font-weight="bold" xml:space="preserve">Evaluate each occupied draw slot.</text>
+  <text x="1622.5" y="1441.7453222453223" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.309771309771307" font-weight="normal" xml:space="preserve">Use considerCard() to rank candidates.</text>
+  <text x="1622.5" y="1472.7453222453223" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.309771309771307" font-weight="normal" xml:space="preserve">Keep the highest-ranked as bestDraw.</text>
+  <text x="1622.5" y="1503.7453222453223" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.309771309771307" font-weight="normal" xml:space="preserve">Read candidates from const GameState.</text>
+  <path d="M640 1780L950 1700L1260 1780L950 1860Z" stroke="black" stroke-width="2.5" fill="none" />
+  <text x="950" y="1788.16" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" xml:space="preserve">bestDraw or bestHandMove?</text>
+  <path d="M1450 1730h320a1 1 0 0 1 0 100h-320a1 1 0 0 1 0 -100Z" stroke="black" stroke-width="2.5" fill="none" />
+  <text x="1610" y="1771" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="normal" xml:space="preserve">Return AgentDecision::stop</text>
+  <text x="1610" y="1802" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="normal" xml:space="preserve">(NoCardAvailable)</text>
+  <rect x="510" y="1955" width="880" height="215" fill="white" stroke="black" stroke-width="2.5" />
+  <text x="950" y="1991" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" xml:space="preserve">Build TurnAction [09 Game]</text>
+  <text x="950" y="2025" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" xml:space="preserve">drawSlot = bestDraw.cardIndex if bestDraw exists; otherwise nullopt.</text>
+  <text x="950" y="2056" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" xml:space="preserve">If bestDraw exists and beats bestHandMove or is the only move:</text>
+  <text x="950" y="2087" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" xml:space="preserve">handIndex = hand.size(); use the drawn card's side and position.</text>
+  <text x="950" y="2118" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" xml:space="preserve">Otherwise use bestHandMove's hand index, side and position.</text>
+  <text x="950" y="2149" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" xml:space="preserve">The hand index refers to the hand after the planned draw.</text>
+  <path d="M685 2270h530a1 1 0 0 1 0 90h-530a1 1 0 0 1 0 -90Z" stroke="black" stroke-width="2.5" fill="none" />
+  <text x="950" y="2308" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal" xml:space="preserve">Return AgentDecision::play(action)</text>
+  <text x="950" y="2339" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="normal" xml:space="preserve">executeTurn() validates and applies it [05 Turn]</text>
+  <rect x="65" y="960" width="430" height="485" fill="white" stroke="black" stroke-width="2.5" />
+  <text x="280" y="1023.6741452991453" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.100427350427353" font-weight="bold" xml:space="preserve">considerCard()</text>
+  <text x="280" y="1054.6741452991453" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.100427350427353" font-weight="normal" xml:space="preserve">
+  </text>
+  <text x="280" y="1085.6741452991453" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.100427350427353" font-weight="normal" xml:space="preserve">Try front, then back.</text>
+  <text x="280" y="1116.6741452991453" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.100427350427353" font-weight="normal" xml:space="preserve">Skip sides with missing resources.</text>
+  <text x="280" y="1147.6741452991453" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.100427350427353" font-weight="normal" xml:space="preserve">For each legal position, copy the board.</text>
+  <text x="280" y="1178.6741452991453" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.100427350427353" font-weight="normal" xml:space="preserve">Call applyCardPlacement() on the copy</text>
+  <text x="280" y="1209.6741452991453" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.100427350427353" font-weight="normal" xml:space="preserve">with the selected scoring mode.</text>
+  <text x="280" y="1240.6741452991453" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.100427350427353" font-weight="bold" xml:space="preserve">Compare in priority order</text>
+  <text x="280" y="1271.6741452991453" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.100427350427353" font-weight="normal" xml:space="preserve">1. Immediate points</text>
+  <text x="280" y="1302.6741452991453" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.100427350427353" font-weight="normal" xml:space="preserve">2. Visible resources after placement</text>
+  <text x="280" y="1333.6741452991453" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.100427350427353" font-weight="normal" xml:space="preserve">3. Remaining legal positions</text>
+  <text x="280" y="1364.6741452991453" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.100427350427353" font-weight="normal" xml:space="preserve">
+  </text>
+  <text x="280" y="1395.6741452991453" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.100427350427353" font-weight="normal" xml:space="preserve">Keep the first move on a tie.</text>
+  <path d="M740 254L1140 254" stroke="black" stroke-width="2.5" fill="none" stroke-dasharray="11 8" marker-end="url(#arr)" />
+  <text x="940" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="normal" xml:space="preserve">placementIndex</text>
+  <path d="M950 607L950 710" stroke="black" stroke-width="2.5" fill="none" marker-end="url(#call)" />
+  <path d="M950 816L950 910" stroke="black" stroke-width="2.5" fill="none" marker-end="url(#call)" />
+  <path d="M1260 987.5L1400 988" stroke="black" stroke-width="2.5" fill="none" marker-end="url(#call)" />
+  <text x="1330" y="973.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="normal" xml:space="preserve">No</text>
+  <path d="M950 1065L950 1130" stroke="black" stroke-width="2.5" fill="none" marker-end="url(#call)" />
+  <text x="970" y="1100" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="normal" xml:space="preserve">Yes</text>
+  <path d="M640 1213L495 1202.5" stroke="black" stroke-width="2.5" fill="none" stroke-dasharray="11 8" marker-end="url(#arr)" />
+  <path d="M950 1325L950 1370" stroke="black" stroke-width="2.5" fill="none" marker-end="url(#call)" />
+  <path d="M1260 1450L1400 1450" stroke="black" stroke-width="2.5" fill="none" marker-end="url(#call)" />
+  <text x="1330" y="1436" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="normal" xml:space="preserve">Yes</text>
+  <path d="M950 1530L950 1700" stroke="black" stroke-width="2.5" fill="none" marker-end="url(#call)" />
+  <text x="970" y="1621" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="normal" xml:space="preserve">Full hand</text>
+  <path d="M1622.5 1550V1620H1105V1740" stroke="black" stroke-width="2.5" fill="none" marker-end="url(#call)" />
+  <path d="M1260 1780L1400 1780" stroke="black" stroke-width="2.5" fill="none" marker-end="url(#call)" />
+  <text x="1330" y="1766" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="normal" xml:space="preserve">No</text>
+  <path d="M950 1860L950 1955" stroke="black" stroke-width="2.5" fill="none" marker-end="url(#call)" />
+  <text x="970" y="1921" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="normal" xml:space="preserve">Yes</text>
+  <path d="M950 2170L950 2270" stroke="black" stroke-width="2.5" fill="none" marker-end="url(#call)" />
+</svg>

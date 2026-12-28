@@ -1,6 +1,8 @@
 # Local IDE settings
 /.idea/
-/.vscode/
+/.vscode/*
+!/.vscode/launch.json
+!/.vscode/tasks.json
 /.vs/
 
 # CMake and local builds
@@ -29,3 +31,9 @@
 /old_project/
 Thumbs.db
 .DS_Store
+
+# Recording sessions and local diagnostics
+codex-recording.sav*
+*.replay.tmp
+*.log
+/build-recording*/

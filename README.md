@@ -297,3 +297,20 @@ GUI 需要单独构建和[手动验收](gui/README.md#关闭与验收)。`codex_
 - 用独立用例检查了黄金牌门槛、无合法落点、被覆盖符号、重叠目标图案、同分比较和并列获胜。 [开发与验收记录](秦逸涛笔记.md)
 
 课程要求提交源码、20–25 页 PDF 报告和带语音的演示视频。源码不含可执行文件和目标文件，视频最多 10 分钟、99 MB。报告需说明功能覆盖、架构与扩展、UML、实际进度，以及各组员的贡献比例和估计工时。交付截止为 12 月 28 日 23:59（AoE）。 [课程交付要求](作业说明/LO02_Projet_A26_FR_ZH.md#5-livrable-attendu)
+
+## Windows 视频录制版
+
+课程演示需要重录时，在 VS Code 选择 **Recording codex_gui (CMake)**，按 F5 自动构建并启动。OBS 只采集控制台和 Field Journal，独立的 Recording Controller 可以移开或最小化。关闭控制器或展示窗口会退出录制版。正式版和默认构建不包含录制工具。
+
+也可在项目根目录运行（使用 PATH 中的 CMake 和 MinGW）：
+
+```powershell
+cmake -S . -B build-recording -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+cmake --build build-recording --target codex_recording -j 4
+.\build-recording\codex_recording.exe
+```
+
+- 每次 Enter 记一步，包括空行和无效输入。Undo / Redo 按步回放，AI 随真人输入恢复。撤销后提交新输入会丢弃后续分支。结算后仍可撤销。
+- Save 覆盖当前工作目录的单个手动存档 `codex-recording.sav`，保存种子、全部输入和当前位置。重启后在相同目录点击 Load，可继续重做。请使用同一版本和工具链，避免洗牌实现差异。未提交的输入不保存。
+- New Game 重新洗牌并清空当前历史，保留手动存档。录制版控制台支持逐字输入和退格，建议用 Enter 逐行提交。
+- VS Code 录制项复用原 GUI 的 CLion CMake、Ninja 和 MinGW 配置，输出到 `cmake-build-vscode-debug/codex_recording.exe`。宿主机和虚拟机请使用不同的构建目录，避免 CMake 缓存中的绝对路径冲突。

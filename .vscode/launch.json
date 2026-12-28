@@ -1,0 +1,56 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug codex_game (CMake)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/cmake-build-vscode-debug/codex_game.exe",
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {
+                    "name": "PATH",
+                    "value": "C:/Environment/MinGW-w64/bin;${env:PATH}"
+                }
+            ],
+            "externalConsole": true,
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:/Environment/MinGW-w64/bin/gdb.exe",
+            "preLaunchTask": "Build codex_game (Debug)"
+        },
+        {
+            "name": "Debug codex_gui (CMake)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/cmake-build-vscode-debug/codex_gui.exe",
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {
+                    "name": "PATH",
+                    "value": "C:/Environment/MinGW-w64/bin;${env:PATH}"
+                }
+            ],
+            "externalConsole": true,
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:/Environment/MinGW-w64/bin/gdb.exe",
+            "preLaunchTask": "Build codex_gui (Debug)"
+        },
+        {
+            "name": "Recording codex_gui (CMake)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/cmake-build-vscode-debug/codex_recording.exe",
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {
+                    "name": "PATH",
+                    "value": "C:/Environment/MinGW-w64/bin;${env:PATH}"
+                }
+            ],
+            "externalConsole": true,
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:/Environment/MinGW-w64/bin/gdb.exe",
+            "preLaunchTask": "Build codex_recording (Debug)"
+        }
+    ]
+}

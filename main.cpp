@@ -54,12 +54,11 @@ private:
 namespace codex::monitor { int runWindow(int (*play)()); }
 #endif
 
-static int runConsole() {
-#ifdef _WIN32
-    const ConsoleOutput consoleOutput;
+#ifdef CODEX_RECORDING
+#include "recording/controller.h"
 #endif
 
-    std::mt19937 rng(std::random_device{}());
+static int playSession(std::mt19937& rng, std::istream& input, std::ostream& output) {
     CardDecks decks{
         generateStartingCards(rng),
         generateResourceCards(rng),
@@ -67,38 +66,38 @@ static int runConsole() {
         generateObjectiveCards()
     };
 
-    const auto setup = codex::readGameSetup(std::cin, std::cout);
+    const auto setup = codex::readGameSetup(input, output);
     if (!setup) {
-        std::cout << u8"\nInput ended before setup was complete. 输入已结束，未开始游戏。\n";
+        output << u8"\nInput ended before setup was complete. 输入已结束，未开始游戏。\n";
         return 0;
     }
 
     if (setup->mode == codex::GameMode::Solo) {
-        std::cout << u8"Solo mode selected. 已进入单人模式。\n";
+        output << u8"Solo mode selected. 已进入单人模式。\n";
     } else {
         const auto playerCount = setup->playerNames.size();
-        std::cout << "Multiplayer mode selected (" << playerCount
+        output << "Multiplayer mode selected (" << playerCount
                   << u8" players). 已进入多人模式（" << playerCount << u8" 人）。\n";
     }
 
-    auto game = codex::initializeGame(*setup, std::move(decks), rng, std::cin, std::cout);
+    auto game = codex::initializeGame(*setup, std::move(decks), rng, input, output);
     if (!game) {
-        std::cout << u8"\nInput ended during setup. 初始化过程中输入结束，游戏未开始。\n";
+        output << u8"\nInput ended during setup. 初始化过程中输入结束，游戏未开始。\n";
         return 0;
     }
 
-    const auto agents = codex::makeDefaultAgents(*game, std::cin, std::cout);
-    const auto endReason = codex::playGame(*game, agents, std::cin, std::cout);
+    const auto agents = codex::makeDefaultAgents(*game, input, output);
+    const auto endReason = codex::playGame(*game, agents, input, output);
 
     if (endReason != codex::GameEndReason::ReadyForFinalScore) {
-        std::cout << u8"\nInput ended before the game finished. 输入已结束，游戏未完成。\n";
+        output << u8"\nInput ended before the game finished. 输入已结束，游戏未完成。\n";
         return 0;
     }
 
-    std::cout << u8"\n======== Game over 游戏结束 ===========\n"
+    output << u8"\n======== Game over 游戏结束 ===========\n"
               << u8"Calculating scores 分数统计中........\n" << std::flush;
     const auto result = codex::calculateFinalScore(*game);
-    std::cout << u8"======== Scoring complete 分数统计结束 =======\n";
+    output << u8"======== Scoring complete 分数统计结束 =======\n";
     if (result) {
 #ifdef CODEX_GUI
         if (auto* view = codex::monitor::observer) {
@@ -108,9 +107,21 @@ static int runConsole() {
             view->send(codex::monitor::Stage::Results);
         }
 #endif
-        codex::announceWinner(*result, std::cout);
+        codex::announceWinner(*result, output);
     }
     return 0;
+}
+
+static int runConsole() {
+#ifdef _WIN32
+    const ConsoleOutput consoleOutput;
+#endif
+#ifdef CODEX_RECORDING
+    return recording::run(playSession);
+#else
+    std::mt19937 rng(std::random_device{}());
+    return playSession(rng, std::cin, std::cout);
+#endif
 }
 
 int main() {

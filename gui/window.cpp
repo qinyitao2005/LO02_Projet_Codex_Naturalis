@@ -1,4 +1,7 @@
 #include "game_snapshot.h"
+#ifdef CODEX_RECORDING
+#include "recording/controller.h"
+#endif
 #include <windows.h>
 #include <objidl.h>
 #include <gdiplus.h>
@@ -61,6 +64,9 @@ LRESULT CALLBACK procedure(HWND hwnd, UINT msg, WPARAM w, LPARAM l) {
         return 0;
     }
     case WM_CLOSE:
+#ifdef CODEX_RECORDING
+        recording::stop();
+#endif
         // Keep the message target alive while the console is blocked on stdin.
         ShowWindow(hwnd, SW_HIDE);
         window->closed = true;
@@ -69,6 +75,9 @@ LRESULT CALLBACK procedure(HWND hwnd, UINT msg, WPARAM w, LPARAM l) {
         return 0;
     case consoleEnded:
         window->done = true;
+#ifdef CODEX_RECORDING
+        PostQuitMessage(0);
+#endif
         if (window->closed || window->visible.stage != Stage::Results) PostQuitMessage(0);
         return 0;
     default:
